@@ -224,10 +224,24 @@ export default function LendingPage() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={0.1}>
+            <p className="mt-8 font-sans text-[14.5px] text-ink-3">
+              See how this plays out by product in the{' '}
+              <Link href="/loan-products" className="text-mint underline-offset-4 hover:underline">
+                loan products catalogue
+              </Link>
+              , or in the tangible{' '}
+              <Link href="/solutions" className="text-mint underline-offset-4 hover:underline">
+                solutions
+              </Link>{' '}
+              a customer actually sees.
+            </p>
+          </Reveal>
         </Section>
 
         {/* ════════════════════ 4 · Compliance by jurisdiction ════════════════════ */}
-        <Section hairline>
+        <Section id="compliance" hairline>
           <Reveal>
             <Eyebrow>Compliance, built in</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">

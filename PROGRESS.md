@@ -30,8 +30,8 @@ Router at the repo root.
 - **SEO/GEO seeds:** Organization JSON-LD, robots.txt (AI crawlers allowed),
   metadata + canonical, tab title "Krim - Safe Superintelligence".
 - **Image assets staged** under `public/images/`: `backdrops/` (4), `domains/`
-  (lending, government, enterprise, msme), `heritage/` (mithila-mandala),
-  `og/og-default.png`, `textures/glow-soft.png`. Not yet wired into pages.
+  (lending only — government/enterprise/msme removed 2026-09-16, never wired in),
+  `heritage/` (mithila-mandala), `og/og-default.png`, `textures/glow-soft.png`.
 
 ## Done — docs reconciliation pass
 
@@ -48,7 +48,10 @@ Router at the repo root.
   Playwright MCP to the Claude Preview MCP.
 
 ## Decisions locked (do not re-ask)
-- Keep all four domains: Lending · Government · Large Enterprise · MSME.
+- **(2026-09-16, supersedes the line below) Site is lending-only.** Government and
+  Large Enterprise domains retired; Lending is extended by `/loan-products` and
+  `/solutions` instead of widened into other domains.
+- ~~Keep all four domains: Lending · Government · Large Enterprise · MSME.~~
 - Don't force a layer count — name the real parts (incl. Kupa, Krimkar).
 - No `/company` team section yet.
 - Recognition marks confirmed (NVIDIA Inception · DPIIT · STPI); official badge
@@ -67,6 +70,6 @@ Router at the repo root.
 2. `/platform` + sub-pages (kendra, kriya, karta, kula, kira) — sets every pattern
 3. The spectacular hero, as its own work order (largely built; refine)
 4. `/lending` → `/epistemic-ai` → `/contact` (funnel live)
-5. `/government` → `/enterprise` → `/msme` → `/trust` → `/architecture` → `/research`
+5. `/loan-products` → `/solutions` → `/trust` → `/architecture` → `/research`
    → `/services` → `/company` → `/blog` → 404
 6. QA pass (`/audit`) + Lighthouse

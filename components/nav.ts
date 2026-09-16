@@ -5,8 +5,11 @@
  * One spine, four columns. Each column head links to that section's landing
  * page (its overview); the rows are its children. Descriptors (`role`) appear
  * only where a name needs translating — KrimOS layers and the Research work.
- * Column order (owner-set 2026-08-31): KrimOS, Research, Domains, Company —
- * the product, the science behind it, who it's for, then who we are. The
+ * Column order (owner-set 2026-09-16): KrimOS, Research, Lending, Company —
+ * the product, the science behind it, what it's for, then who we are. The
+ * site is lending-only (Government and Enterprise domains retired 2026-09-16;
+ * the old "Domains" column is now a single Lending pillar with depth: the
+ * flagship page, the product catalogue, and the tangible solutions). The
  * KrimOS column's ROWS must match the order of the stack on /krimos —
  * components/krimos/layers.ts and components/home/PlatformLayers.tsx (deck
  * order, apps → foundation). A visitor who opens the banner and then looks at
@@ -43,12 +46,11 @@ export const NAV_COLUMNS: readonly NavColumn[] = [
     ],
   },
   {
-    title: 'Domains',
+    title: 'Lending',
     href: '/lending',
     rows: [
-      { label: 'Lending', href: '/lending' },
-      { label: 'Enterprise', href: '/enterprise' },
-      { label: 'Government', href: '/government' },
+      { label: 'Loan Products', href: '/loan-products' },
+      { label: 'Solutions', href: '/solutions' },
     ],
   },
   {
@@ -69,6 +71,6 @@ export const NAV_COLUMNS: readonly NavColumn[] = [
 export const NAV_TOP: readonly { label: string; href: string; match: string[] }[] = [
   { label: 'KrimOS', href: '/krimos', match: ['/krimos'] },
   { label: 'Research', href: '/research', match: ['/research', '/epistemic-ai', '/architecture'] },
-  { label: 'Domains', href: '/lending', match: ['/lending', '/government', '/enterprise'] },
+  { label: 'Lending', href: '/lending', match: ['/lending', '/loan-products', '/solutions'] },
   { label: 'Company', href: '/company', match: ['/company', '/contact', '/trust', '/services', '/insights'] },
 ]

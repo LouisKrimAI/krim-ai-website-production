@@ -9,6 +9,7 @@
  */
 
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import LayerShell from '@/components/krimos/LayerShell'
 import Reveal from '@/components/Reveal'
 import { Section, Eyebrow, GlassCard } from '@/components/ui'
@@ -238,6 +239,12 @@ export default function KiraPage() {
                 One advisor who remembers, speaks their language and always stays inside the rules,
                 from the first application to the final payment. That is the relationship Kira and
                 Krimkar give every customer you serve.
+              </p>
+              <p className="mt-6 font-sans text-[13.5px] text-ink-3">
+                See it alongside video KYC and voice →{' '}
+                <Link href="/solutions" className="text-mint underline-offset-4 hover:underline">
+                  Solutions
+                </Link>
               </p>
             </GlassCard>
           </Reveal>

@@ -47,7 +47,7 @@ const breadcrumbLd = {
 const DEPLOYMENTS = [
   {
     name: 'Sovereign on-prem',
-    note: 'Default · regulated lenders & government',
+    note: 'Default · regulated lenders',
     body: 'The full stack runs inside your data centre. Data, model weights, orchestration and telemetry stay behind your perimeter. Nothing leaves.',
     primary: true,
   },

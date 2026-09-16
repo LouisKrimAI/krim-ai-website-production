@@ -12,7 +12,7 @@ const EFFECTIVE = 'Last updated: 25 June 2026'
 
 const INTRO = `This Privacy Policy explains how Krim handles personal information collected through our website at krim.ai (the "Site"). It applies to the Site only.
 
-Krim is a B2B enterprise-software company. Our product, KrimOS, is sold to banks, non-bank lenders, and government bodies. This Site is our marketing and informational website. You cannot create an account, log in, buy anything, or use the KrimOS product through it. The only personal information we collect here is what you choose to send us through our demo and contact form, along with the email follow-up that may result from it.
+Krim is a B2B enterprise-software company. Our product, KrimOS, is sold to banks and non-bank lenders. This Site is our marketing and informational website. You cannot create an account, log in, buy anything, or use the KrimOS product through it. The only personal information we collect here is what you choose to send us through our demo and contact form, along with the email follow-up that may result from it.
 
 This policy does not cover any personal data we may process inside the KrimOS product or under a separate written agreement with a customer. That data is governed by that agreement and any related data-processing terms, not by this policy.
 

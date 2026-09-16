@@ -29,8 +29,12 @@ const nextConfig = {
       // Kula merged into Kupa (one enterprise seat); Kira & Krimkar moved to /krimkar.
       { source: '/krimos/kula', destination: '/krimos/kupa', permanent: true },
       { source: '/krimos/kira', destination: '/krimkar', permanent: true },
-      // MSME folded into Large Enterprise as its "for smaller teams" section (2026-08-22).
-      { source: '/msme', destination: '/enterprise', permanent: true },
+      // Site repositioned to lending-only (2026-09-16): Government and Enterprise
+      // domains retired, MSME's redirect re-pointed. Preserve any indexed/backlinked
+      // URLs rather than letting them 404.
+      { source: '/msme', destination: '/lending', permanent: true },
+      { source: '/government', destination: '/lending', permanent: true },
+      { source: '/enterprise', destination: '/lending', permanent: true },
     ]
   },
 }

@@ -16,10 +16,10 @@
 - [Safe Agent Harness](https://www.krim.ai/research/safe-agent-harness): the operational control layer that wraps AI agents — constraining what they can do, gating what they propose, and keeping a human in command.
 - [Research](https://www.krim.ai/research): the work under the product — making judgment machine-checkable, learning the operation, and pre-execution validation.
 
-## Who it's for
-- [Lending](https://www.krim.ai/lending): the first and primary domain.
-- [Government](https://www.krim.ai/government): capability for public-sector operations.
-- [Enterprise](https://www.krim.ai/enterprise): one estate, one standard — for large institutions and smaller teams alike.
+## Lending
+- [Lending](https://www.krim.ai/lending): the flagship domain — the whole loan lifecycle on one validated runtime.
+- [Loan Products](https://www.krim.ai/loan-products): the catalogue — the same validated engine tuned to every product, from unsecured personal loans to mortgages, gold loans and microfinance.
+- [Solutions](https://www.krim.ai/solutions): the tangible surfaces — the Krimkar app with Kira inside it, video KYC, and Vox-In/Vox-Out voice.
 
 ## Writing
 - [The EU AI Act's High-Risk Clock](https://www.krim.ai/insights/the-eu-ai-act-high-risk-clock): credit scoring is high-risk under the EU AI Act; Articles 10, 12 and 14 read as engineering requirements.
@@ -43,5 +43,6 @@
 - [Company](https://www.krim.ai/company) · [Contact](https://www.krim.ai/contact)
 
 ## Notes
-- Krim does not publish customer names or deployment metrics. Government framing is capability, not a claimed track record.
+- Krim does not publish customer names or deployment metrics. Impact ranges are modelled, measured against each institution's own baseline.
 - Kovida and the AI underwriter are an active area of Krim research and engineering.
+- Krim is lending-only: no government or general-enterprise domain pages.

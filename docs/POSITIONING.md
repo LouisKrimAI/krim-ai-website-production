@@ -22,7 +22,7 @@ We are not abandoning the generality. We are choosing the **front door**.
 
 - **Lead with banking & financial services.** It is the largest, most regulated, most legacy-bound, most AI-anxious market on earth — and the one where Krim's core idea (proof before action) is not a nice-to-have but the unlock.
 - **Lending front-and-center** as the flagship and proving ground — origination → underwriting → servicing → collections → disputes/complaints → compliance reporting. This is where Krim is deepest and where the *World Lending Model* lives.
-- **"Regulated operations" demoted to secondary.** Still true, still on the site, but it is the *horizon*, not the pitch. A government / enterprise / MSME page each still exists, clearly framed as the same OS pointed at a different ruleset — capability fit, not claimed deployments.
+- **"Regulated operations" demoted to secondary, then the non-lending domains retired outright (2026-09-16).** The Government and Large Enterprise pages are gone — the site is now entirely lending, deepened by a Loan Products catalogue and a Solutions page (Krimkar & Kira, Video KYC, Voice) rather than widened into adjacent industries.
 - **The hero and tab title evolve** (user-approved: "evolve them"). Locked candidate below; final wording is signed off at the site phase, not unilaterally rewritten.
 
 This is a return to focus, not a pivot in substance. The product was always sharpest aimed at lending; the "regulated operations" generalisation made the homepage abstract. Banking-led makes the first ten seconds concrete: *a CRO reads the homepage and sees their own problem.*
@@ -121,11 +121,12 @@ KrimOS is unchanged in architecture; what changes is that **every layer is now d
 
 ---
 
-## 7. The domains (lending flagship; the rest demoted, not deleted)
+## 7. The domains (2026-09-16: lending-only — supersedes the "demoted, not deleted" framing)
 
-- **Lending — flagship.** Deeply documented; the homepage's centre of gravity; home of the World Lending Model.
-- **Banking & financial services (broad)** — the umbrella the homepage now lives under: deposits, servicing, payments operations, fraud/complaints — wherever a regulated money-action needs proof. Framed as capability fit.
-- **Government · Large Enterprise · MSME** — each keeps its page, each clearly framed as *the same OS pointed at a different ruleset.* Government = capability framing only, **no invented track record**. MSME = the regulation-grade rigour as a *confidence* play (and the bridge to the $5.7T access story). These are the "horizon," visibly secondary to banking in nav weight, homepage real-estate, and link priority.
+- **Lending — the only domain.** Deeply documented; the homepage's centre of gravity; home of the World Lending Model.
+- **Loan Products** — the catalogue: the major loan products KrimOS runs, and how the same validated lifecycle engine treats each differently (underwriting signals, compliance framework, servicing cadence, collections path).
+- **Solutions** — tangible, demoable capabilities: Krimkar & Kira (the customer app + advisor), Video KYC, Voice (Vox-In/Vox-Out servicing & collections calls).
+- **Government · Large Enterprise · MSME are retired as pages.** The owner's call: a site this focused should not spend nav weight or homepage real-estate on adjacent industries. MSME survives only as a loan-product category (business loan) and a buyer-type option in the contact form — not a domain.
 
 ---
 
@@ -141,7 +142,7 @@ The homepage should walk the buyer through the argument in order. Proposed spine
 6. **What it does** — the lending lifecycle as Karta co-workers; both sides of the wall.
 7. **Why it's safe to ship** — pre-execution validation + sovereignty + no-rip-no-replace; the deployment-chasm answer.
 8. **The dual ROI** — defend (erosion / cost-to-income) + unlock (access gap). The "Impacts to your business" section.
-9. **Domains** — lending flagship up top; government/enterprise/MSME as clearly-secondary cards.
+9. **Depth into lending** — Loan Products and Solutions as the next-step cards, in place of the retired domain pages.
 10. **Recognition + CTA** — NVIDIA Inception / DPIIT / STPI; "Book a demo."
 
 The other domains' pages keep their structure; only the homepage and KrimOS framing re-centre on banking/lending. The KrimOS layer pages each get a banking/lending lens added (the component described "through the lens of lending"), not a rebuild.
@@ -216,6 +217,6 @@ The site has three words for the market and they are **not** interchangeable. Di
 | **Banking** | the market & the ambition, in one punchy word | heroes, big statements (e.g. *"Safe Superintelligence for Autonomous Banking"*) |
 | **Banking & financial services** | the formal category descriptor | **once per page max** — meta/OG descriptions, JSON-LD, the "who we serve" line. Too long for headlines |
 | **Lending** | the flagship & proving ground — where we go concrete and deep | capabilities, the lifecycle, the World Lending Model, proof, domain depth. When a CRO must see *their actual operation* |
-| **Regulated operations** *(+ government / enterprise / MSME)* | the horizon / generalisation | secondary, sparingly — those specific pages only, **never the lead** |
+| **Regulated operations** | the horizon / generalisation (no dedicated pages since 2026-09-16 — Government and Large Enterprise retired) | secondary, sparingly, **never the lead** |
 
 **Rule of thumb:** naming the *market or ambition* → **Banking**. Being *concrete about the product* → **Lending**. The formal SEO/identity line → **banking & financial services**. The broader reach beyond banking → **regulated operations** (secondary). "Regulated operations" as a *lead* descriptor is retired (POSITIONING §1) — purge it from page metadata/H1s when found.

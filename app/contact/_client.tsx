@@ -35,7 +35,6 @@ const ROLES = [
   'Technology / Engineering',
   'Data / AI',
   'Executive (CEO/COO/Strategy)',
-  'Government / Public sector',
   'Other',
 ]
 const USE_CASES = [
@@ -51,8 +50,6 @@ const SECTORS = [
   'Bank',
   'Non-bank lender / Fintech',
   'MSME / SME lender',
-  'Government / Public sector',
-  'Enterprise (other regulated)',
   'Other',
 ]
 const REGIONS = ['US', 'UK', 'EU', 'India', 'Middle East', 'Africa', 'APAC', 'Global / multiple']

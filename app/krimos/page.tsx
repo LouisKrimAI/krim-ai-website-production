@@ -102,7 +102,7 @@ const ROLES: Role[] = [
   },
 ]
 
-// What adopting KrimOS changes — lending-focused; government is the one extension.
+// What adopting KrimOS changes — lending, end to end.
 const IMPACTS: [string, string][] = [
   [
     'Automate the work you couldn’t risk before',
@@ -278,17 +278,6 @@ export default function PlatformPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.1}>
-            <div className="mx-auto mt-12 max-w-[680px]">
-              <div className="glass lume p-7 text-center">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">Beyond lending</p>
-                <p className="mt-3 font-sans text-body text-ink-2">
-                  The same engine runs public-sector work too: citizen services that clear faster and
-                  stay fully accountable.
-                </p>
-              </div>
-            </div>
-          </Reveal>
         </Section>
 
         {/* ---- 6 · Close ---- */}

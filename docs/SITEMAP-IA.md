@@ -13,10 +13,9 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
   /platform/karta       The co-workers — operational decisioning today; AI underwriter is the direction
   /platform/kula        The enterprise interface — natural language; a role-tailored digital twin per user (in Kupa)
   /platform/kira        The customer advisor — every channel + the consumer app & public site (Krimkar)
-/lending              Domain · flagship — end-to-end lending operations (deeply documented)
-/government           Domain — public sector, sovereignty-led
-/enterprise           Domain — large regulated enterprise, operations at scale
-/msme                 Domain — small & mid enterprise, compliance without the team [logical — confirm]
+/lending              Flagship — end-to-end lending operations (deeply documented)
+/loan-products        The catalogue — major loan products, how KrimOS approaches each
+/solutions            Tangible capabilities — Krimkar app, Video KYC, Voice
 /epistemic-ai         The category — validation + learning as one epistemology (GEO play)
 /architecture         For engineers — runtime, integration fabric, substrate (GEO-strong)
 /research             The foundations & frontier — formal logic, the lending world model (intellect + GEO)
@@ -27,7 +26,7 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 /contact              Book a demo
 404
 ```
-**Header nav:** Platform · Domains ▾ (Lending · Government · Large Enterprise · MSME) · Epistemic AI · Trust · Company + **Book a demo**.
+**Header nav (2026-09-16, site repositioned lending-only):** KrimOS ▾ · Research ▾ · Lending ▾ (Lending overview · Loan Products · Solutions) · Company ▾ + **Book a demo**. Government and Large Enterprise domains retired; the old "Domains" column is now a single Lending pillar with depth.
 **Footer:** triangle mark · "Intelligence by policy." · full nav incl. Architecture / Research / Services / Blog · socials [PROVIDE] · newsletter.
 
 ## Homepage — sections
@@ -36,7 +35,7 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 3. **The three powers** — Validation · Intelligence · Sovereignty as three large glass cards. The heart of the page.
 4. **The flywheel** — one quiet visual: validation lets it act → action becomes record → record becomes intelligence → intelligence proposes better action. Safety and intelligence compounding each other.
 5. **The platform** — the architecture at a glance, one line per element → into /platform.
-6. **The domains** — four doors: Lending · Government · Large Enterprise · MSME. One OS, tailored per domain.
+6. **Depth into lending** — two doors: Loan Products (the catalogue) and Solutions (tangible capabilities — Krimkar, Video KYC, Voice). One OS, all-in on lending.
 7. **Proof & fit** — one condensed exhibit (a cleared action / ledger row, incl. an honest amber refusal) + the **three integration wheels** (Core systems · Channels & voice · Data & security).
 8. **Close** — sovereignty/deployment strip + Book a demo.
 
@@ -56,11 +55,9 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 
 **/lending** *(flagship — the deep one)* — Hero (run the whole loan lifecycle; validated, and learning) · The problem (two workforces split by a wall; operations are 40–60% of cost-per-loan; you can't deploy AI you can't explain) · The lifecycle (six stages, customer + back-office, scannable) · Compliance by jurisdiction (India RBI/Fair Practices · UK FCA/CONC · US FDCPA/TCPA/Reg F) · By role (the eight twins, light) · Impact (ranges, not commitments; the learning curve) · Deployment fit (on-prem / hybrid) · CTA.
 
-**/government** *(capability framing — no invented track record)* — Hero (public services that can answer for every action) · The challenge (legacy systems; every action needs a legal basis; citizen trust; data can't leave the jurisdiction) · Why Krim fits (sovereignty is decisive; validation = legal basis for each action; the ledger = public accountability) · Use cases (citizen communication · receivables: taxes & fees · casework & documents · benefits servicing) · Impact (faster response, cleared backlogs, lawful by construction, every action auditable) · Deployment (sovereign on-prem) · CTA: Start a conversation.
+**/loan-products** *(the catalogue — added 2026-09-16)* — Hero (one engine, every loan product runs on it) · Orienting section (same validated lifecycle; the underwriting signals, compliance checks and servicing cadence differ by product) · The product grid, grouped — Consumer/retail · Asset-backed/secured · Business & institutional · Priority-sector & specialized — each card: product, how KrimOS treats it differently, impact (reusing only the established lifecycle ranges, never a new invented per-product number) · Cross-link to `/lending`'s compliance-by-jurisdiction rather than duplicating it · CTA.
 
-**/enterprise** *(logical framing — confirm sectors)* — Hero (regulated operations, at scale) · Who (insurance, telecom, utilities, healthcare payers, large financial groups — high-volume regulated customer & back-office ops) · The challenge (scale across fragmented systems; multi-jurisdiction compliance; the cost of large ops teams; audit exposure; generic AI is unsafe in regulated comms) · Use cases (customer servicing · compliant outbound: collections, renewals, notices · back-office processing · disputes & complaints · compliance reporting) · Why Krim fits (validation makes regulated comms safe to automate; sovereignty for sensitive data; one OS over many systems; the world model lifts performance) · Impact (lower cost-to-serve, consistent compliance, audit-ready, scale without headcount) · Deployment (on-prem / hybrid) · CTA.
-
-**/msme** *(medium enterprises, any industry — confidence framing, confirm)* — Hero (regulation-grade AI workers, now for everyday operations) · Who (medium-sized enterprises in any industry — not heavily regulated, but still can't afford AI that gets it wrong) · The challenge (growth outpacing the team; customer service and back-office eat time and cost; off-the-shelf AI is unreliable — you can't trust it with customers or money) · Why Krim fits (the same validated, auditable, reliable AI workers the regulated giants use — automation you can actually trust; managed deployment, affordable and fast; intelligence that lifts operations over time) · Use cases (customer support & servicing · outbound: reminders, follow-ups, renewals · receivables / collections · document processing & back-office workflows) · Impact (automate customer + back-office work without a big team; reliable automation you can trust; enterprise-grade capability at mid-market reach) · Deployment (managed SaaS) · CTA.
+**/solutions** *(tangible capabilities — added 2026-09-16)* — Hero (the concrete things a customer sees, not the architecture) · Krimkar & Kira (teaser; links out to the full `/krimkar` page) · Video KYC (identity/onboarding, grounded in the KYC-turnaround impact stat) · Voice (Vox-In/Vox-Out, servicing & collections calls, 50+ languages) · CTA. Video for Krimkar/Video KYC deferred until footage exists — ships with static visual treatment.
 
 **/epistemic-ai** — Hero (the definition, answer-first) · Not autonomous, not "safe" (the neighbours) · The ceiling · The two tests, one epistemology (justify *and* revise belief) · Krim-Nyāya & the Mithila lineage · In practice (post-hoc vs pre-execution) · FAQ (+ FAQPage schema) · CTA.
 
@@ -83,5 +80,5 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 2. **/platform + its sub-pages** (kendra, kriya, karta, kula, kira — they set every pattern) → gate.
 3. **The hero**, as its own dedicated work order, once the site around it is right → gate.
 4. **/lending → /epistemic-ai → /contact** (flagship + funnel live) → gate.
-5. **/government → /enterprise → /msme → /trust → /architecture → /research → /services → /company → /blog → 404** → gate.
+5. **/loan-products → /solutions → /trust → /architecture → /research → /services → /company → /blog → 404** → gate.
 6. **QA pass** (the checklist in KRIM-BRIEF's protocol) + Lighthouse.

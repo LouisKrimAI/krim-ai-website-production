@@ -28,7 +28,7 @@ Every fact, claim and on-brand line for **krim.ai**, reconciled from two sources
 - **Closing signature:** *Intelligence by policy. The AI your regulator can read.*
 - **Audience:** Heads of AI, CTOs, Chief Lending & Risk Officers, Heads of Operations & Compliance, and product/engineering evaluators at banks and NBFCs across the US, UK and India.
 - **Contact:** sales@krim.ai · krim.ai · +1 510 345 5686 · US · UK · India
-- **Primary CTA:** **"Book a demo"** (secondary: "See how it works"; /government uses "Start a conversation"). *(Reconciled to KRIM-BRIEF; earlier drafts said "Request a pilot.")*
+- **Primary CTA:** **"Book a demo"** (secondary: "See how it works"). *(Reconciled to KRIM-BRIEF; earlier drafts said "Request a pilot.")*
 
 **Reusable on-brand lines** (verbatim — lead sections with these): "The AI your regulator can read." · "Every action validated before it executes." · "Compliance as physics." · "No rip. No replace." · "Safety is the architecture, not an add-on." · "Pre-execution, not post-audit." · "One stack. Both sides of the wall." · "Sovereign by construction. Auditable by default." · "Validation is the runtime, not a wrapper bolted on." · "The runtime is the product." · "Sovereignty is a commitment, not a deployment option." · "Intelligence by policy." · "The operating system for the operations that cannot afford to be wrong."
 
@@ -260,17 +260,73 @@ Footer line: **Every row, both sides** — each action passes the 33-validator g
 
 ---
 
+## Solutions — by loan product (added 2026-09-16, for `/loan-products`)
+Eyebrow: ONE ENGINE, EVERY PRODUCT · Headline: **The same validated lifecycle, tuned to what's being lent.**
+Body: Kendra, Kriya and Karta run identically underneath every product — the same Perceive→Reason→Plan→Validate→Act sequence, the same 33-validator gate, the same ledger. What changes per product is the underwriting signal it reads, which compliance framework governs it, the servicing cadence, and the collections/hardship path. This is a **product taxonomy and mechanics table, not a per-product performance claim** — "likely impact" copy on the page must draw only from the ranges already established in the Proof — impact table above (origination throughput, no-human-touch servicing, roll-rate movement, compliance speed, same-day sanction-to-disbursal for fast unsecured lending), applied where the product's own mechanics make it relevant. Never state a new number per product that isn't in that table.
+
+*(Taxonomy adapted 2026-09-16 from `KRIMOS_CAPABILITIES_OVERVIEW.md`'s product list — an internal, India-only, ₹-denominated platform-capability export — restated here in market-general language with no rupee figures, and extended with standard lending-industry product categories the export was missing, so the site is never citing that internal doc directly.)*
+
+**Consumer / retail**
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Personal loan (unsecured) | Bureau score, income, existing obligations | The fastest sanction-to-disbursal path (same-day); no collateral, so hardship/restructuring is the primary cure path in collections |
+| Consumer durable / BNPL | Point-of-sale data, short repayment tenor | High-volume, low-ticket — servicing and collections primitives run at higher frequency over shorter cycles |
+| Credit card | Revolving-limit behaviour, utilisation, bureau | Continuous re-underwriting (limit management), not a one-time decision; billing-cycle disclosure rules apply |
+| Loan against securities / mutual funds / FD | Real-time, mark-to-market collateral value | Automated margin-call and top-up primitives triggered by market movement, not a fixed EMI schedule |
+
+**Asset-backed / secured**
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Gold loan | Collateral purity/weight certification, LTV | Valuation and custody-chain checks before disbursal; recovery is auction/repossession, a distinct path from unsecured hardship handling |
+| Two-wheeler loan | Asset value, dealer/point-of-sale data | High-volume onboarding through the dealer channel; repossession-linked collections at default |
+| Car / commercial vehicle loan | Asset valuation, usage class (personal vs. commercial) | Longer tenor; commercial-vehicle loans add usage/route compliance checks personal vehicles don't need |
+| Home loan / mortgage | Property title, valuation, long-tenor income stability | Longest underwriting cycle (title/legal checks); servicing spans years, so early-warning and re-engagement matter most |
+| Loan against property (LAP) | Property valuation, existing encumbrance | Similar title/legal diligence to mortgages, shorter tenor, business-purpose end-use checks |
+
+**Business & institutional**
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Business loan (incl. MSME) | GST filings, bank statements, cash-flow signals, promoter/entity credit history | Underwriting reads business documents instead of consumer bureau data; collections operate B2B, not consumer-hardship rules |
+| Working capital / cash credit / overdraft | Drawing power against receivables/stock, transaction turnover | Revolving, not term — continuous drawing-power monitoring replaces a fixed repayment schedule |
+| Supply-chain finance / invoice discounting | Anchor-buyer creditworthiness, invoice/receivable verification | Underwriting looks at the anchor and the invoice, not the borrower alone; disbursal is milestone/invoice-triggered |
+| Equipment / machinery finance | Asset type, resale value, end-use | Asset-backed like vehicle finance, with equipment-specific valuation and depreciation schedules |
+
+**Priority-sector & specialized**
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Education loan | Course/institution, co-applicant income, future earning potential | Moratorium-aware servicing (repayment starts after course completion); co-applicant/guarantor checks up front |
+| Agricultural loan / Kisan Credit Card | Land holding, crop cycle, seasonal cash flow | Repayment scheduled to harvest cycles, not monthly EMI; priority-sector reporting obligations apply |
+| Microfinance / joint-liability-group loans | Group-liability dynamics, field verification | Weekly/fortnightly group-repayment cadence; fair-practices handling is the most conservative in the catalogue, given the sector's history |
+| Short-term / express loan (STPL) | Minimal-document, existing-customer or thin-file signals | The same same-day sanction-to-disbursal path proven for unsecured personal, pushed to its fastest; highest-frequency, lowest-ticket underwriting |
+| Medical / emergency loan | Speed-prioritised income/bureau check | Same fast-disbursal path as STPL, with provider-linked disbursal verification |
+
+---
+
 ## Proof — impact
 Eyebrow: PROVEN IMPACT · Headline: **Outcomes across the lending lifecycle.**
-Framing: calibrated to typical retail-lending deployments and benchmarked against the institution's own baseline during the 30-day proof of value. **Ranges, not commitments.**
+Framing: **modelled on a mid-sized NBFC — ₹3,000 crore book, 100,000 active loans — at full deployment.** Scale on **live account count**, never per rupee of book (staffing per rupee varies more than thirtyfold across lender types). Measured against the institution's own baseline in the 30-day proof of value.
 
 | Area | Metric | Metric |
 |---|---|---|
-| Origination | 5–10× document throughput per analyst | Days → hours onboarding turnaround |
-| Servicing | 40–70% self-serve resolution | 30–50% lower assisted handling time |
-| Collections | 1–3 pp DPD 1–30 roll-rate reduction | 25–40% right-party-contact uplift |
-| Compliance | Days → minutes audit-ready reporting | 100% of regulated actions pre-validated |
-| Operating model | Weeks → hours journey build time | Quarterly → weekly strategy iteration |
+| Origination | 28% → 41% of leads become applications (46% more loans from the same leads) | 5–10× document throughput per analyst; KYC 2–4 days → under 30 min |
+| Underwriting | 5–10% → 60% of files clear every policy check with no manual touch | 3–6 days → same day, sanction to disbursal (unsecured personal) |
+| Documentation | eNACH on 45–60% → 94% of new mandates | First-EMI bounce from no live mandate 12–18% → 4% |
+| Servicing | 2 in 3 contacts resolved with no human touch | Average speed of answer 95 sec → 12 sec, abandons 11% → under 3% |
+| Collections | Roll rate (DPD 1–30 to 31–60) **32% → 26.5%**; NPA formation −17%, ≈₹19 cr/yr | 58% → 95% of DPD 1–90 accounts getting three or more compliant contacts; right-party contact 54% → 65% |
+| Compliance | Contact compliance from a 1% sample → every action screened before execution | Conduct breach to detection 30–60 days → same day, blocked before it executes |
+| Operating model | 1.8× the volume with the same team (7.7 → 4.2 staff per 1,000 live loans) | Cost to serve −45%, ≈₹20.6 cr/yr |
+
+**Headline total:** ≈**₹40 crore a year** on a ₹3,000 crore book — cost saved plus losses avoided. The growth lever is deliberately excluded from the total.
+
+> **Claim-integrity note (2026-09-16).** The roll-rate figure is the **steady-state median of a 4,000-trial Monte Carlo** (`krim-commercial/foundation/_rollrate_model.md`: 5.8pp, range 3.2–8.2), cross-checked against the impact study's own outcome table ("32% → 28–29% yr 1, 26–27% steady"). Two superseded figures must not be reinstated:
+> - **"1–3 pp roll-rate reduction"** was a deliberately safe *website* floor, not a modelled ceiling; the model calls applying it analytically "a category error."
+> - **"−34% / roll rate 32% → 21% / ₹33 cr"** appeared in the 10-Sep canon table but sits **above the model's own p90** and drops its overlap haircut and efficacy factor. Reconciled down to −17% / ₹19 cr on 2026-09-16 by owner decision, across all four decks.
+>
+> The credit figure is also the **most derived** number here. −17% NPA formation already sits above the 5–15% band published collections-analytics programmes achieve; the defence is that those benchmarks never touched mandate failure or bounce-reason routing, which are origination and payments fixes that merely show up in the collections bucket. If that defence is challenged, fall back to the p10: **3.2pp and ₹16 crore**.
 
 **Learning curve (from Krim-Learn):** first-quarter baseline → measurable gains by Q2 → materially better than go-live by year two.
 
