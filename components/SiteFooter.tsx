@@ -7,6 +7,7 @@
 
 import Link from 'next/link'
 import KrimLogoAnimated from './KrimLogoAnimated'
+import RegionSwitcher from './RegionSwitcher'
 import { NAV_COLUMNS } from './nav'
 
 const DEMO_HREF = '/contact'
@@ -99,14 +100,17 @@ export default function SiteFooter() {
         </div>
 
         {/* legal strip */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-3">
-          <span>© {new Date().getFullYear()} Krim</span>
-          <a href="/privacy" className="inline-block py-2 transition-colors hover:text-ink-2">
-            Privacy
-          </a>
-          <a href="/terms" className="inline-block py-2 transition-colors hover:text-ink-2">
-            Terms
-          </a>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-3">
+            <span>© {new Date().getFullYear()} Krim</span>
+            <a href="/privacy" className="inline-block py-2 transition-colors hover:text-ink-2">
+              Privacy
+            </a>
+            <a href="/terms" className="inline-block py-2 transition-colors hover:text-ink-2">
+              Terms
+            </a>
+          </div>
+          <RegionSwitcher />
         </div>
       </div>
     </footer>

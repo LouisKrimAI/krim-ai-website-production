@@ -18,6 +18,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import KrimLogoAnimated from './KrimLogoAnimated'
+import RegionSwitcher from './RegionSwitcher'
 import { NAV_COLUMNS as COLUMNS, NAV_TOP as NAV } from './nav'
 
 const OUT_SOFT = [0.16, 1, 0.3, 1] as const
@@ -168,6 +169,8 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
 
           <span aria-hidden className="mx-1 h-4 w-px bg-white/10" />
 
+          <RegionSwitcher />
+
           <a
             href={DEMO_HREF}
             className="rounded bg-mint px-5 py-2 font-sans text-[13.5px] font-medium text-on-mint transition-colors duration-fast hover:bg-mint-bright"
@@ -209,9 +212,12 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
                 ))}
               </div>
             ))}
-            <a href={DEMO_HREF} className="mt-4 inline-block rounded bg-mint px-5 py-2.5 font-sans text-[14px] font-medium text-on-mint">
-              Book a demo
-            </a>
+            <div className="mt-5 flex items-center justify-between gap-4">
+              <RegionSwitcher />
+              <a href={DEMO_HREF} className="inline-block rounded bg-mint px-5 py-2.5 font-sans text-[14px] font-medium text-on-mint">
+                Book a demo
+              </a>
+            </div>
           </div>
         </nav>
       )}

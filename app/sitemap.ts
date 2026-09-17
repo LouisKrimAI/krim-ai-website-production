@@ -1,10 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { POSTS } from './insights/_posts'
+import { LIVE_REGIONS, REGIONAL_PATHS } from '@/lib/regions'
 
 /**
  * Sitemap — every indexable route, generated at build. Referenced by the
  * `Sitemap:` line in public/robots.txt. Blog posts are appended from the
  * single source of truth (app/insights/_posts.ts) so new writing is never orphaned.
+ * Region variants (LIVE_REGIONS × REGIONAL_PATHS, lib/regions.ts) are appended
+ * separately below — same priority/frequency as their Global counterpart.
  */
 
 const BASE = 'https://www.krim.ai'
@@ -51,5 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly' as Change,
     priority: 0.6,
   }))
-  return [...staticEntries, ...postEntries]
+  const regionEntries = LIVE_REGIONS.flatMap((region) =>
+    REGIONAL_PATHS.map((path) => {
+      const globalPath = path === '/' ? '' : path
+      const match = ROUTES.find((r) => r.path === globalPath)
+      return {
+        url: `${BASE}/${region}${globalPath}`,
+        changeFrequency: match?.changeFrequency ?? 'monthly',
+        priority: match?.priority ?? 0.7,
+      }
+    })
+  )
+  return [...staticEntries, ...regionEntries, ...postEntries]
 }

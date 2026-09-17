@@ -1,5 +1,5 @@
 /**
- * Edge middleware — two responsibilities:
+ * Edge middleware — four responsibilities:
  *
  * 1. HTTP Basic auth on /admin and /api/admin (single-operator dashboard).
  *    If creds aren't configured the area returns 503 rather than open access.
@@ -9,7 +9,9 @@
  *    by default, which Chrome stores in its memory cache and serves stale within
  *    a session even when ignoring must-revalidate. Middleware runs at the edge
  *    before framework headers and takes precedence. Static assets (_next/static)
- *    keep their own immutable headers — excluded from the matcher below.
+ *    keep their own immutable headers — excluded from the matcher below. This
+ *    also means a geo-redirect response (below) is never cached and served to
+ *    the wrong visitor.
  *
  * 3. Apex → www redirect, with a carve-out for the service-worker kill switch.
  *    A pre-Next deployment of krim.ai registered a service worker in visitors'
@@ -21,9 +23,26 @@
  *    self-destroying workers in public/), while every other apex request
  *    redirects to www. Requires the Vercel dashboard redirect for krim.ai to
  *    be DISABLED so these requests reach the app at all.
+ *
+ * 4. Region redirect — India/USA/SEA/MENA (lib/regions.ts). Resolution order:
+ *    an explicit krim_region cookie wins over IP geolocation, which wins over
+ *    no redirect at all (= the visitor sees the existing unprefixed "Global"
+ *    site, unchanged — see lib/regions.ts's file header for why that isn't a
+ *    fifth route tree). Only fires on REGIONAL_PATHS; every other route is
+ *    untouched. Known crawlers are exempted entirely so every region stays
+ *    independently indexable — this is a personalization redirect (307,
+ *    never a permanent 301/308), since the same URL must resolve differently
+ *    for the next visitor from a different country.
  */
 
 import { NextResponse, type NextRequest } from 'next/server'
+import { REGIONAL_PATHS, REGION_COOKIE, isLiveRegion, parseRegionalPath, regionForCountry } from './lib/regions'
+
+// Crawlers must always get the exact URL they requested — never geo-redirected —
+// so every region stays independently crawlable and indexable (this is also the
+// reason this whole system uses distinct URLs per region rather than an
+// invisible same-URL content swap).
+const CRAWLER_UA = /GPTBot|OAI-SearchBot|ClaudeBot|Claude-User|PerplexityBot|Googlebot|Google-Extended|Bingbot|bingbot/i
 
 export const config = {
   matcher: [
@@ -63,6 +82,39 @@ export function middleware(req: NextRequest) {
     url.host = 'www.krim.ai'
     url.port = ''
     return NextResponse.redirect(url, 308)
+  }
+
+  // ── Region redirect ──────────────────────────────────────────────────────────
+  if (!CRAWLER_UA.test(req.headers.get('user-agent') ?? '')) {
+    const { region: currentRegion } = parseRegionalPath(pathname)
+
+    if (isLiveRegion(currentRegion)) {
+      // Already on a region-prefixed path (e.g. a shared /us/lending link) —
+      // the URL wins, never bounce it. Just sync the cookie so a subsequent
+      // visit to a bare path (e.g. /trust) lands back here.
+      if (req.cookies.get(REGION_COOKIE)?.value !== currentRegion) {
+        const res = NextResponse.next()
+        res.cookies.set(REGION_COOKIE, currentRegion, { path: '/', maxAge: 31536000, sameSite: 'lax' })
+        res.headers.set('Cache-Control', 'no-store')
+        return res
+      }
+    } else if (REGIONAL_PATHS.includes(pathname)) {
+      const cookieValue = req.cookies.get(REGION_COOKIE)?.value
+      const cookieRegion = isLiveRegion(cookieValue) ? cookieValue : undefined
+      // 'global' is a real cookie value (the visitor explicitly picked Global
+      // in the switcher) — it must suppress geo resolution, not fall through it.
+      const target =
+        cookieValue === 'global' ? undefined : cookieRegion ?? regionForCountry(req.headers.get('x-vercel-ip-country'))
+
+      if (target) {
+        const suffix = pathname === '/' ? '' : pathname
+        const url = req.nextUrl.clone()
+        url.pathname = `/${target}${suffix}`
+        const res = NextResponse.redirect(url, 307)
+        res.cookies.set(REGION_COOKIE, target, { path: '/', maxAge: 31536000, sameSite: 'lax' })
+        return res
+      }
+    }
   }
 
   // ── Admin auth ──────────────────────────────────────────────────────────────
