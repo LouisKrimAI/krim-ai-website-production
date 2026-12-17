@@ -18,13 +18,16 @@ export default function Analytics() {
     <>
       {plausible ? (
         <>
-          {/* Extended Plausible script — includes outbound-links, file-downloads,
-              form-submissions. Custom URL is tied to the Krim Plausible site;
-              rotate here if the site is re-registered. */}
+          {/* The per-site script (pa-PSXmeR1239Y3AAsgVTBZy.js) 404'd on every
+              page in production, verified 2026-12-17, so nothing was being
+              recorded. This is Plausible's standard extended script: it is not
+              tied to a per-site id, so it cannot rot the same way, and it keeps
+              outbound-links / file-downloads / tagged-events. The site is still
+              identified by data-domain. */}
           <Script
             async
             data-domain={plausible}
-            src="https://plausible.io/js/pa-PSXmeR1239Y3AAsgVTBZy.js"
+            src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"
             strategy="afterInteractive"
           />
           {/* Init snippet — copied verbatim from the Plausible dashboard for the

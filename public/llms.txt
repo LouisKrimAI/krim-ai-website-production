@@ -37,7 +37,7 @@ The borrower app (K-Cash), the browser workspace your staff run the floor from (
 - [Explain the Decision, Not the Model](https://www.krim.ai/insights/explain-the-decision-not-the-model): regulators never asked you to open the black box; they asked you to explain the decision.
 - [What Epistemic AI Means](https://www.krim.ai/insights/what-epistemic-ai-means): generative AI is trained to be plausible, agentic AI to act; epistemic AI is the missing third — validated before it fires, its reasoning legible end to end.
 - [The World-Model Moment](https://www.krim.ai/insights/the-world-model-moment): AI's frontier is moving from predicting the next word to predicting the next state of a world. A lending operation is a world too — where is its record?
-- [RBI Has Set the Bar for AI Lending. Almost No One Can Clear It.](https://www.krim.ai/insights/rbi-model-risk-management-2026-ai-lending): RBI's 2026 Model Risk Management draft quietly rewrites the rules for AI in lending.
+- [RBI Has Set the Bar for AI Lending. Almost No One Can Clear It.](https://www.krim.ai/insights/rbi-model-risk-management-2026-ai-lending): RBI's 2026 Model Risk Management Guidance, final since 3 December, quietly rewrites the rules for AI in lending.
 - [The automation gap](https://www.krim.ai/insights/the-automation-gap): why the most consequential work still runs by hand.
 - [The cost of being wrong](https://www.krim.ai/insights/the-cost-of-being-wrong): what a non-compliant action costs a lender.
 - [The credit gap is an operations problem](https://www.krim.ai/insights/the-credit-gap-is-an-operations-problem).

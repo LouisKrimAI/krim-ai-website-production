@@ -28,7 +28,7 @@ Every fact, claim and on-brand line for **krim.ai**, reconciled from two sources
 - **Promise:** *Every action validated before it executes.* **The AI your regulator can read.**
 - **Closing signature:** *Intelligence by policy. The AI your regulator can read.*
 - **Audience:** Heads of AI, CTOs, Chief Lending & Risk Officers, Heads of Operations & Compliance, and product/engineering evaluators at banks and NBFCs across the US, UK and India.
-- **Contact:** sales@krim.ai · krim.ai · +1 510 345 5686 · US · UK · India
+- **Contact:** sales@krim.ai · krim.ai · +91 75459 55500 · US · UK · India
 - **Primary CTA:** **"Book a demo"** (secondary: "See how it works"). *(Reconciled to KRIM-BRIEF; earlier drafts said "Request a pilot.")*
 
 **Reusable on-brand lines** (verbatim — lead sections with these): "The AI your regulator can read." · "Every action validated before it executes." · "Compliance as physics." · "No rip. No replace." · "Safety is the architecture, not an add-on." · "Pre-execution, not post-audit." · "One stack. Both sides of the wall." · "Sovereign by construction. Auditable by default." · "Validation is the runtime, not a wrapper bolted on." · "The runtime is the product." · "Sovereignty is a commitment, not a deployment option." · "Intelligence by policy." · "The operating system for the operations that cannot afford to be wrong."
@@ -636,7 +636,7 @@ Eyebrow: FROM PILOT TO SCALE · Headline: **From deep-dive to production go-live
 Headline: **Book a demo.**
 Body: See KrimOS on the stack you already run — and a path from pilot to go-live.
 Form fields: institution · role · work email · message → routes to sales@krim.ai. `[PROVIDE]` scheduling option (Cal.com).
-sales@krim.ai · krim.ai · +1 510 345 5686 · US · UK · India
+sales@krim.ai · krim.ai · +91 75459 55500 · US · UK · India
 
 ---
 

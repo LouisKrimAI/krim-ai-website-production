@@ -56,7 +56,7 @@ AI" (implies no human; regulators reject it) and "safe AI" (defensive; doesn't r
 - Epistemic AI: https://krim.ai/epistemic-ai
 - Architecture: https://krim.ai/architecture
 - Trust & security: https://krim.ai/trust
-- Contact: https://krim.ai/contact — sales@krim.ai — +1 510 345 5686
+- Contact: https://krim.ai/contact — sales@krim.ai — +91 75459 55500
 ```
 
 In `robots.txt`, explicitly allow AI crawlers:
@@ -88,7 +88,7 @@ Sitemap: https://krim.ai/sitemap.xml
   "email": "sales@krim.ai",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+1-510-345-5686",
+    "telephone": "+91-75459-55500",
     "email": "sales@krim.ai",
     "contactType": "sales"
   },

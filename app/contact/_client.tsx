@@ -347,8 +347,8 @@ export function DemoForm({ onSuccess }: { onSuccess?: () => void } = {}) {
             sales@krim.ai
           </a>{' '}
           or call{' '}
-          <a href="tel:+15103455686" className="underline underline-offset-4 hover:text-mint">
-            +1 510 345 5686
+          <a href="tel:+917545955500" className="underline underline-offset-4 hover:text-mint">
+            +91 75459 55500
           </a>
           .
         </p>

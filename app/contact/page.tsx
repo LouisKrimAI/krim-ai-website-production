@@ -71,8 +71,8 @@ export default function ContactPage() {
                   sales@krim.ai
                 </a>
                 <span aria-hidden className="hidden text-ink-3 sm:inline">·</span>
-                <a href="tel:+15103455686" className="underline-offset-4 transition-colors hover:text-mint hover:underline">
-                  +1 510 345 5686
+                <a href="tel:+917545955500" className="underline-offset-4 transition-colors hover:text-mint hover:underline">
+                  +91 75459 55500
                 </a>
               </p>
             </Reveal>

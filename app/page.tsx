@@ -81,7 +81,7 @@ const orgLd = {
   email: 'sales@krim.ai',
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+1-510-345-5686',
+    telephone: '+91-75459-55500',
     email: 'sales@krim.ai',
     contactType: 'sales',
   },
