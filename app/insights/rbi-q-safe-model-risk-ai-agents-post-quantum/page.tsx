@@ -10,6 +10,17 @@
  * not claims of deployed post-quantum capabilities." Do not reinstate any of
  * them from the old draft.
  *
+ * REVISED 2026-12-17 from the owner's updated draft. The substantive changes:
+ * the "proposed milestones" sentence no longer says "None of them binds a
+ * lender today" (it now reads "not in themselves binding RBI deadlines"); the
+ * hash-chain / batch-signing sentence is hedged to what the mechanisms can
+ * support; the provider question names hybrid post-quantum key exchange and
+ * scopes Google's change to the Chrome Root Store, distinct from private PKIs;
+ * and a dated NITI Aayog update note was added. Two sources were appended (NITI
+ * Aayog QRAF, the Q-SAFE Committee Report itself), so refs [1]-[6] keep their
+ * numbers. The DST source URL was replaced because the old dst.gov.in path 404s.
+ * All eight source URLs were checked, 2026-12-17.
+ *
  * The slug is unchanged from the first build. Nothing was ever published under
  * it, and it carries better search terms than the V3 filename (post-quantum).
  *
@@ -117,7 +128,9 @@ const SOURCES = [
   },
   {
     label: 'DST — Quantum-Safe Ecosystem in India roadmap',
-    href: 'https://dst.gov.in/sites/default/files/Quantum-Safe-Ecosystem-in-India.pdf',
+    // The dst.gov.in path this pointed at returns 404. Verified 2026-12-17:
+    // this is where the roadmap PDF is actually served.
+    href: 'https://master-dst.digifootprint.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf',
   },
   { label: 'NIST — IR 8547', href: 'https://csrc.nist.gov/pubs/ir/8547/final' },
   {
@@ -127,6 +140,14 @@ const SOURCES = [
   {
     label: 'Google — Keeping HTTPS connections safe in Chrome',
     href: 'https://blog.google/security/keeping-https-connections-safe-in-chrome/',
+  },
+  {
+    label: 'NITI Aayog — Quantum Risk Assessment Framework (December 2026), p. 30',
+    href: 'https://www.niti.gov.in/sites/default/files/2026-12/Quantum-Risk-Assessment-Framework.pdf#page=30',
+  },
+  {
+    label: 'RBI — Q-SAFE Committee Report, 9 December 2026',
+    href: 'https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1330&UrlPage=',
   },
 ]
 
@@ -216,6 +237,7 @@ export default function Page() {
         <NoteAside title="2035 is a planning horizon">
           It is not a forecast of when quantum computers will break current encryption, nor a
           universal Indian regulatory deadline.
+          <Ref n={4} />
         </NoteAside>
       </Reveal>
 
@@ -283,21 +305,21 @@ export default function Page() {
       <Reveal>
         <p className="font-sans text-body text-ink-2">
           These are different jobs done by different mechanisms. Hashing, encryption, signatures
-          and trusted timestamps each answer a different question. Integrity can be anchored in
-          independent hash chains; long-term verifiability is maintained by{' '}
-          <span className="text-ink">renewing the evidence record</span> before its mechanisms age
-          out. Batch signing cuts overhead, provided the inclusion proofs, ordering and timestamping
-          hold.
+          and trusted timestamps each answer a different question. Hash chains with independently
+          anchored roots can support integrity.{' '}
+          <span className="text-ink">Timely renewal of evidence records</span> can help preserve
+          long-term verifiability. Batch signing may reduce overhead, provided inclusion proofs,
+          ordering and trusted timestamping remain dependable.
           <Ref n={5} />
         </p>
 
         <NoteH2 id="direction">The regulatory direction</NoteH2>
         <p className="mt-5 font-sans text-body text-ink-2">
-          RBI released its Q-SAFE committee report for public feedback on 9 December 2026. Its SETU
-          framework proposes a phased transition, from governance and cryptographic discovery
-          through testing and migration. These are{' '}
-          <span className="text-ink">proposed milestones</span>. None of them binds a lender
-          today.
+          RBI released its Q-SAFE committee report for public feedback on 9 December 2026.
+          <Ref n={8} /> Its SETU framework proposes a phased transition, from governance and
+          cryptographic discovery through testing and migration. These are{' '}
+          <span className="text-ink">proposed milestones</span>, informed by the national roadmap,
+          and are not in themselves binding RBI deadlines.
         </p>
         <dl className="mt-8 border-t border-soft">
           {DIRECTION.map((d) => (
@@ -316,6 +338,12 @@ export default function Page() {
           <Ref n={3} /> <Ref n={4} />
         </p>
 
+        <NoteAside title="Update, 17 December 2026">
+          NITI Aayog&rsquo;s Quantum Risk Assessment Framework reinforces this distinction: 2029 is
+          a financial-sector planning assumption, not a compliance deadline.
+          <Ref n={7} />
+        </NoteAside>
+
         <NoteH2 id="start">Start with the evidence that must last</NoteH2>
         <p className="mt-5 font-sans text-body text-ink-2">
           A practical programme begins with an accountable executive and a{' '}
@@ -324,24 +352,29 @@ export default function Page() {
           confidentiality and verifiability, then test migration paths in non-production.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          Ask providers how they will upgrade hybrid transport, signatures and key management, and
-          where classical dependencies remain. Public browser certificate changes should be
-          considered separately from API and other TLS clients.
+          Ask providers how they will migrate to{' '}
+          <span className="text-ink">hybrid post-quantum key exchange</span> and update signature
+          and key-management mechanisms, and where classical dependencies remain. Google&rsquo;s
+          planned Chrome certificate changes concern chains leading to roots in the Chrome Root
+          Store; they should be considered separately from private PKIs, API clients and other TLS
+          environments.
           <Ref n={6} />
         </p>
 
         <NoteH2 id="krim">An engineering question for governed AI</NoteH2>
         <p className="mt-5 font-sans text-body text-ink-2">
           Where agent governance meets cryptographic resilience is an open architectural
-          question, and one we are working on: cryptographic agility, evidence anchoring,
-          cryptographic inventories and policy-driven key management. This is{' '}
-          <span className="text-ink">active research, not deployed post-quantum capability</span>.
+          question, and one we are working on:{' '}
+          <span className="text-ink">cryptographic agility, evidence anchoring</span>, cryptographic
+          inventories and policy-driven key management. This is active research, not deployed
+          post-quantum capability.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           Four things are worth settling as the framework firms up: the scope of the proposed
           tracks, what is expected on evidence retention and verification, how third-party
-          dependencies are treated, and whether a common cryptographic inventory format would be
-          worth having.
+          dependencies are treated, and whether{' '}
+          <span className="text-ink">a common cryptographic inventory format</span> would be worth
+          having.
         </p>
 
       </Reveal>

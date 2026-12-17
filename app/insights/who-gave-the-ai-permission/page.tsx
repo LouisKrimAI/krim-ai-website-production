@@ -7,6 +7,14 @@
  * different, shorter article built around one fictional collections example.
  * Rendered verbatim; the only omission is the byline (see below).
  *
+ * REVISED 2026-12-17 from the owner's updated draft: the RAAI guidance is given
+ * its full title, the regulatory-status note now says plainly that the
+ * four-question framework is not RBI-prescribed and points at MRM paragraphs
+ * 54-59, the RAAI paragraph span 139-142 is restored (see the verification note
+ * at its call site), the Intervention question is reworded to the capability
+ * rather than the control, and the KrimOS paragraph is stated as design intent.
+ * Diagrams, imagery and layout are unchanged.
+ *
  * PUBLISHED 2026-12-15. It was held behind `draft: true` while the V3 copy was
  * reviewed; that flag is gone, so the article is on the /insights grid, in the
  * sitemap, indexable, and hand-added to public/llms.txt (a static file the flag
@@ -45,7 +53,10 @@ export const metadata = articleMetadata(POST)
 const LD_EXTRAS = {
   about: {
     '@type': 'Thing',
-    name: 'RBI Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector',
+    // Must track the title used in the body and the source list -- geo-kit.md
+    // requires the entity name exactly, and this is the surface a machine reads
+    // literally.
+    name: 'RBI Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026',
     url: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0',
   },
   keywords:
@@ -74,7 +85,7 @@ const QUESTIONS = [
   { term: 'Evidence', def: 'Can the institution reconstruct the relevant checks and outcome?' },
   {
     term: 'Intervention',
-    def: 'Can an independent control suspend the agent, with an appropriate fallback?',
+    def: 'Can the agent be suspended independently of its operation, with an appropriate fallback?',
   },
 ]
 
@@ -113,7 +124,7 @@ const RECORD = [
 const SOURCES = [
   {
     label:
-      'RBI — Responsible Adoption of Artificial Intelligence in the Financial Sector (10 December 2026)',
+      'RBI — Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026 (10 December 2026)',
     href: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0',
   },
   {
@@ -229,18 +240,28 @@ export default function Page() {
           conditions were respected.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          RBI&rsquo;s Guidance on Responsible Adoption of Artificial Intelligence in the Financial
-          Sector (RAAI), issued on 10 December 2026, brings this distinction into focus. Read
-          alongside the Model Risk Management (MRM) Guidance issued on 3 December, it provides a
-          useful direction for institutions deploying AI across lending operations.
+          RBI&rsquo;s Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance)
+          in the Financial Sector, 2026, issued on 10 December 2026, brings this distinction into
+          focus. Read alongside the Model Risk Management (MRM) Guidance issued on 3 December, it
+          provides a useful direction for institutions deploying AI across lending operations.
           <Ref n={1} /> <Ref n={2} />
         </p>
       </Reveal>
 
       <Reveal>
         <NoteAside title="Regulatory status">
-          RAAI is voluntary, principle-based guidance; existing obligations continue to apply.
-          The frameworks below are Krim&rsquo;s reading of it; RBI prescribes no such checklist.
+          RAAI is voluntary, principle-based guidance; existing obligations continue to apply. The
+          frameworks below are Krim&rsquo;s reading of it; the four-question framework is{' '}
+          <span className="text-ink">not an RBI-prescribed checklist</span>. The MRM Guidance
+          separately sets out expectations for regulated
+          {/* VERIFIED 2026-12-17 against the final 3 Dec MRM text at source [2]
+              (rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240), not the earlier
+              consultation draft: 54 opens "In respect of generative, agentic or
+              other emerging categories of AI models"; 56 is "Robust human
+              oversight and appropriate risk mitigants"; 57-59 cover automation
+              bias, oversight expertise and periodic review. That is agent scope
+              and oversight. Do not widen this span without reading it again. */}
+          entities, including agent scope and oversight (paragraphs 54&ndash;59).
         </NoteAside>
       </Reveal>
 
@@ -269,21 +290,27 @@ export default function Page() {
         </p>
 
         <NoteH2 id="questions">Before an agent is allowed to act</NoteH2>
-        {/* The V3 draft cited "RAAI paragraphs 139-142". That span could NOT be
-            verified: RBI's HTML notification page truncates at paragraph 67 and
-            both the guidance PDF and the Q-SAFE report PDF are behind a bot
-            check. What IS confirmed verbatim from the notification page is the
-            section itself — the table of contents lists "Guidance VII -
-            Generative and Agentic AI" with sub-section "B. Agentic and
-            Autonomous AI", and paragraph 9 refers to "autonomous or agentic AI
-            systems". So this cites the section, which is checked, rather than
-            four paragraph numbers, which are not — the site publicly claims in
-            /insights/the-model-nobody-can-validate that every paragraph
-            reference is checked against the primary text. Restore the numbers
-            if and when someone reads the PDF and confirms them. */}
+        {/* The paragraph span is VERIFIED, 2026-12-17, against the primary
+            text. An earlier build pulled it because RBI's HTML notification page
+            was truncating at paragraph 67; that page now serves the guidance in
+            full (to paragraph 175), and 139-142 were read directly off it:
+              139 — the scope of autonomy, "the actions, systems, data and tools
+                    to which the AI Agent has access", permissions limited
+              140 — boundaries between autonomous action and human approval
+              141 — compounded risk across other AI systems, APIs, external tools
+              142 — material actions "identified and, where necessary,
+                    reconstructed"
+            which is exactly the Scope / Authority / Evidence reading below. The
+            site publicly claims in /insights/the-model-nobody-can-validate that
+            every paragraph reference is checked against the primary text, so do
+            not widen this span without reading it again.
+
+            "Guidance VII" is checked off the same page: its contents list reads
+            "Guidance VII - Generative and Agentic AI", immediately before
+            "Guidance VIII - Customer Protection". */}
         <p className="mt-5 font-sans text-body text-ink-2">
-          RAAI takes this up directly, in Guidance VII on generative and agentic AI. Our reading
-          is that four questions deserve particular attention:
+          RAAI takes this up directly, in Guidance VII on generative and agentic AI (paragraphs
+          139&ndash;142). Our reading is that four questions deserve particular attention:
         </p>
         <dl className="mt-6 border-t border-soft">
           {QUESTIONS.map((q) => (
@@ -298,19 +325,22 @@ export default function Page() {
         </dl>
         <p className="mt-6 font-sans text-body text-ink-2">
           These controls complement, rather than replace, model evaluation. A highly accurate model
-          can still act outside its authority. A permissioned system can still make errors within
-          its authority.
+          can still <span className="text-ink">act outside its authority</span>. A permissioned
+          system can still make errors within its authority.
         </p>
 
         <NoteH2 id="evidence">What would an auditor need to see?</NoteH2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
           Return to the repayment example. Suppose the borrower later disputes what was agreed. The
-          lender needs more than a transcript or a dashboard showing that the agent completed a
-          task.
+          lender needs{' '}
+          <span className="text-ink">more than a transcript or a dashboard</span> showing that the
+          agent completed a task.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           A useful action record could identify the relevant customer interaction, the proposed
-          change, the applicable policy version, the authority or approval, and the final result.
+          change,{' '}
+          <span className="text-ink">the applicable policy version, the authority or approval</span>
+          , and the final result.
           Where appropriate, it should include references to supporting records rather than
           duplicating sensitive data.
         </p>
@@ -368,11 +398,11 @@ export default function Page() {
 
         <NoteH2 id="krim">Governance at the point of execution</NoteH2>
         <p className="mt-5 font-sans text-body text-ink-2">
-          KrimOS separates{' '}
-          <span className="text-ink">proposing an action from authorising it</span>. Policy,
-          permissions and risk controls are evaluated{' '}
-          <span className="text-mint">before execution</span>, and the outcome is recorded with the
-          evidence that supports it.
+          KrimOS is designed to separate{' '}
+          <span className="text-ink">proposing an action from authorising it</span>. The design
+          evaluates applicable policy, permissions and risk controls{' '}
+          <span className="text-mint">before execution</span> and preserves appropriate evidence of
+          the outcome.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           Coverage, deployment boundaries and evidence properties are assessed per implementation.

@@ -30,7 +30,7 @@ The borrower app (K-Cash), the browser workspace your staff run the floor from (
 
 ## Writing
 - [Will your AI audit trail survive 2035?](https://www.krim.ai/insights/rbi-q-safe-model-risk-ai-agents-post-quantum): RBI's Q-SAFE report read against the long life of lending records — post-quantum readiness is not only about keeping information secret, but about keeping evidence authentic over time.
-- [Who gave the AI permission?](https://www.krim.ai/insights/who-gave-the-ai-permission): RBI's responsible AI guidance points at operational authority, not model accuracy — which actions an agent may take, under what conditions, and how a lender evidences that those conditions held.
+- [Who gave the AI permission?](https://www.krim.ai/insights/who-gave-the-ai-permission): RBI's responsible AI guidance points at operational authority rather than, primarily, model accuracy — which actions an agent may take, under what conditions, and how a lender evidences that those conditions held.
 - [The EU AI Act's High-Risk Clock](https://www.krim.ai/insights/the-eu-ai-act-high-risk-clock): credit scoring is high-risk under the EU AI Act; Articles 10, 12 and 14 read as engineering requirements.
 - [Your Compliance Team Is Right to Say No](https://www.krim.ai/insights/your-compliance-team-is-right): the question that kills AI pilots is the right question — how do we know the action was allowed?
 - [Collections Is a Sequence Problem](https://www.krim.ai/insights/collections-is-a-sequence-problem): cure comes from a sequence of contacts; the unit of liability is the individual touch.

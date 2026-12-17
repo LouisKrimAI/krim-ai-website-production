@@ -44,10 +44,14 @@ export function Ref({ n }: { n: number }) {
  * highlight, and it must not compete with the article's signature block.
  */
 export function NoteAside({ title, children }: { title: string; children: React.ReactNode }) {
+  // py-8 and body-sm, not py-6/caption: these notes started as one-line caveats
+  // and now run to several sentences, which at 13px was ~9 lines of unbroken
+  // small grey type on mobile. body-sm carries no line-height of its own, so
+  // leading-relaxed below still governs.
   return (
-    <aside className="my-10 border-y border-soft py-6">
+    <aside className="my-10 border-y border-soft py-8">
       <p className="font-mono text-label-micro uppercase text-gold">{title}</p>
-      <p className="mt-3 font-sans text-caption leading-relaxed text-ink-2">{children}</p>
+      <p className="mt-3 font-sans text-body-sm leading-relaxed text-ink-2">{children}</p>
     </aside>
   )
 }
@@ -100,8 +104,10 @@ export function SourceList({
       {/* A heading, not a styled <p>: the citation list is a real section of
           the document, and both the source draft and assistive tech treat it
           as one. Sized to the label scale deliberately. */}
-      <h2 className="font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">Sources</h2>
-      <ol className="mt-4 space-y-3 font-mono text-caption leading-relaxed text-ink-3">
+      <h2 className="font-mono text-label-micro uppercase text-ink-3">Sources</h2>
+      {/* space-y-4, not -3: at eight entries most labels wrap on mobile, and a
+          12px gap against ~8px intra-item leading fused the list into one block. */}
+      <ol className="mt-4 space-y-4 font-mono text-caption leading-relaxed text-ink-3">
         {items.map((s, i) => (
           <li key={s.href} id={`s${i + 1}`} className="flex gap-3">
             <span aria-hidden className="shrink-0 text-cyan">
@@ -111,7 +117,7 @@ export function SourceList({
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="-my-2 inline-block py-2 underline decoration-soft underline-offset-4 transition-colors hover:text-mint"
+              className="-my-3 inline-block py-3 underline decoration-ink-3/50 underline-offset-4 transition-colors hover:text-mint"
             >
               {s.label}
             </a>
