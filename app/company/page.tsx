@@ -54,7 +54,7 @@ const FOUNDERS = [
     // Owner-supplied background, 2026-12-17. 19 years is the figure from his
     // two most recent bios; an older one said 17 -- use 19. "MSME" is left as
     // the sector, NOT narrowed to "MSME lending", which he did not claim.
-    name: 'Louis Parkinson',
+    name: 'Louis Oliphant Parkinson',
     role: 'Co-Founder & COO',
     bio: '19 years of leadership across international NGOs, MSME, deep tech and fintech, in the UK, US, Europe, Africa, India and Australia. Previously CRO of Saarthi.ai.',
     linkedin: 'https://www.linkedin.com/in/louis-oliphant-parkinson/',
@@ -242,8 +242,8 @@ export default function CompanyPage() {
                 </h2>
                 <p className="mx-auto mt-6 max-w-[54ch] font-sans text-body-lg text-ink-2">
                   Vishwa Nath Jha built Saarthi.ai into India&rsquo;s largest voice AI platform for
-                  banks and lenders. He and Louis Parkinson are building KrimOS with the engineers
-                  and bankers below.
+                  banks and lenders. He and Louis Oliphant Parkinson are building KrimOS with the
+                  engineers and bankers below.
                 </p>
               </div>
             </Reveal>
