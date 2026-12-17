@@ -19,9 +19,9 @@ import HomeBody from '@/components/home/HomeBody'
 export const metadata: Metadata = {
   // The suffix exists only so two open tabs are tellable apart; the live
   // homepage keeps the owner-set title from app/layout.tsx.
-  // absolute, so the sitewide "— Krim · Safe Superintelligence" template does
+  // absolute, so the sitewide "— Krim" template does
   // not stack a second brand clause onto a tab that is only a comparison aid
-  title: { absolute: 'Krim - Regulated Autonomy · previous' },
+  title: { absolute: 'Krim - Sovereign Superintelligence for Lending · previous' },
   description:
     'KrimOS is the operating system for lending: AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',
   robots: { index: false, follow: false, nocache: true },

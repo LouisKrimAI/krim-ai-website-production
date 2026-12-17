@@ -46,12 +46,18 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.krim.ai'),
   title: {
-    // Homepage tab title is owner-set (2026-08-22): "Krim - Regulated
-    // Autonomy". Every other page reads "{Page} — Krim · Safe
-    // Superintelligence". The keyword-rich lending positioning lives in the
-    // description / OG titles, where it does the SEO work.
-    default: 'Krim - Regulated Autonomy',
-    template: '%s — Krim · Safe Superintelligence',
+    // Homepage tab title is owner-set (2026-12-17, superseding "Krim -
+    // Regulated Autonomy"): "Krim - Sovereign Superintelligence for Lending".
+    // It matches the locked hero line and now carries the lending category in
+    // the one place every tab, bookmark and search result shows.
+    //
+    // The per-page suffix is deliberately just "— Krim". The old "— Krim ·
+    // Safe Superintelligence" cost 31 characters before a page name started,
+    // which pushed a dozen article titles past the ~60 chars Google renders
+    // and truncated the words doing the SEO work. The brand line lives in the
+    // homepage title, the descriptions and the OG titles.
+    default: 'Krim - Sovereign Superintelligence for Lending',
+    template: '%s — Krim',
   },
   description:
     'KrimOS is the operating system for lending: AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',

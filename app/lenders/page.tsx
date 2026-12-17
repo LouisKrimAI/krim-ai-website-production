@@ -36,7 +36,7 @@ const DESC =
   'Banks, NBFCs, digital-first lenders, vehicle finance, mortgage and microfinance run one lifecycle under different pressure. KrimOS is one runtime under all.'
 
 export const metadata: Metadata = {
-  // 'Lenders' alone rendered as "Lenders — Krim · Safe Superintelligence" and
+  // 'Lenders' alone rendered as "Lenders — Krim" and
   // matched nothing anyone searches. This is the query an NBFC or a bank
   // actually types.
   title: 'AI for banks and non-bank lenders',

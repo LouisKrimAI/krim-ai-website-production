@@ -112,10 +112,13 @@ Copy is design material, not decoration. Render the route's copy from its deck
 - **Specific beats clever.** Factual claims trace to `krim-content.md` only.
 - **Consistent vocabulary through a flow.** A label labels; an example demonstrates.
 - **Errors don't apologise and are never vague.** Empty states invite action.
-- The brand line is "Safe Superintelligence"; homepage tab title is exactly
-  `Krim - Regulated Autonomy` (owner-set 2026-08-24); other pages use
-  `{Page} — Krim · Safe Superintelligence`. Keep "superintelligence" to the
-  brand line — body copy for regulated buyers stays concrete and credible.
+- Homepage tab title is exactly `Krim - Sovereign Superintelligence for Lending`
+  (owner-set 2026-12-17, superseding `Krim - Regulated Autonomy`). Every other
+  page uses `{Page} — Krim` — the suffix is short on purpose, because the old
+  `— Krim · Safe Superintelligence` spent 31 characters before the page name
+  and truncated a dozen article titles in search results. Keep
+  "superintelligence" to the brand line and the homepage title; body copy for
+  regulated buyers stays concrete and credible.
 
 ---
 

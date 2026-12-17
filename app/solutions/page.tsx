@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.krim.ai/solutions' },
   openGraph: {
     images: ['/opengraph-image'],
-    title: 'Solutions — Krim · Safe Superintelligence',
+    title: 'Solutions — Krim',
     description:
       'KrimOS runs the borrower’s app, video KYC, voice, the desk your staff work from and the officer at the door — every action proved against your policy before it happens.',
     url: 'https://www.krim.ai/solutions',

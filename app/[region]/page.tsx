@@ -31,11 +31,14 @@ const DESCRIPTION: Record<LiveRegion, string> = {
   mena: 'KrimOS is the operating system for lending, designed for lenders in the Gulf and Egypt: AI co-workers that run the whole loan lifecycle, with every action they take checked against your rules before it runs.',
 }
 
+// No leading "Krim for": the sitewide template appends "— Krim", so that
+// rendered as "Krim for India — Krim". These say what the page is instead,
+// which also puts the category in front of the brand in search results.
 const TITLE: Record<LiveRegion, string> = {
-  in: 'Krim for India',
-  us: 'Krim for United States',
-  sea: 'Krim for Southeast Asia',
-  mena: 'Krim for MENA',
+  in: 'AI for lending in India',
+  us: 'AI for lending in the United States',
+  sea: 'AI for lending in Southeast Asia',
+  mena: 'AI for lending in the Middle East',
 }
 
 export function generateMetadata({ params }: { params: { region: LiveRegion } }): Metadata {

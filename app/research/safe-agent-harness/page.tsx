@@ -23,7 +23,7 @@ import { IMAGE_MANIFEST } from '@/lib/image-manifest'
 const GATE = IMAGE_MANIFEST['/images/harness/harness-gate.webp']
 
 export const metadata: Metadata = {
-  // Plain title — the layout template appends "— Krim · Safe Superintelligence";
+  // Plain title — the layout template appends "— Krim";
   // the old "· Krim Research" suffix double-branded the tab.
   title: 'Safe Agent Harness',
   description:
