@@ -28,10 +28,6 @@ import { useCallback, useEffect, useState } from 'react'
 const STORAGE_KEY = 'krim-theme'
 type Theme = 'light' | 'dark'
 
-function systemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-}
-
 function setMeta(theme: Theme) {
   document
     .querySelector('meta[name="theme-color"]')
@@ -41,11 +37,11 @@ function setMeta(theme: Theme) {
 /** Writes the DOM directly. Deliberately outside React: no provider, no context,
  *  so a theme change never re-renders the tree — which is what stops
  *  framer-motion replaying every entrance mid-scroll. */
-function paint(theme: Theme, pref: 'system' | Theme) {
+function paint(theme: Theme) {
   const root = document.documentElement
   root.setAttribute('data-theme-switching', '')
   root.setAttribute('data-theme', theme)
-  root.setAttribute('data-theme-pref', pref)
+  root.setAttribute('data-theme-pref', theme)
   root.style.colorScheme = theme
   setMeta(theme)
   // two frames: long enough for the new colours to commit, short enough that
@@ -65,14 +61,11 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     read()
     setMeta(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark')
 
-    // follow the OS only while the visitor has not chosen for themselves
-    const mq = window.matchMedia('(prefers-color-scheme: light)')
-    const onSystem = () => {
-      if (document.documentElement.getAttribute('data-theme-pref') !== 'system') return
-      paint(systemTheme(), 'system')
-      read()
-    }
-    mq.addEventListener('change', onSystem)
+    // NO OS listener, by design. The site opens dark for everyone (owner,
+    // 2026-12-17) and only an explicit toggle moves it, so there is no
+    // 'system' preference left for prefers-color-scheme to drive. Re-adding a
+    // matchMedia follower here would silently undo that default the moment a
+    // visitor's machine switched to light.
 
     // back/forward cache restores the old DOM — re-resolve on the way back in
     const onShow = (e: PageTransitionEvent) => {
@@ -84,14 +77,13 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY) return
       const v = e.newValue
-      const pref = v === 'light' || v === 'dark' ? v : 'system'
-      paint(pref === 'system' ? systemTheme() : pref, pref)
+      // cleared in the other tab means back to the default, which is dark
+      paint(v === 'light' ? 'light' : 'dark')
       read()
     }
     window.addEventListener('storage', onStorage)
 
     return () => {
-      mq.removeEventListener('change', onSystem)
       window.removeEventListener('pageshow', onShow)
       window.removeEventListener('storage', onStorage)
     }
@@ -99,7 +91,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
 
   const toggle = useCallback(() => {
     const next: Theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'
-    paint(next, next)
+    paint(next)
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {

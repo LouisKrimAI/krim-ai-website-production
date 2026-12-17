@@ -86,10 +86,11 @@ export const metadata: Metadata = {
  * and on every change.
  */
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#09090C' },
-    { media: '(prefers-color-scheme: light)', color: '#F2F5F9' },
-  ],
+  // ONE value, deliberately not media-gated. The site opens dark for everyone
+  // (owner, 2026-12-17), so gating the browser chrome on prefers-color-scheme
+  // would hand a light-OS visitor light chrome above a dark page. ThemeToggle
+  // patches this tag imperatively when the visitor chooses light.
+  themeColor: '#09090C',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -103,11 +104,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Never next/script (afterInteractive = deferred = a guaranteed flash)
             and never type="module" (implicitly deferred).
 
+            DARK IS THE DEFAULT, and it does NOT follow the OS (owner,
+            2026-12-17). Only an explicit stored 'light' produces the light
+            site; everything else resolves to dark, including a first visit on
+            a light-mode machine. Dark is the brand's primary canvas and the
+            ground the orb, the glass and the whole colour system were designed
+            on, so a first impression must not be left to the visitor's laptop.
             The server ships NO theme attribute, so the authored CSS defaults
-            are dark and a dark-preferring visitor sees zero change. A
-            light-preferring one has the attribute set before first style
-            resolution. Both flash directions are covered, and a storage-blocked
-            browser falls back to the CSS default, which is self-consistent.
+            are dark and the common path sees zero change; a storage-blocked
+            browser falls back to that same default, which is self-consistent.
 
             React never renders anything theme-dependent — the attribute lives
             outside React entirely. That is what keeps this clear of the
@@ -115,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var e=document.documentElement;try{var s=localStorage.getItem('krim-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');e.setAttribute('data-theme',t);e.setAttribute('data-theme-pref',s||'system');e.style.colorScheme=t}catch(_){e.setAttribute('data-theme','dark');e.setAttribute('data-theme-pref','system');e.style.colorScheme='dark'}})()",
+              "(function(){var e=document.documentElement;try{var s=localStorage.getItem('krim-theme');var t=s==='light'?'light':'dark';e.setAttribute('data-theme',t);e.setAttribute('data-theme-pref',t);e.style.colorScheme=t}catch(_){e.setAttribute('data-theme','dark');e.setAttribute('data-theme-pref','dark');e.style.colorScheme='dark'}})()",
           }}
         />
 
