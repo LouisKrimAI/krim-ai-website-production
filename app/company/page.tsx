@@ -41,12 +41,25 @@ const breadcrumbLd = {
   ],
 }
 
-const FOUNDER = {
-  name: 'Vishwa Nath Jha',
-  role: 'Founder & CEO',
-  bio: '16 years as an AI researcher, educator and entrepreneur. Previously founder of Saarthi.ai (2017–2025), India’s largest voice AI platform for banks and financial institutions.',
-  linkedin: 'https://www.linkedin.com/in/vishwanathjha1/',
-}
+// Founders. Keep each bio at or under Vishwa's length (174 chars) -- the two
+// cards sit side by side and an uneven pair reads as a ranking.
+const FOUNDERS = [
+  {
+    name: 'Vishwa Nath Jha',
+    role: 'Founder & CEO',
+    bio: '16 years as an AI researcher, educator and entrepreneur. Previously founder of Saarthi.ai (2017–2025), India’s largest voice AI platform for banks and financial institutions.',
+    linkedin: 'https://www.linkedin.com/in/vishwanathjha1/',
+  },
+  {
+    // No prior-company or tenure claim here, unlike Vishwa's: none is on
+    // record in this repo and this is a public page in a regulated context.
+    // Swap in the real credential line when the owner supplies it.
+    name: 'Louis Parkinson',
+    role: 'Co-Founder & COO',
+    bio: 'Leads Krim’s commercial and operating side: positioning, pricing, partnerships and how KrimOS is taken to market.',
+    linkedin: 'https://www.linkedin.com/in/louis-oliphant-parkinson/',
+  },
+]
 
 // Founding engineering team — name · prior / where they trained.
 const TEAM = [
@@ -55,7 +68,9 @@ const TEAM = [
   { name: 'Nakshatra Kanchan', note: 'FDE · IIT Patna', linkedin: 'https://www.linkedin.com/in/nakshatra-kanchan/' },
   { name: 'Mohit Singh', note: 'FDE · IIT Patna', linkedin: 'https://www.linkedin.com/in/mohit-singh-bb5430253/' },
   { name: 'Devansh Jindal', note: 'FDE · IIT Patna', linkedin: 'https://www.linkedin.com/in/devansh-jindal-409a75300/' },
-  { name: 'Divyansh Gupta', note: 'FDE · IIT Patna', linkedin: 'https://www.linkedin.com/in/divyanshg0319/' },
+  // Note is 'FDE' alone: every other entry carries '· <where they trained>',
+  // and that is not on record here. Add it when the owner supplies it.
+  { name: 'Pawan', note: 'FDE', linkedin: 'https://www.linkedin.com/in/pawan123/' },
 ]
 
 // Advisory board — senior banking & tech leaders (name · reference).
@@ -229,22 +244,30 @@ export default function CompanyPage() {
                 </h2>
                 <p className="mx-auto mt-6 max-w-[54ch] font-sans text-body-lg text-ink-2">
                   Vishwa Nath Jha built Saarthi.ai into India&rsquo;s largest voice AI platform for
-                  banks and lenders. The engineers and bankers below are building KrimOS.
+                  banks and lenders. He and Louis Parkinson are building KrimOS with the engineers
+                  and bankers below.
                 </p>
               </div>
             </Reveal>
 
             {/* Founder */}
             <Reveal delay={0.08}>
-              <div className="glass lume mx-auto mt-12 max-w-[660px] p-8 text-center md:p-9">
-                <h3 className="font-serif text-display-4 leading-none text-ink">{FOUNDER.name}</h3>
-                <p className="mt-2.5 font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
-                  {FOUNDER.role}
-                </p>
-                <p className="mx-auto mt-4 max-w-[52ch] font-sans text-body text-ink-2">{FOUNDER.bio}</p>
-                <div className="mt-5 flex justify-center">
-                  <LinkedInLink href={FOUNDER.linkedin} name={FOUNDER.name} />
-                </div>
+              {/* Grid items stretch by default, so both cards match height
+                  without a min-h floor; mt-auto pins the two LinkedIn links to
+                  a common baseline when the bios differ in length. */}
+              <div className="mx-auto mt-12 grid max-w-[920px] gap-6 md:grid-cols-2">
+                {FOUNDERS.map((f) => (
+                  <div key={f.name} className="glass lume flex h-full flex-col p-8 text-center md:p-9">
+                    <h3 className="font-serif text-display-4 leading-none text-ink">{f.name}</h3>
+                    <p className="mt-2.5 font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
+                      {f.role}
+                    </p>
+                    <p className="mx-auto mt-4 max-w-[52ch] font-sans text-body text-ink-2">{f.bio}</p>
+                    <div className="mt-auto flex justify-center pt-5">
+                      <LinkedInLink href={f.linkedin} name={f.name} />
+                    </div>
+                  </div>
+                ))}
               </div>
             </Reveal>
 
