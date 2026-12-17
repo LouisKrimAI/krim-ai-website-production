@@ -143,7 +143,7 @@ The homepage should walk the buyer through the argument in order. Proposed spine
 7. **Why it's safe to ship** — pre-execution validation + sovereignty + no-rip-no-replace; the deployment-chasm answer.
 8. **The dual ROI** — defend (erosion / cost-to-income) + unlock (access gap). The "Impacts to your business" section.
 9. **Depth into lending** — Loan Products and Solutions as the next-step cards, in place of the retired domain pages.
-10. **Recognition + CTA** — NVIDIA Inception / DPIIT / STPI; "Book a demo."
+10. **Recognition + CTA** — NVIDIA Inception / nasscom Gen AI Foundry / DPIIT / STPI; "Book a demo."
 
 The other domains' pages keep their structure; only the homepage and KrimOS framing re-centre on banking/lending. The KrimOS layer pages each get a banking/lending lens added (the component described "through the lens of lending"), not a rebuild.
 

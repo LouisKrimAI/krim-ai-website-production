@@ -1,7 +1,8 @@
 /**
- * Recognition — official programme marks: a NVIDIA Inception membership, a DPIIT
- * (Startup India) recognition, and STPI incubation. NOT customers, investors or
- * endorsements — the precise relationship lives in each mark's alt text.
+ * Recognition — official programme marks: a NVIDIA Inception membership, a
+ * nasscom Gen AI Foundry Program place, a DPIIT (Startup India) recognition,
+ * and STPI incubation. NOT customers, investors or endorsements — the precise
+ * relationship lives in each mark's alt text.
  *
  * Design: a quiet credential strip on the site's dark glass. Each mark is
  * monochrome white at reduced opacity (a CSS filter inverts the source PNG to a
@@ -14,6 +15,11 @@
 const MARKS = [
   { src: '/images/badges/dpiit-startup-india.png', alt: 'Recognised by DPIIT — Startup India' },
   { src: '/images/badges/nvidia-inception.png', alt: 'Member of NVIDIA Inception' },
+  // Traced from the owner's supplied artwork (2026-12-17), not an official
+  // download: the mark is a white silhouette with the card knocked out, which
+  // is all the brightness(0) invert(1) filter above needs. Native content was
+  // ~52px tall, so replace this with the official asset if nasscom supply one.
+  { src: '/images/badges/nasscom-genai-foundry.png', alt: 'Member of the nasscom Gen AI Foundry Program' },
   { src: '/images/badges/stpi.png', alt: 'Incubated at STPI' },
 ]
 

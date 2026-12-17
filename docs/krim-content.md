@@ -21,7 +21,7 @@ Every fact, claim and on-brand line for **krim.ai**, reconciled from two sources
 ## Global
 
 - **Company:** Krim — a technology research, product and services company. Markets: **US · UK · India** (2026).
-- **Recognition (confirmed; official badge images to be supplied):** NVIDIA Inception · DPIIT (Startup India) · STPI-incubated.
+- **Recognition (confirmed; official badge images to be supplied):** NVIDIA Inception · nasscom Gen AI Foundry Program · DPIIT (Startup India) · STPI-incubated.
 - `[OWNER DECISION 2026-12-01]` **The homepage hero lockup reads "KrimOS — The Agent Operating System for Lending."** This deliberately un-retires the agent-led descriptor for the homepage lockup only: the retirement note below refers to the older full string "agent-native operating system for end-to-end lending operations". The owner was shown that retirement and chose the agent-led form anyway. The formal descriptor for metadata, OG and JSON-LD is unchanged. Do not revert the hero lockup to the non-agent form without checking with the owner.
 - **Product:** **KrimOS** — the operating system for **banking & financial services**, **lending front-and-center**. *(Banking-led per `docs/POSITIONING.md`. "Regulated operations" is the secondary descriptor / horizon, not the lead. Lending is the flagship and proving ground; banking is the umbrella the homepage lives under. Earlier leads — "operating system for regulated operations" and "agent-native operating system for end-to-end lending operations" — are retired.)*
 - **One-line concept:** KrimOS is not software — it is an operating system for intelligence. The runtime is the product; the workflows that run inside it are how value is delivered.

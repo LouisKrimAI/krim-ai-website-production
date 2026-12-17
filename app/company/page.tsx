@@ -51,12 +51,12 @@ const FOUNDERS = [
     linkedin: 'https://www.linkedin.com/in/vishwanathjha1/',
   },
   {
-    // No prior-company or tenure claim here, unlike Vishwa's: none is on
-    // record in this repo and this is a public page in a regulated context.
-    // Swap in the real credential line when the owner supplies it.
+    // Owner-supplied background, 2026-12-17. 19 years is the figure from his
+    // two most recent bios; an older one said 17 -- use 19. "MSME" is left as
+    // the sector, NOT narrowed to "MSME lending", which he did not claim.
     name: 'Louis Parkinson',
     role: 'Co-Founder & COO',
-    bio: 'Leads Krim’s commercial and operating side: positioning, pricing, partnerships and how KrimOS is taken to market.',
+    bio: '19 years of leadership across international NGOs, MSME, deep tech and fintech, in the UK, US, Europe, Africa, India and Australia. Previously CRO of Saarthi.ai.',
     linkedin: 'https://www.linkedin.com/in/louis-oliphant-parkinson/',
   },
 ]
