@@ -1,20 +1,28 @@
 /**
  * / — the homepage (Global variant — see lib/regions.ts). Body shared with
- * the regional variants (app/[region]/page.tsx) via components/home/HomeBody.tsx.
- * Facts: docs/krim-content.md.
+ * the regional variants (app/[region]/page.tsx) via
+ * components/home-v2/HomeBodyV2.tsx.
+ *
+ * 2026-10-28: the restructured homepage was promoted from its /home-v2 draft
+ * route to the live homepage, here and on all four regional variants, so the
+ * five canonical alternates stay the same page. The previous body is parked at
+ * /home-v1 (noindex, unlinked) until the decision is settled.
+ *
+ * Facts: docs/krim-content.md. Plan: docs/HOMEPAGE-RESTRUCTURE-2026-09.md.
  */
 
 import type { Metadata } from 'next'
+import { regionAlternates } from '@/lib/regions'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
-import HomeBody from '@/components/home/HomeBody'
+import HomeBodyV2 from '@/components/home-v2/HomeBodyV2'
 
 export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.krim.ai' },
+  alternates: { canonical: 'https://www.krim.ai', languages: regionAlternates('') },
   openGraph: {
     images: ['/opengraph-image'],
     description:
-      'KrimOS is the operating system for lending: a world model with AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',
+      'KrimOS is the operating system for lending: AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',
     url: 'https://www.krim.ai',
     siteName: 'Krim',
     type: 'website',
@@ -30,7 +38,7 @@ const orgLd = {
   // Formal descriptor per docs/POSITIONING.md §11; areaServed = the five
   // encoded markets (lib/jurisdictions.ts is the single source).
   description:
-    'Krim is a technology research, product and services company. Its product, KrimOS, is the operating system for lending, where every action is validated before it executes.',
+    'Krim builds KrimOS, the operating system for lending, where every action is validated before it executes.',
   legalName: 'Krim SSI Labs',
   // CIN = the Indian registrar's company identifier. schema.org has no CIN
   // property, so it rides as a typed PropertyValue (the documented pattern).
@@ -85,7 +93,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       <SiteHeader scrollReveal />
-      <HomeBody />
+      <HomeBodyV2 />
       <SiteFooter />
     </>
   )

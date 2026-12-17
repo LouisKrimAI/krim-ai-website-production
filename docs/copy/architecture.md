@@ -3,10 +3,10 @@
 
 ## 1 · Hero
 EYEBROW: ARCHITECTURE
-H1: No rip. No replace.
-SUB: KrimOS sits on top of the systems you already run. It reads from them, writes back through validated channels, and orchestrates a workforce on top — without touching your source of truth.
+H1: Run it whole, or run it on top.
+SUB: Run the whole lending operation on KrimOS, or keep the systems you have as the record of truth and run the work on top. Either way every action clears the gate before it executes.
 CTA: Book a demo · Explore the platform →
-PRESENTATION: signature device — KrimOS as a clean layer settling over an existing estate; connectors reach down into the systems below; data flows both ways; nothing beneath is disturbed.
+PRESENTATION: signature device — KrimOS as a clean layer settling over an existing estate. It DRAWS FROM named service categories (bureaus, AA, KYC, payments, e-sign) and from typed SFTP feeds; the outbound arrow goes to borrowers, payment rails and e-sign, through the gate. **Never draw an arrow into a core, LOS or LMS — no such connector exists.** Nothing beneath is disturbed.
 
 ## 2 · The runtime
 EYEBROW: HOW IT RUNS
@@ -22,9 +22,9 @@ PRESENTATION: three quiet technical panels — memory · orchestration · domain
 
 ## 4 · The integration fabric
 EYEBROW: HOW IT CONNECTS
-H2: 40+ connectors. Event-driven, with a fallback for everything older.
-COPY: Core banking, servicing, CRM, telephony, messaging, payments, bureaus — KrimOS connects through 40+ pre-built adaptors. Where systems support it, integration is event-driven and real-time; where they don't, it falls back to batch. Either way, your systems stay canonical.
-PRESENTATION: a connector map — KrimOS reaching into named system categories; live vs batch shown subtly.
+H2: Run the whole operation on it. Or run it on top of what you keep.
+COPY: Bureaus, account aggregators, DigiLocker and KYC, payments and NACH, e-sign: KrimOS integrates directly with the services the credit workflow actually touches. Bulk borrower, repayment, contact and prospect files arrive by secure SFTP, typed on the way in. A lender’s own bureau, PAN and Aadhaar credentials are configured per organisation and go live only after a second person approves that exact configuration. [CLAIM FLOOR: no core / LOS / LMS adapters exist — never name one, never give a connector count.]
+PRESENTATION: a map of what KrimOS draws from — named service categories, with live events vs typed SFTP feeds shown subtly. No arrow into a core / LOS / LMS.
 
 ## 5 · One architecture, every market and domain
 EYEBROW: PORTABILITY

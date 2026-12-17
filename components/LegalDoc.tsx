@@ -76,7 +76,7 @@ export default function LegalDoc({ title, effectiveNote, intro, sections }: Lega
               <h1 className="mt-4 font-serif text-[clamp(2.1rem,4vw,2.9rem)] leading-tight text-ink">
                 {title}
               </h1>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">
+              <p className="mt-4 font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">
                 {effectiveNote}
               </p>
               <div className="mt-8 border-t border-soft pt-8">

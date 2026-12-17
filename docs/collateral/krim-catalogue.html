@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krim &mdash; Capability Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+html, body { font-family: 'Inter', sans-serif; background: #555;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.light { background: #FAFAFA; color: #1A1E47; }
+.dark  { background: #1A1E47; color: #EDEFF8; }
+
+.body { flex: 1; padding: 20px 26px 16px; display: flex; flex-direction: column; }
+.fill { flex: 1; }
+.rule { height: 1px; background: #D5D4CE; margin: 15px 0; }
+.dark .rule { background: #2E3563; }
+.lab { font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #C8973B; margin-bottom: 7px; }
+.dark .lab { color: #00FF87; }
+.p { font-size: 11px; line-height: 1.52; color: #40466B; }
+.dark .p { color: #C9CDE4; }
+.p em { font-style: normal; font-weight: 600; color: #1A1E47; }
+.dark .p em { color: #FFFFFF; }
+
+/* running head */
+.rhead { display: flex; align-items: center; justify-content: space-between; padding: 18px 26px 0; }
+.rhead img { height: 21px; width: auto; }
+.rh-r { display: flex; align-items: baseline; gap: 13px; }
+.rh-sec { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #6E739A; }
+.dark .rh-sec { color: #8E95BC; }
+.rh-pg { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; color: #C8973B; }
+.dark .rh-pg { color: #E6C178; }
+
+/* section opener on an item page */
+.sec-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; color: #C8973B; }
+.sec-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 33px;
+  line-height: 1.08; letter-spacing: -0.012em; color: #1A1E47; margin-top: 8px; max-width: 15cm; }
+.dark .sec-title { color: #FFFFFF; }
+.sec-sub { font-family: 'Lora', serif; font-size: 13.5px; line-height: 1.42; color: #5A6085;
+  margin-top: 9px; max-width: 13.5cm; }
+.sec-bar { height: 2px; width: 46px; background: #00794A; margin-top: 15px; }
+
+/* the item grid */
+.cat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px;
+  align-content: start; grid-auto-rows: minmax(172px, auto); }
+
+.eg { border-top: 2px solid #C8973B; background: #F4F3EE; border-radius: 0 0 5px 5px;
+  padding: 22px 24px 24px; margin-top: 22px; }
+.eg-l { font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #9A8451; }
+.eg-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 23px;
+  line-height: 1.18; color: #1A1E47; margin-top: 7px; }
+.eg-w { font-size: 11.6px; line-height: 1.52; color: #4A5070; margin-top: 9px; max-width: 14.6cm; }
+.item { background: #FFFFFF; border: 1px solid #E8E7E2; border-radius: 5px;
+  border-top: 2px solid #00794A; padding: 17px 18px 15px; display: flex; flex-direction: column; }
+.i-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18.5px;
+  line-height: 1.14; color: #1A1E47; }
+.i-what { font-size: 11px; line-height: 1.52; color: #40466B; margin-top: 9px; }
+.i-fill { flex: 1; min-height: 8px; }
+.i-who { font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #8E8C84; border-top: 1px solid #EAE9E4; margin-top: 14px; padding-top: 10px; }
+
+/* compact two-column rows, for the studios and the loan book */
+.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 18px; }
+.row { border-top: 1px solid #E4E3DE; padding: 10px 0 10px; }
+.row-n { font-size: 11.6px; font-weight: 600; color: #1A1E47; }
+.row-w { font-size: 9.8px; line-height: 1.42; color: #6E739A; margin-top: 3px; }
+.dark .row { border-top-color: #2E3563; }
+.dark .row-n { color: #FFFFFF; }
+.dark .row-w { color: #C6CBE2; }
+
+.fam { margin-top: 17px; }
+.fam-h { font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: #C8973B; border-bottom: 1px solid #E4E3DE; padding-bottom: 6px; }
+.fam-l { display: flex; flex-wrap: wrap; gap: 7px 9px; margin-top: 10px; }
+.chip { font-size: 10.4px; color: #1A1E47; background: #FFFFFF; border: 1px solid #E0DFDA;
+  border-radius: 3px; padding: 5px 11px; }
+
+/* contents */
+.toc-row { display: grid; grid-template-columns: 30px 1fr 34px; gap: 14px; align-items: baseline;
+  border-bottom: 1px solid #EAE9E4; padding: 11px 0; }
+.toc-n, .toc-p { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #C8973B; }
+.toc-p { text-align: right; }
+.toc-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; color: #1A1E47; }
+.toc-s { font-size: 9.6px; color: #6E739A; margin-top: 2px; }
+
+/* cover — the stacked-layers plate is already baked onto navy, so it carries
+   the full bleed without a halo, and the scrim only has to protect the type */
+.cov-bg { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0; }
+.cov-scrim { position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(10,13,38,0.82) 0%, rgba(10,13,38,0.30) 34%,
+    rgba(10,13,38,0.72) 66%, rgba(10,13,38,0.95) 100%); }
+.cover-z { position: relative; z-index: 2; }
+/* cover */
+.cov { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 30px 8px; }
+.cov-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 60px; line-height: 1.02;
+  letter-spacing: -0.015em; color: #FFFFFF; margin-top: 20px; }
+.cov-t .g { color: #00FF87; }
+.cov-s { font-family: 'Lora', serif; font-size: 16px; line-height: 1.45; color: #C6CBE2;
+  margin-top: 18px; max-width: 13cm; }
+
+.verdict { font-family: 'Lora', serif; font-style: italic; font-weight: 600; font-size: 17px;
+  line-height: 1.3; color: #1A1E47; padding-bottom: 4px; }
+.dark .verdict { color: #FFFFFF; }
+.verdict .g { color: #00794A; }
+.dark .verdict .g { color: #00FF87; }
+
+.foot { border-top: 1px solid #D5D4CE; margin: 0 26px; padding: 10px 0 17px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6E739A; }
+.dark .foot { border-top-color: #2E3563; color: #8E95BC; }
+.foot .mid { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #1A1E47; }
+.dark .foot .mid { color: #FFFFFF; }
+.foot .end { text-align: right; }
+</style>
+</head>
+<body>
+
+<div class="page dark">
+  <img class="cov-bg" src="assets/layers-cover-baked.jpg" alt="">
+  <div class="cov-scrim"></div>
+  <div class="rhead cover-z"><img src="assets/KRIM-horizontal-mint.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">India</span></div></div>
+  <div class="cov cover-z">
+    <p class="lab">KrimOS &middot; Capability catalogue</p>
+    <p class="cov-t">What it<br><span class="g">runs.</span></p>
+    <p class="cov-s">KrimOS runs the repeatable work of a lending operation. AI co-workers do the job, your policy clears every move they make before it happens, and the reasoning is written down as it goes.</p>
+  </div>
+  <div class="foot cover-z" style="border-top-color:rgba(255,255,255,0.14)"><span>Krim SSI Labs</span><span class="mid">&nbsp;</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Contents</span><span class="rh-pg">02</span></div></div>
+  <div class="body">
+    <p class="lab">Contents</p>
+    <p class="sec-title">What is in here.</p>
+    <div class="sec-bar"></div>
+    <div style="margin-top:18px">
+      <div class="toc-row"><span class="toc-n">01</span><div><p class="toc-t">Sourcing &amp; onboarding</p><p class="toc-s">Finding the borrower, taking the application, and knowing who they are.</p></div><span class="toc-p">04</span></div>
+      <div class="toc-row"><span class="toc-n">02</span><div><p class="toc-t">Underwriting &amp; disbursal</p><p class="toc-s">Assembling the file, testing it against your policy, and releasing the money.</p></div><span class="toc-p">05</span></div>
+      <div class="toc-row"><span class="toc-n">03</span><div><p class="toc-t">Servicing &amp; payments</p><p class="toc-s">The years between the first payment and the last.</p></div><span class="toc-p">06</span></div>
+      <div class="toc-row"><span class="toc-n">04</span><div><p class="toc-t">Collections &amp; hardship</p><p class="toc-s">Working the book without stepping outside the conduct rules.</p></div><span class="toc-p">07</span></div>
+      <div class="toc-row"><span class="toc-n">05</span><div><p class="toc-t">Closure, compliance &amp; audit</p><p class="toc-s">Proving what happened, and closing the loan properly.</p></div><span class="toc-p">08</span></div>
+      <div class="toc-row"><span class="toc-n">06</span><div><p class="toc-t">Across the lifecycle</p><p class="toc-s">What holds the whole operation, wherever the work happens.</p></div><span class="toc-p">09</span></div>
+      <div class="toc-row"><span class="toc-n">07</span><div><p class="toc-t">Build your own</p><p class="toc-s">The studios your teams work in.</p></div><span class="toc-p">10</span></div>
+      <div class="toc-row"><span class="toc-n">08</span><div><p class="toc-t">Also available</p><p class="toc-s">Other products, and the loan book this covers.</p></div><span class="toc-p">11</span></div>
+      <div class="toc-row"><span class="toc-n">09</span><div><p class="toc-t">How you start</p><p class="toc-s">Deep-dive, proof of value, go-live.</p></div><span class="toc-p">12</span></div>
+    </div>
+    <div class="fill"></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">02 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Orientation</span><span class="rh-pg">03</span></div></div>
+  <div class="body">
+    <p class="lab">How this is arranged</p>
+    <p class="sec-title">By the shape of a loan,<br>not the shape of our software.</p>
+    <div class="sec-bar"></div>
+    <p class="p" style="margin-top:20px; max-width:15.4cm">Every item below is a piece of work a lending operation repeats, and the desk whose budget carries it today. They are grouped the way a loan moves, from first contact to closure. Take one, take a cluster, or take all of them. Nothing here is a module you have to buy whole.</p>
+    <div class="rule"></div>
+    <p class="p" style="max-width:15.4cm">Underneath all of it sits the same arrangement: a co-worker proposes an action, the gate tests it against your policy before anything fires, and the action, its reasoning and its outcome land on one record. A refusal is kept as carefully as an execution.</p>
+    <div class="fill"></div>
+    <div class="rule"></div>
+    <p class="verdict">Work you can hand over, and still <span class="g">answer for</span>.</p>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">03 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 01</span><span class="rh-pg">04</span></div></div>
+  <div class="body">
+    <p class="sec-num">01</p>
+    <p class="sec-title">Sourcing &amp; onboarding</p>
+    <p class="sec-sub">Finding the borrower, taking the application, and knowing who they are.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">Lead &amp; prospect engagement</p><p class="i-what">Qualifies inbound and outbound leads, answers the product questions, and books the application.</p><div class="i-fill"></div><p class="i-who">Sales &amp; telesales</p></div>
+      <div class="item"><p class="i-name">Application intake</p><p class="i-what">Takes the application on any channel, checks it for completeness and chases what is missing.</p><div class="i-fill"></div><p class="i-who">Onboarding ops</p></div>
+      <div class="item"><p class="i-name">Contact centre</p><p class="i-what">Voice, WhatsApp, SMS and email. Every conversation leaves a decision trace.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Consumer app</p><p class="i-what">Self-serve origination, servicing and payments, with an assisted journey for borrowers who need one.</p><div class="i-fill"></div><p class="i-who">Digital</p></div>
+      <div class="item"><p class="i-name">Video KYC</p><p class="i-what">Guided, multilingual and liveness-checked, with the evidence pack assembled as it runs.</p><div class="i-fill"></div><p class="i-who">Onboarding ops</p></div>
+      <div class="item"><p class="i-name">KYC verification</p><p class="i-what">Document capture and checking, with what fails routed rather than rejected.</p><div class="i-fill"></div><p class="i-who">Onboarding ops</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">A lead arrives at eleven at night</p><p class="eg-w">The co-worker answers in the borrower&rsquo;s own language, checks eligibility against your policy, and books the application. Nobody is woken up.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">04 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 02</span><span class="rh-pg">05</span></div></div>
+  <div class="body">
+    <p class="sec-num">02</p>
+    <p class="sec-title">Underwriting &amp; disbursal</p>
+    <p class="sec-sub">Assembling the file, testing it against your policy, and releasing the money.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">Income &amp; employment verification</p><p class="i-what">Gathers the evidence and reconciles it, flagging what does not agree.</p><div class="i-fill"></div><p class="i-who">Credit ops</p></div>
+      <div class="item"><p class="i-name">Credit assessment support</p><p class="i-what">Assembles the file, tests it against your credit policy and surfaces every exception.</p><div class="i-fill"></div><p class="i-who">Credit</p></div>
+      <div class="item"><p class="i-name">Underwriter &amp; officer copilot</p><p class="i-what">Drafts the recommendation with its reasoning attached. The officer decides.</p><div class="i-fill"></div><p class="i-who">Credit</p></div>
+      <div class="item"><p class="i-name">Sanction &amp; offer</p><p class="i-what">Builds the sanction letter and the key facts statement from the decision that was actually made.</p><div class="i-fill"></div><p class="i-who">Credit ops</p></div>
+      <div class="item"><p class="i-name">Agreement &amp; mandate</p><p class="i-what">Signature and the repayment mandate registered before anything is released.</p><div class="i-fill"></div><p class="i-who">Disbursal ops</p></div>
+      <div class="item"><p class="i-name">Disbursement &amp; release</p><p class="i-what">Four eyes before money moves, and a hold when the sanction letter and the agreement disagree.</p><div class="i-fill"></div><p class="i-who">Disbursal ops</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">The sanction letter and the agreement disagree</p><p class="eg-w">The money stays put. The file goes to a credit officer with both documents and the rule that stopped it attached.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">05 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 03</span><span class="rh-pg">06</span></div></div>
+  <div class="body">
+    <p class="sec-num">03</p>
+    <p class="sec-title">Servicing &amp; payments</p>
+    <p class="sec-sub">The years between the first payment and the last.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">Kira, the borrower&rsquo;s advisor</p><p class="i-what">One relationship across every channel, in the borrower&rsquo;s own language.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Payment posting</p><p class="i-what">Matches receipts to accounts and works the ones that do not match.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Statements &amp; notices</p><p class="i-what">Generated, checked for disclosure and delivered on the borrower&rsquo;s own channel.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Complaints &amp; grievance</p><p class="i-what">Logged, routed and tracked to closure against the timetable you are held to.</p><div class="i-fill"></div><p class="i-who">Grievance</p></div>
+      <div class="item"><p class="i-name">Live agent desktop</p><p class="i-what">Queues, escalations and approvals, where your people pick up whatever is handed over.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Repayment reminders</p><p class="i-what">Due-date and overdue reminders on the channel the borrower answers, inside the contact-hour rules.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">A borrower asks to move their due date</p><p class="eg-w">The co-worker checks what your policy allows, makes the change, and the next statement goes out already reflecting it.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">06 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 04</span><span class="rh-pg">07</span></div></div>
+  <div class="body">
+    <p class="sec-num">04</p>
+    <p class="sec-title">Collections &amp; hardship</p>
+    <p class="sec-sub">Working the book without stepping outside the conduct rules.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">Delinquency treatment</p><p class="i-what">Works the early buckets on whichever channel each borrower actually answers.</p><div class="i-fill"></div><p class="i-who">Collections</p></div>
+      <div class="item"><p class="i-name">Promise-to-pay</p><p class="i-what">Captures and confirms the promise, then follows it through to the payment.</p><div class="i-fill"></div><p class="i-who">Collections</p></div>
+      <div class="item"><p class="i-name">Collections strategy</p><p class="i-what">Sets the treatment ladder, the channel and the timing for each segment.</p><div class="i-fill"></div><p class="i-who">Collections</p></div>
+      <div class="item"><p class="i-name">Agency &amp; field allocation</p><p class="i-what">Allocates accounts and holds agencies to the same conduct rules as your own staff.</p><div class="i-fill"></div><p class="i-who">Recovery</p></div>
+      <div class="item"><p class="i-name">Recovery visits</p><p class="i-what">Settlement authority capped per officer, contact-hour and conduct rules enforced on the device.</p><div class="i-fill"></div><p class="i-who">Recovery</p></div>
+      <div class="item"><p class="i-name">Hardship &amp; restructuring</p><p class="i-what">Takes the request, applies the relief your policy allows, and records the terms agreed.</p><div class="i-fill"></div><p class="i-who">Collections</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">An account reaches thirty days</p><p class="eg-w">The strategy picks the channel and the hour, the contact happens inside the conduct rules, and the promise it produces is followed to the payment.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">07 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 05</span><span class="rh-pg">08</span></div></div>
+  <div class="body">
+    <p class="sec-num">05</p>
+    <p class="sec-title">Closure, compliance &amp; audit</p>
+    <p class="sec-sub">Proving what happened, and closing the loan properly.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">Reconciliation</p><p class="i-what">Closes the day rather than chasing it.</p><div class="i-fill"></div><p class="i-who">Finance ops</p></div>
+      <div class="item"><p class="i-name">Exception management</p><p class="i-what">Sends whatever the rules stopped to the queue that owns it, with the owner and the clock named.</p><div class="i-fill"></div><p class="i-who">Operations risk</p></div>
+      <div class="item"><p class="i-name">Compliance &amp; audit</p><p class="i-what">Continuous control testing, with the evidence assembled as the work happens.</p><div class="i-fill"></div><p class="i-who">Compliance</p></div>
+      <div class="item"><p class="i-name">Reporting &amp; returns</p><p class="i-what">Periodic returns prepared on their own schedule, exported and checked back against the record.</p><div class="i-fill"></div><p class="i-who">Compliance</p></div>
+      <div class="item"><p class="i-name">Closure &amp; re-engagement</p><p class="i-what">No-dues, closure letters, and the next offer when the borrower is ready for it.</p><div class="i-fill"></div><p class="i-who">Customer ops</p></div>
+      <div class="item"><p class="i-name">Pre-legal &amp; write-off</p><p class="i-what">Prepares the referral pack when recovery has run its course.</p><div class="i-fill"></div><p class="i-who">Recovery</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">An examiner asks why one borrower was called four times in March</p><p class="eg-w">The answer is a query against the record rather than a project.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">08 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 06</span><span class="rh-pg">09</span></div></div>
+  <div class="body">
+    <p class="sec-num">06</p>
+    <p class="sec-title">Across the lifecycle</p>
+    <p class="sec-sub">What holds the whole operation, wherever the work happens.</p>
+    <div class="sec-bar"></div>
+    <div class="cat">
+      <div class="item"><p class="i-name">The gate</p><p class="i-what">Nothing a co-worker proposes commits until it has cleared your policy, conduct and contact rules.</p><div class="i-fill"></div><p class="i-who">Risk &amp; compliance</p></div>
+      <div class="item"><p class="i-name">The record</p><p class="i-what">The action, its reasoning and its outcome on one ledger, replayable on demand.</p><div class="i-fill"></div><p class="i-who">Audit</p></div>
+      <div class="item"><p class="i-name">Kula, the command centre</p><p class="i-what">Ask the book a question in plain language, and set the rules every co-worker works under.</p><div class="i-fill"></div><p class="i-who">Operations</p></div>
+      <div class="item"><p class="i-name">Field verification &amp; collateral</p><p class="i-what">Address and business verification, and property, vehicle and gold assessment at the door.</p><div class="i-fill"></div><p class="i-who">Credit ops</p></div>
+      <div class="item"><p class="i-name">Campaign &amp; creative</p><p class="i-what">Personalised material by segment and language, cleared for suitability before anything renders.</p><div class="i-fill"></div><p class="i-who">Marketing</p></div>
+      <div class="item"><p class="i-name">Supervision &amp; conduct</p><p class="i-what">Live sessions, coaching and quality scoring across the floor, with every conversation checked rather than a sample.</p><div class="i-fill"></div><p class="i-who">Customer ops &amp; compliance</p></div>
+    </div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">A settlement limit changes, once</p><p class="eg-w">The contact centre stops offering more than the cap, the field officer cannot sign one at the door, and every action after it carries the version it ran under.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">09 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 07</span><span class="rh-pg">10</span></div></div>
+  <div class="body">
+    <p class="sec-num">07</p>
+    <p class="sec-title">Build your own</p>
+    <p class="sec-sub">Your teams compose the work themselves, without writing code.</p>
+    <div class="sec-bar"></div>
+    <div class="rows">
+      <div class="row"><p class="row-n">Agent Studio</p><p class="row-w">Build a co-worker: persona, voice, flow, skills and how far it may act alone.</p></div>
+      <div class="row"><p class="row-n">Strategy Studio</p><p class="row-w">Author the decision logic, test variants, and keep the audit of every change.</p></div>
+      <div class="row"><p class="row-n">Kriya Studio</p><p class="row-w">Browse the action library, and see what each action checks before it fires.</p></div>
+      <div class="row"><p class="row-n">Payload Studio</p><p class="row-w">A versioned message library, checked against the registration rules.</p></div>
+      <div class="row"><p class="row-n">Campaign Builder</p><p class="row-w">Assemble a campaign by segment, channel and language.</p></div>
+      <div class="row"><p class="row-n">Journey Builder</p><p class="row-w">Lay out the borrower journey and the handovers inside it.</p></div>
+      <div class="row"><p class="row-n">Knowledge Base</p><p class="row-w">The ground truth your co-workers answer from, tiered by authority.</p></div>
+      <div class="row"><p class="row-n">Hardship Policy Manager</p><p class="row-w">Define the relief you will offer and the limits around it.</p></div>
+      <div class="row"><p class="row-n">Social Studio</p><p class="row-w">Produce and schedule content for your own channels, by segment and language.</p></div>
+    </div>
+    <div class="fill"></div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">A rule changes on a Tuesday morning</p><p class="eg-w">Your compliance lead edits the policy. Every co-worker working under it picks the change up on their next action, and the ones already in flight are held. Nobody waits for a release.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">10 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page light">
+  <div class="rhead"><img src="assets/KRIM-stacked-black.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 08</span><span class="rh-pg">11</span></div></div>
+  <div class="body">
+    <p class="sec-num">08</p>
+    <p class="sec-title">Also available</p>
+    <p class="sec-sub">Beyond the loan lifecycle, and underneath it.</p>
+    <div class="sec-bar"></div>
+    <div class="rows">
+      <div class="row"><p class="row-n">The co-worker marketplace</p><p class="row-w">A hiring floor of specialist co-workers across the lifecycle. Take one, or compose your own.</p></div>
+      <div class="row"><p class="row-n">Supply-chain finance</p><p class="row-w">A second book entirely: anchor and vendor onboarding, invoice verification, advances, escrow and settlement.</p></div>
+      <div class="row"><p class="row-n">Integration</p><p class="row-w">Reads from the systems you already run and writes back on validated channels. Nothing is ripped out.</p></div>
+      <div class="row"><p class="row-n">Deployment</p><p class="row-w">On-premises, hybrid, or your own cloud region. Your data stays inside your perimeter.</p></div>
+    </div>
+    <div class="rule" style="margin-top:26px"></div>
+    <p class="lab">The loan book it covers</p>
+    <p class="p" style="max-width:15.4cm">Each product is configured with you before go-live: its rules, the languages its documents go out in, its calendars and its limits. New products are added the same way, without a release.</p>
+    <div class="fam"><p class="fam-h">Consumer &amp; retail</p><div class="fam-l"><span class="chip">Personal loan (unsecured)</span><span class="chip">Consumer durable &amp; BNPL</span><span class="chip">Credit card</span></div></div>
+    <div class="fam"><p class="fam-h">Secured &amp; asset</p><div class="fam-l"><span class="chip">Gold loan</span><span class="chip">Two-wheeler loan</span><span class="chip">Car &amp; commercial vehicle</span><span class="chip">Home loan</span><span class="chip">Loan against property</span></div></div>
+    <div class="fam"><p class="fam-h">Business &amp; MSME</p><div class="fam-l"><span class="chip">Business loan</span><span class="chip">Working capital, cash credit &amp; overdraft</span></div></div>
+    <div class="fam"><p class="fam-h">Education, farm &amp; microfinance</p><div class="fam-l"><span class="chip">Education loan</span><span class="chip">Agricultural &amp; Kisan Credit Card</span><span class="chip">Microfinance &amp; JLG</span></div></div>
+    <div class="fill"></div>
+    <div class="eg"><p class="eg-l">In practice</p><p class="eg-t">A gold loan and a two-wheeler loan are not the same job</p><p class="eg-w">Certified purity gates the first. A dealer relationship and a repossession route shape the second. The rules differ by product; the runtime does not.</p></div>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">11 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+<div class="page dark">
+  <div class="rhead"><img src="assets/KRIM-horizontal-mint.svg" alt="Krim"><div class="rh-r"><span class="rh-sec">Section 09</span><span class="rh-pg">12</span></div></div>
+  <div class="body">
+    <p class="sec-num" style="color:#00FF87">09</p>
+    <p class="sec-title" style="color:#FFFFFF">How you start</p>
+    <p class="sec-sub" style="color:#C6CBE2">One workflow, proved on your own data, before anything goes near production.</p>
+    <div class="sec-bar" style="background:#00FF87"></div>
+    <div class="rows" style="grid-template-columns:1fr">
+      <div class="row"  style="grid-column:1/-1; padding:20px 0"><p class="row-n" style="font-family:'Playfair Display',serif; font-size:22px">Technical deep-dive<span style="font-family:'JetBrains Mono',monospace; color:#E6C178; font-weight:700; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; margin-left:14px">Two weeks</span></p><p class="row-w" style="font-size:11.4px; line-height:1.5; margin-top:7px; max-width:15cm">Our engineers sit with yours for an architecture, security and integration review, inside your perimeter.</p></div>
+      <div class="row"  style="grid-column:1/-1; padding:20px 0"><p class="row-n" style="font-family:'Playfair Display',serif; font-size:22px">Proof of value<span style="font-family:'JetBrains Mono',monospace; color:#E6C178; font-weight:700; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; margin-left:14px">Thirty days</span></p><p class="row-w" style="font-size:11.4px; line-height:1.5; margin-top:7px; max-width:15cm">One workflow runs on ring-fenced data, measured against your own baseline.</p></div>
+      <div class="row"  style="grid-column:1/-1; padding:20px 0"><p class="row-n" style="font-family:'Playfair Display',serif; font-size:22px">Pilot to go-live<span style="font-family:'JetBrains Mono',monospace; color:#E6C178; font-weight:700; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; margin-left:14px">Sixty to ninety days</span></p><p class="row-w" style="font-size:11.4px; line-height:1.5; margin-top:7px; max-width:15cm">The proven workflow moves into production with the governance live from day one.</p></div>
+    </div>
+    <div class="eg" style="background:#232957; border-top-color:#00FF87"><p class="eg-l" style="color:#00FF87">Where to begin</p><p class="eg-t" style="color:#FFFFFF">Pick the workflow your board is already asking about</p><p class="eg-w" style="color:#C6CBE2">Recovery conduct, approval speed, video KYC or income verification. We run it against your own baseline, and you decide what comes next.</p></div>
+    <div class="fill"></div>
+    <div class="rule"></div>
+    <p class="verdict">Validated before it acts. <span class="g">Smarter after it acts.</span></p>
+  </div>
+  <div class="foot"><span>Krim &middot; Capability catalogue</span><span class="mid">12 / 12</span><span class="end">krim.ai</span></div>
+</div>
+
+</body>
+</html>

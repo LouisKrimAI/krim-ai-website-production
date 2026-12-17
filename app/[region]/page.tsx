@@ -1,16 +1,18 @@
 /**
- * /in, /us — regional homepages. Shares its entire body with the Global
- * homepage (app/page.tsx) via components/home/HomeBody.tsx — identical
- * content today (region-agnostic), differentiated by URL/metadata/hreflang;
- * region-specific hero framing is a follow-up once the mechanism is proven.
- * See lib/regions.ts for why there's no /sea or /mena variant yet.
+ * /in, /us, /sea, /mena — regional homepages. Shares its entire body with
+ * the Global homepage (app/page.tsx) via components/home-v2/HomeBodyV2.tsx —
+ * identical content (region-agnostic), differentiated by URL/metadata/hreflang.
+ *
+ * The body moves in lockstep with / on purpose: these four are hreflang
+ * alternates of the Global homepage, so a different body here would make the
+ * alternates point at a page that is not the same page.
  */
 
 import type { Metadata } from 'next'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
-import HomeBody from '@/components/home/HomeBody'
-import { LIVE_REGIONS, REGION_LABELS, type LiveRegion } from '@/lib/regions'
+import HomeBodyV2 from '@/components/home-v2/HomeBodyV2'
+import { LIVE_REGIONS, regionAlternates, type LiveRegion } from '@/lib/regions'
 
 const BASE = 'https://www.krim.ai'
 
@@ -19,19 +21,31 @@ export function generateStaticParams() {
   return LIVE_REGIONS.map((region) => ({ region }))
 }
 
+// India and the US are encoded markets. Southeast Asia and the Middle East are
+// markets KrimOS is designed to fit, so their descriptions say that and claim
+// no presence (krim-content.md · SEA / MENA claim-floor notes).
+const DESCRIPTION: Record<LiveRegion, string> = {
+  in: 'KrimOS is the operating system for lending in India: a world model with AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',
+  us: 'KrimOS is the operating system for lending in the US: a world model with AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.',
+  sea: 'KrimOS is the operating system for lending, designed for lenders across Southeast Asia: AI co-workers that run the whole loan lifecycle, with every action they take checked against your rules before it runs.',
+  mena: 'KrimOS is the operating system for lending, designed for lenders in the Gulf and Egypt: AI co-workers that run the whole loan lifecycle, with every action they take checked against your rules before it runs.',
+}
+
+const TITLE: Record<LiveRegion, string> = {
+  in: 'Krim for India',
+  us: 'Krim for United States',
+  sea: 'Krim for Southeast Asia',
+  mena: 'Krim for MENA',
+}
+
 export function generateMetadata({ params }: { params: { region: LiveRegion } }): Metadata {
-  const label = REGION_LABELS[params.region]
-  const description = `KrimOS is the operating system for lending in ${label}: a world model with AI co-workers that run the whole lifecycle, every action validated before it executes, inside your own walls.`
+  const description = DESCRIPTION[params.region]
   return {
-    title: `Krim for ${label}`,
+    title: TITLE[params.region],
     description,
     alternates: {
       canonical: `${BASE}/${params.region}`,
-      languages: {
-        'en-IN': `${BASE}/in`,
-        'en-US': `${BASE}/us`,
-        'x-default': BASE,
-      },
+      languages: regionAlternates(''),
     },
     openGraph: {
       images: ['/opengraph-image'],
@@ -46,7 +60,7 @@ export function generateMetadata({ params }: { params: { region: LiveRegion } })
 const breadcrumbLd = (region: LiveRegion) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [{ '@type': 'ListItem', position: 1, name: `Krim for ${REGION_LABELS[region]}`, item: `${BASE}/${region}` }],
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: TITLE[region], item: `${BASE}/${region}` }],
 })
 
 export default function RegionalHomePage({ params }: { params: { region: LiveRegion } }) {
@@ -57,7 +71,7 @@ export default function RegionalHomePage({ params }: { params: { region: LiveReg
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(params.region)) }}
       />
       <SiteHeader scrollReveal />
-      <HomeBody />
+      <HomeBodyV2 />
       <SiteFooter />
     </>
   )

@@ -22,6 +22,7 @@ Every fact, claim and on-brand line for **krim.ai**, reconciled from two sources
 
 - **Company:** Krim — a technology research, product and services company. Markets: **US · UK · India** (2026).
 - **Recognition (confirmed; official badge images to be supplied):** NVIDIA Inception · DPIIT (Startup India) · STPI-incubated.
+- `[OWNER DECISION 2026-12-01]` **The homepage hero lockup reads "KrimOS — The Agent Operating System for Lending."** This deliberately un-retires the agent-led descriptor for the homepage lockup only: the retirement note below refers to the older full string "agent-native operating system for end-to-end lending operations". The owner was shown that retirement and chose the agent-led form anyway. The formal descriptor for metadata, OG and JSON-LD is unchanged. Do not revert the hero lockup to the non-agent form without checking with the owner.
 - **Product:** **KrimOS** — the operating system for **banking & financial services**, **lending front-and-center**. *(Banking-led per `docs/POSITIONING.md`. "Regulated operations" is the secondary descriptor / horizon, not the lead. Lending is the flagship and proving ground; banking is the umbrella the homepage lives under. Earlier leads — "operating system for regulated operations" and "agent-native operating system for end-to-end lending operations" — are retired.)*
 - **One-line concept:** KrimOS is not software — it is an operating system for intelligence. The runtime is the product; the workflows that run inside it are how value is delivered.
 - **Promise:** *Every action validated before it executes.* **The AI your regulator can read.**
@@ -32,7 +33,7 @@ Every fact, claim and on-brand line for **krim.ai**, reconciled from two sources
 
 **Reusable on-brand lines** (verbatim — lead sections with these): "The AI your regulator can read." · "Every action validated before it executes." · "Compliance as physics." · "No rip. No replace." · "Safety is the architecture, not an add-on." · "Pre-execution, not post-audit." · "One stack. Both sides of the wall." · "Sovereign by construction. Auditable by default." · "Validation is the runtime, not a wrapper bolted on." · "The runtime is the product." · "Sovereignty is a commitment, not a deployment option." · "Intelligence by policy." · "The operating system for the operations that cannot afford to be wrong."
 
-**Two vocabularies, one system:** the Sanskrit **layer** names (Kriya, Karta, Kendra, Krimkar, Kupa) describe how the platform thinks; the eight **engineering modules** inside Kendra (Core, Karya, Fabric, Govern, Nyāya, Learn, Ledger, Sense) describe how the runtime runs.
+**Two vocabularies, one system:** the Sanskrit **layer** names (Kriya, Karta, Kendra, Kira, Kula) describe how the platform thinks; the eight **engineering modules** inside Kendra (Core, Karya, Fabric, Govern, Nyāya, Learn, Ledger, Sense) describe how the runtime runs.
 
 **Voice:** punchy, declarative, quietly literary. Short sentences. Tasteful em-dashes. Lead with the quotable claim, then elaborate. Avoid AI-slop ("revolutionary," "cutting-edge," "unlock," "leverage," "empower," "game-changing") and timid hedging.
 
@@ -103,16 +104,17 @@ See Trust & security below.
 ## Product / KrimOS — the named layers
 
 Eyebrow: THE ARCHITECTURE · Headline: **One operating system, named for what each part does.**
-Body: Capability composes from the bottom up — primitives build into co-workers, co-workers run inside the Kendra runtime, and the runtime is surfaced to customers and staff through two purpose-built workspaces. *(Don't force a tidy count of "layers" — name the parts that are real: Kriya, Karta, Kendra, Kula, Kira, Kupa, Krimkar.)*
+Body: Capability composes from the bottom up — primitives build into co-workers, co-workers run inside the Kendra runtime, and the runtime is surfaced to customers and staff through two twins — Kira and Kula — and the workspaces they live in. *(Don't force a tidy count of "layers" — name the parts that are real: Kriya, Karta, Kendra, Kula, Kira.)*
 
-**Composition, in one line:** Kriya primitives compose into Karta co-workers; Karta execute through the Kendra runtime; every action passes Krim-Nyāya before it fires; outcomes are metered and recorded in Krim-Ledger and feed Krim-Learn — all surfaced through Kira in Krimkar and Kula in Kupa.
+**Composition, in one line:** Kriya primitives compose into Karta co-workers; Karta execute through the Kendra runtime; every action passes Krim-Nyāya before it fires; outcomes are metered and recorded in Krim-Ledger and feed Krim-Learn — all surfaced through Kira for your customers and Kula for your teams.
 
 **Where the mind is:** the intelligence and the judgment live in **Kendra** — **Krim-Nyāya** validates, **Krim-Learn** is the learning mind. **Kula** (enterprise) and **Kira** (consumer) are *interfaces* to that mind, not minds themselves.
 
 | Layer | What it is |
 |---|---|
-| **Krimkar** *(consumer app + public site)* | **Kira** — the AI customer advisor. One relationship across the whole lifecycle, on every channel; the face customers meet in the app and on the public site. |
-| **Kupa** *(command center)* | **Kula** — the enterprise natural-language interface: each user meets a digital twin tailored to their role, in the glass cockpit where humans supervise, configure and audit. |
+| **Kira** *(for your customers)* | The AI customer advisor. One relationship across the whole lifecycle, on every channel; the face customers meet in the app and on the public site. |
+| **Kula** *(for your teams)* | The staff twin: each person meets a twin tuned to their role, team and context, in voice or text. |
+| **Kupa Desk** *(where staff work)* | The browser workspace Kula lives in: every queue, dashboard, control and audit record on one screen. |
 | **Karta** *(AI co-workers)* | A utility-based catalog — voice, document, risk, decision, cure, audit, report — composed from primitives, not coded. |
 | **Kriya** *(action primitives)* | **500+** validated, credit-native primitives across 20+ domains — the metered vocabulary every worker is built from. |
 | **Kendra** *(the runtime)* | The intelligence substrate, realised as eight modules: Core, Karya, Fabric, Govern, Nyāya, Learn, Ledger, Sense. |
@@ -124,14 +126,14 @@ Eyebrow: INSIDE THE RUNTIME · Headline: **Eight modules make the guarantees hol
 
 | Module | Role |
 |---|---|
-| **Krim-Core** | Orchestration engine — routes each request to the right Karta; runs sequential, parallel and hierarchical workflows; manages context, retries, fallbacks and human-in-the-loop; emits events. |
+| **Krim-Core** | Orchestration engine — routes each request to the right Karta; runs sequential, parallel and hierarchical workflows; manages context, retries, fallbacks and hand-back to a person; emits events. |
 | **Krim-Karya** | Scheduler — owns *when* work runs: timed and recurring tasks, deferred actions, retry and back-off timing, and time-window rules such as contact hours and regulatory deadlines, so every action fires only when permitted. |
 | **Krim-Fabric** | Knowledge base — the per-jurisdiction regulatory calendar and rule set, the anonymised cross-tenant pattern library, and each tenant's own policies and product rules. |
 | **Krim-Govern** | Policy engine — a seven-level policy hierarchy encoding law, regulator guidance, internal rules and operational guardrails, enforced per tenant. |
 | **Krim-Nyāya** | Validator — the staged pre-execution pipeline of 33 validators across three Navya-Nyāya families that gates every action before it fires. |
 | **Krim-Learn** | Learning orchestrator — coordinates ten learning loops (outcome feedback, error and pattern analysis, temporal and semantic learning) across the workforce. |
 | **Krim-Ledger** | Metered record — logs every action immutably and meters it in Krim Work Units (KWUs), serving audit trail and usage-based billing from one source. |
-| **Krim-Sense** | Telemetry — metrics, logs, alerts and dashboards across the stack, feeding Kupa and internal monitoring. |
+| **Krim-Sense** | Telemetry — metrics, logs, alerts and dashboards across the stack, feeding the Kupa Desk dashboards and internal monitoring. |
 
 **Technical depth (for the Architecture page — GEO-strong):**
 - **Agent lifecycle:** Karta are born (composed from primitives) → trained (on historical data, air-gapped, before production) → operate (under pre-execution validation) → learning → collaborating → retired gracefully with patterns preserved.
@@ -168,21 +170,23 @@ Every primitive is uniform by construction: one operation with explicit inputs/o
 Eyebrow: THE CO-WORKERS · Headline: **Intelligent co-workers, not bots.**
 Body: Karta live in the runtime, compose primitives into capability, learn from every interaction, and operate across many functions through configuration rather than re-coding. Each is defined by eleven attributes — purpose, capabilities, primitives, inputs, outputs, metrics, KWU cost, governance, learning loops, human-in-the-loop triggers and availability. A small utility-based catalog configures to any function across the lifecycle, so cross-domain learning compounds.
 
-| Co-worker | Role |
+**Capability classes (owner decks, Dec 2026).** Karta are described by what they work on, never by
+a count, and never by the retired Vox-Out / Vox-In / Doc / Risk / Decide / Cure / Audit / Report
+names — those appear in neither deck nor the product catalogue, and the site's Karta page is a
+filterable marketplace of functional roles (`components/krimos/AgentMarketplace.tsx`), which is the
+display source of truth.
+
+| Class | What it acts on |
 |---|---|
-| **Vox-Out** | Outbound voice across the lifecycle — acquisition, onboarding, servicing, collections, hardship, retention, cross-sell. |
-| **Vox-In** | Inbound voice — servicing and payment queries, disputes, hardship signposting, warm transfer to humans. |
-| **Doc** | Documents and notices — arrears notices, restructuring offers, regulatory letters, payment confirmations. |
-| **Risk** | Operational risk segmentation and gating by external risk flags. *Not underwriting.* |
-| **Decide** | Next-best-action and conflict resolution across competing strategies. *Not credit approval or pricing.* |
-| **Cure** | Delinquency cure — orchestrates multi-step journeys to bring borrowers back to good standing. |
-| **Audit** | Interaction review, pattern detection, anomaly surfacing for compliance and audit teams. |
-| **Report** | Operational reporting aggregated for ops, risk, compliance and executive stakeholders. |
+| **Conversational** | Customers — inbound and outbound voice, chat and messaging across the lifecycle. |
+| **Operations** | Applications — the queues, documents, checks and hand-offs that move a case along. |
+| **Creative** | Campaigns — the assets and journeys a campaign needs. |
+| **Browser & computer use** | Portals & documents — the third-party screens and files a human would otherwise key by hand. |
 
 - **Specialised templates** extend each co-worker across the lifecycle (acquisition/onboarding, activation, servicing, Collections-Early DPD 1–30, Collections-Mid/Late DPD 31+, hardship/restructuring, retention/cross-sell) — same primitives and compliance scaffolding, different policies, scripts and segments.
 - **Today's shipped scope — operational decisioning.** Karta-Risk and Karta-Decide segment, suggest next-best-action, resolve conflicts, and gate actions on the institution's own risk/fraud flags; today, credit approval and pricing remain the institution's. This describes the current product — not a permanent limit.
 - **Direction — the full lending stack (SUPERSEDES the old "never underwriting" boundary).** Krim is building toward the entire lending stack, origination and a safe, validated **AI underwriter** included, expressed through **Kovida — the world lending model**: a complete, learning model of the world of lending with an agent harness, where every action — a credit decision among them — is validated before it fires and sharpens from every recorded outcome, inside the institution's walls (`/research/world-lending-model`). Present this confidently as the company's direction and an active area of research and improvement; never fabricate live deployments, customers or metrics. **Naming convention:** first mention on any page is "Kovida — the world lending model"; subsequent mentions are just "Kovida"; the descriptive tail stays available for SEO / regulator clarity.
-- **Four operating modes** — autonomous, oversight, copilot, human-in-the-loop — set per workflow, per segment, or per risk band. The mode is a runtime parameter; as confidence grows through measured outcomes, a workflow can shift toward autonomy. The risk profile stays under the institution's control.
+- **Three autonomy modes** (owner decks, Dec 2026 — these supersede the old four) — **Acts alone** (inside limits you set), **Proposes** (human approves), **Reserved** (people only) — set per workflow, per segment, or per risk band. Kill switch, override, suspend and audit stay available at any time, independent of the agent. The mode is a runtime parameter; as confidence grows through measured outcomes, a workflow can shift toward autonomy. The risk profile stays under the institution's control.
 
 ---
 
@@ -211,23 +215,43 @@ Body: Krim-Learn coordinates ten learning loops (outcome feedback, error analysi
 
 ---
 
-## The operating surfaces — Kira and Kula
+## Intelligence and telecom — Karika and Kevat
 
-### Kira · Krimkar (consumer)
+*Source: the owner’s Dec-2026 sales and marketing decks (stack slide + the intelligence-stack
+slide). These two have no other written source — do not extend them beyond what is here.*
+
+### Karika — the inference engine
+One inference engine serving every workload KrimOS runs: conversational, operations, creative and
+browser work. Swappable **open-weight models**, chosen per deployment, which is why no foreign API
+sits in the loop. Decision and action models are served the same way — the decks mark those
+**architecture stage**; present as an active area, never as shipped and never with a stacked
+disclaimer. It runs on SIP trunks (the lender’s telecom carriers), GPU cloud (dedicated per
+client) or the lender’s own data centre (air-gapped, full deployments).
+
+### Kevat — the voice layer
+Krim’s own voice layer: it places and takes calls, and bridges staff and customers on one line.
+The customer phone surface is "calls via Kevat". Krim’s media streaming is its own stack — Kevat
+is not a third-party dialer, and there is no per-minute streaming cost to attribute.
+
+---
+
+## The operating surfaces — the twins (Kira, Kula) and the workspaces they live in
+
+### Kira (consumer)
 Headline: **Kira — one relationship, the whole lifecycle.**
-A single AI customer advisor meets the borrower across WhatsApp, voice, IVR, chat, email and SMS — and on the public consumer site and the Krimkar app — one thread, context preserved across channels, from application to payoff. Speaks the customer's language (50+ global languages, including 12+ Indian languages), auto-clarifies ambiguous fields mid-conversation, acts only within consent and contact-window rules, and hands off to a human with full context for disputes, hardship or sensitive segments.
+A single AI customer advisor meets the borrower across WhatsApp, voice, IVR, chat, email and SMS — and on the public consumer site and in the app — one thread, context preserved across channels, from application to payoff. Speaks the customer's language (50+ global languages, including 13+ Indian languages), auto-clarifies ambiguous fields mid-conversation, acts only within consent and contact-window rules, and hands off to a human with full context for disputes, hardship or sensitive segments.
 
-### Kula · Kupa (enterprise natural-language interface)
+### Kula — the staff twin
 Headline: **Kula — talk to your operation.**
-Kula is the natural-language interface for enterprise users: each user meets a **digital twin tailored to their role**, which coordinates and assists intelligently. The thinking happens in Kendra (Krim-Learn and the runtime modules); Kula is how a person reaches it. An operator writes, e.g., *"Increase on-time payments in 1–30 DPD by 5% next quarter,"* or *"Run a win-back for auto-loan customers who paid off last year and took no further product."* Kula proposes segments, flows, Karta combinations and policy constraints; drafts workflows from Kriya primitives; routes every proposal through Krim-Govern and Krim-Nyāya; and surfaces it in Kupa for human review. It never bypasses human sign-off or policy checks. *(Ask → Suggest → Act → Learn.)*
+Kula is the natural-language interface for enterprise users: each user meets a **digital twin tailored to their role**, which coordinates and assists intelligently. The thinking happens in Kendra (Krim-Learn and the runtime modules); Kula is how a person reaches it. An operator writes, e.g., *"Increase on-time payments in 1–30 DPD by 5% next quarter,"* or *"Run a win-back for auto-loan customers who paid off last year and took no further product."* Kula proposes segments, flows, Karta combinations and policy constraints; drafts workflows from Kriya primitives; routes every proposal through Krim-Govern and Krim-Nyāya; and surfaces it in Kupa Desk for human review. It never bypasses human sign-off or policy checks. *(Ask → Suggest → Act → Learn.)*
 
-### Kupa · the command center
-Headline: **The glass cockpit for Krim-powered operations.**
+### Kupa Desk — the staff workspace
+Headline: **Kupa Desk — the whole operation on one screen.**
 Full lifecycle visibility across sales/activation, servicing, collections/restructuring and retention, providing five things:
 1. **Unified operational view** — dashboards and queues across every stage and segment, with SLAs and bucket performance.
-2. **Human-in-the-loop controls** — review queues for low-confidence or high-risk decisions; supervisor sign-off on script and strategy changes.
+2. **Human controls** — review queues for low-confidence or high-risk decisions; supervisor sign-off on script and strategy changes; kill switch, override and suspend at any time, independent of the agent.
 3. **Strategy & configuration console** — which Karta are active for which segments, contact windows, frequency caps and channels per jurisdiction, offer libraries, A/B tests, exposure ramps.
-4. **Real-time monitoring & kill switches** — live volumes, outcomes, error/complaint rates, anomaly alerts; one-click pause or rollback of a Karta, campaign, jurisdiction or segment.
+4. **Monitoring and intervention** — live volumes, outcomes, error/complaint rates and anomaly alerts, with review queues and role-based approval over which Karta, campaigns, jurisdictions and segments are live. *(Do NOT write "one-click pause", "kill switch" or real-time halt: not claimable — see the impact study, Part Five.)*
 5. **Audit & investigation workspace** — every interaction linked to the policies that applied, the validation results, and the decisions/escalations — what happened, why, under which rules.
 
 ---
@@ -350,7 +374,154 @@ Body: Kendra, Kriya and Karta run identically underneath every product — the s
 
 **Frameworks referenced above not yet in the Trust section's named US list** (FDCPA, Reg F, TCPA, FCRA, ECOA/Reg B, TILA/Reg Z, SCRA, GLBA, UDAAP): RESPA/Reg X (mortgage servicing; HELOCs are a real carve-out from it), the CARD Act (credit cards), HMDA/Reg C (mortgage and HELOC data reporting), the Military Lending Act (auto and other covered consumer credit to servicemembers — distinct from SCRA), Title IV of the Higher Education Act (federal student loans), and UCC Article 9 (state law governing self-help vehicle repossession — flagged as state, not federal, so it isn't miscast). Extend the Trust section's canon list with these before they're cited on a public `/us` page.
 
+### Southeast Asia — by loan product (added 2026-09-22 · fit only, not a deployment claim)
+
+*Rendered on `/sea/loan-products` (components/loan-products/families.ts · SEA_FAMILIES). Same "capability fit, not claimed deployment" framing as the tables above; see the claim-floor note under "Southeast Asia — regulatory facts". Conventional structures only: Islamic financing (e.g. Malaysia's IFSA 2013 products, Ar-Rahnu) exists in the market but is **not built in KrimOS** (GTM code read 2026-09-22: interest-model enum only), so it is never named on the page. Loan books in KrimOS are INR-only today; no page may claim local-currency support.*
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Personal loan (unsecured) | Bureau file, verified income, total existing debt | Affordability capped or tested against all debt. **SG:** unsecured debt capped at 12× monthly income across lenders; moneylenders at 4%/month [4][7]. **MY:** debt-service-ratio test; 10-year cap on personal-financing tenure (BNM, Sep 2025) [8]. **TH:** supervised personal loans capped at 25% a year; restructuring offered at the first signs of distress (from 1 Jan 2024) [9][10]. **PH:** small, short unsecured loans capped at 6%/month nominal [11]. |
+| Credit card | Income floor, bureau, usage and payment behaviour | Regulator-set income floors and limit multiples. **SG:** minimum S$30k a year [4]. **MY:** minimum RM24k; at or below RM36k, at most two issuers at 2× monthly income each [5]. **TH:** minimum payment 8% until end-2026 *(temporary relief; normal 10%)* [6]. |
+| BNPL / pay later | Checkout basket, thin-file data, proof of income in some markets | **ID:** POJK 32/2025 (from 15 Dec 2025) limits BNPL to banks and multifinance firms; borrowers 18+ or married, income ≥ Rp3m/month [2]. **MY:** licensing under the Consumer Credit Act 2025 *(transition through 2026)* [1]. **SG:** industry code; S$2,000 outstanding before further checks; hardship help [3]. |
+| Online / P2P lending | Platform scoring, credit-registry check | **ID:** consumer loans capped at 0.1%/day, productive loans 0.067%/day from 2026, total charges ≤ 100% of principal [12]; collection conduct under POJK 22/2023 [13]. **PH:** SEC MC 20 s.2026 sets capital tiers, ≤ 5 platforms per firm [14]; collection conduct rests on SEC circulars *(regulator guidance)*. **VN:** Decree 94 sandbox *(pilot; none admitted as of Feb 2026)* [16]. |
+| Motorcycle loan | Dealer point-of-sale data, down payment, asset value | Volume through dealers (in Vietnam, consumer-finance firms) [19]. **ID:** no unilateral repossession; needs voluntary handover or a court order (Constitutional Court 18/PUU-XVII/2019) [17]. **TH:** effective-rate cap 23% [18] *(regime moved to BOT)*. |
+| Car loan / hire purchase | Vehicle value, loan-to-value, income | **SG:** LTV 60–70%, max term 7 years [20]. **MY:** Hire-Purchase Act 1967: repossession only after two missed instalments and a 21-day Fourth Schedule notice [21]. **TH:** caps 10% new / 15% used; BOT supervision from 2 Dec 2025 [18]. |
+| Pawn / gold-backed loan | Appraisal of the item (gold purity and weight) | Redemption window, then disposal. **SG:** 1.5%/month cap, ≥ 6 months to redeem, then forfeiture [22]. **PH:** 90 days to redeem, notice, public auction [23]. **ID:** POJK 39/2024 [25]. **TH:** Pawnshop Act B.E. 2505 [26]. |
+| Home loan / mortgage | Valuation, debt-service ratios, age at maturity | **SG:** TDSR 55%; MSR 30% for HDB and ECs; terms to 30 years (HDB) or 35 (private) [27]. **MY:** to 35 years or age 70 [29]. **PH:** Pag-IBIG to 30 years [28]. **TH:** 100% LTV easing *(temporary)* [31]. |
+| SME / business loan | Bank statements, cash flow, guarantee eligibility | State-backed guarantees: **ID** KUR via Askrindo/Jamkrindo [32]; **MY** CGC (78.65% BNM-owned) [33]; **TH** TCG portfolio schemes [34]. Guarantee claims and scheme reporting follow. |
+| Working capital / invoice financing | Buyer's credit, invoice verification | **PH:** Personal Property Security Act (RA 11057) — receivables and inventory secure loans via a central registry [35]. **ID:** productive P2P loans carry lower cost caps [12]. **MY:** factoring firms licensed under the Consumer Credit Act 2025 [1]. |
+| Salary-deduction loan | Employer, room left in net pay | Deducted at source. **MY:** civil-servant deductions via Angkasa, capped at 60% of pay [36]. **PH:** DepEd's APDS must leave ≥ ₱5,000 take-home; repayment to 7 years *(2026)* [37]. |
+| Agricultural / rural loan | Land, crop cycle, seasonal cash flow | **PH:** RA 11901 — banks set aside ≥ 25% of loanable funds for farm and rural lending [38]. **VN:** Decree 156/2025 raises unsecured farm-loan limits [39]. |
+| Microfinance / group loan | Group liability, field verification | Weekly meetings, joint responsibility; **ID** PNM Mekaar groups of 10–30 women [40]. **PH:** Microfinance NGOs Act (RA 10693) [41]. |
+
+**Sources (SEA products, checked 2026-09-22):** [1] skp.gov.my — Consumer Credit Act 2025 enforcement · [2] ojk.go.id — BNPL regulation press release; hbtlaw.com/insights/2026-01 · [3] singaporefintech.org/bnpl-code-of-conduct · [4] mas.gov.sg/regulation/explainers/Issuing-Credit-Cards · [5] bnm.gov.my — new credit-card measures · [6] nationthailand.com/…/40059264 · [7] rom.mlaw.gov.sg — guide to borrowing · [8] bnm.gov.my/documents/20124/938039/pd-pf-sep25.pdf · [9] tilleke.com — BOT responsible lending · [10] bangkokbank.com personal-loan rates *(bank disclosure)* · [11] pna.gov.ph/articles/1168820 · [12] ahp.id — OJK P2P implementing regulation · [13] ojk.go.id — consumer protection regulation · [14] syciplaw.com — SEC lifts OLP moratorium · [15] bworldonline.com 2026/04/15 — BSP/SEC oversight talks · [16] dfdl.com — Decree 94/2025; vietnam.acclime.com — P2P 2026 · [17] makarim.com — fiduciary execution ruling · [18] kap.co.th — hire-purchase amendment; nationthailand.com/…/40051182 · [19] vietnamnews.vn/economy/898552 · [20] mas.gov.sg/regulation/explainers/motor-vehicle-loans · [21] commonlii.org — Hire-Purchase Act 1967 · [22] rop.mlaw.gov.sg — information for pawners · [23] bsp.gov.ph PD 114 · [25] ojk.go.id — pawnshop regulation · [26] report.dopa.go.th — Pawnshop Act · [27] mas.gov.sg — MSR and TDSR rules · [28] pagibigfund.gov.ph · [29] propertyguru.com.my *(industry guide)* · [31] nationthailand.com/…/40065929 · [32] kur.ekon.go.id · [33] cgc.com.my · [34] bangkokpost.com/…/3215769 · [35] lpr.adb.org — RA 11057 · [36] theedgemalaysia.com — Angkasa deductions · [37] deped.gov.ph DO s2021 020; gmanetwork.com — DepEd 7-year repayment · [38] lawphil.net — RA 11901 · [39] english.luatvietnam.vn — Decree 156/2025 · [40] weforum.org — PNM Mekaar · [41] officialgazette.gov.ph — RA 10693.
+
+### Middle East (the Gulf and Egypt) — by loan product (added 2026-09-22 · fit only, not a deployment claim)
+
+*Rendered on `/mena/loan-products` (components/loan-products/families.ts · MENA_FAMILIES). The visible label is "Middle East"; body copy says "the Gulf and Egypt" (no Maghreb market is covered). Conventional structures only: a large share of GCC retail lending is Sharia-compliant (Islamic banks hold ~75% of Saudi and ~23% of UAE banking assets, secondary source [23]), but murabaha / ijara / tawarruq are **not built in KrimOS** (GTM code read 2026-09-22), so they are never named. Owner decision pending on whether to build them. INR-only loan books apply here too.*
+
+| Product | Primary underwriting signal | What's different downstream |
+|---|---|---|
+| Personal finance (salary transfer) | Salary paid into the lender, employer, bureau record, existing obligations | **UAE:** max 20× monthly income, 48 months; all instalments incl. cards ≤ 50% of gross income [1][2]. CBUAE removed the AED 5,000 minimum-salary floor in 2025; lenders set their own [5]. **KSA:** salary-deducted obligations ≤ 33.33% of gross salary (employees) / 25% (retirees); consumer finance ≤ 60 months [12]. |
+| Personal finance (non-salary transfer) | Bureau record and income evidence, no salary assignment | Offered alongside salary-transfer products (e.g. SAB, up to 60 months) [22]. Stricter eligibility and pricing is industry practice, not regulation. |
+| Credit card | Limit, usage, bureau, room under the debt-burden cap | **UAE:** card payments sit inside the 50% cap [2]. **KSA:** each card's minimum repayment on its full limit counts as an obligation; cards exempt from the 60-month cap [12]. |
+| BNPL / short-term credit | Point-of-sale purchase, verified income, short term | **UAE:** "Short-Term Credit" under a Restricted Licence, ≤ AED 20,000 or three months' net income, fees ≤ 30% [6]. **KSA:** SAMA BNPL Rules (2023), SAR 5m minimum capital [13]. **Egypt:** FRA consumer-finance law; credit under six months sits outside "consumer finance" unless the FRA extends it [26]. *Status: Egypt fintech consumer-finance applications frozen (FRA Decision 43/2026)* [25]. |
+| Auto finance | Vehicle value, debt-burden room, salary | **UAE:** ≤ 80% of value, ≤ 60 months, mortgage registered over the car, separate from the personal-loan cap [3]. **KSA:** mostly finance lease under the Finance Lease Law; every contract registered with SAJIL [14]. |
+| Home finance / mortgage | Valuation and title, LTV, nationality, age at maturity | **UAE:** max 25 years; expat first-home LTV 80% (≤ AED 5m) / 70%; last payment by 65 (expat) or 70 (national) [4]. **KSA:** first-home LTV to 90%, citizens [15]; banks offer to 30 years [16]; total obligations ≤ 55–65% by income band [12]. **Egypt:** mortgage instalment ≤ 40% of net income, ≤ 50% overall [28]. |
+| State-supported home finance | Programme eligibility plus lender underwriting | **KSA:** Sakani / REDF subsidises profit through participating lenders [17] *(subsidy detail secondary-sourced; verify on REDF)*. **Egypt:** CBE initiatives for low and middle incomes, to 30 years; rates amended Oct 2025 [29]. |
+| Equipment & fleet leasing | Asset type and residual value, lessee cash flow | **KSA:** SAJIL registration [14]. **Egypt:** Law 176/2018 (FRA); purchase option at a preset price; FRA registration replaces notarisation [30]. |
+| Guaranteed SME finance | Business cash flow, registration, guarantee eligibility | **KSA:** Kafalah (Monsha'at), SAR 13.9bn of guarantees issued in 2024 [18]. **Egypt:** CGC, CBE-regulated [35]. |
+| SME term finance | Trade licence or commercial registration, bank statements, company and owner bureau | UAE credit data under Credit Information Law 6/2010; AECB covers companies [10]. |
+| Working capital / overdraft | Turnover, receivables, account conduct | Revolving; usage monitoring replaces a fixed schedule. |
+| Microfinance (Egypt) | Enterprise cash flow, field verification | FRA; Law 141/2014, amended by Law 201/2020 [31]; per-client cap EGP 266,000 (Decision 17/2025) [32]. *Status: new traditional licences frozen (Decision 184/2024, extended by Resolution 237/2025)* [24]. |
+| Nano-finance (Egypt) | Minimal documents, smallest ticket | Law 201/2020: up to EGP 3,000 over 90 days [31] *(current cap unconfirmed)*. Same freeze. |
+
+**Sources (Middle East products, checked 2026-09-22):** [1] rulebook.centralbank.ae — article 2, personal loan · [2] rulebook.centralbank.ae — Regulation 29/2011 (bank loans to individuals) · [3] rulebook.centralbank.ae — article 3, car loan · [4] rulebook.centralbank.ae — mortgage regulations · [5] khaleejtimes.com — minimum-salary requirement removed · [6] whitecase.com — CBUAE BNPL framework · [7] rulebook.centralbank.ae — Consumer Protection Regulation · [8] chambers.com — customer data protection in UAE banking · [9] securiti.ai — UAE PDPL · [10] chambers.com — credit data and open banking in UAE · [12] rulebook.sama.gov.sa — responsible lending, quantitative principles · [13] rulebook.sama.gov.sa — BNPL rules · [14] rulebook.sama.gov.sa — Finance Lease Law; lease-contract registration · [15] rulebook.sama.gov.sa — first-home LTV; Real Estate Finance Law · [16] emiratesnbd.com.sa/en/mortgages · [17] momah.gov.sa — Sakani · [18] spa.gov.sa/en/N2254249; kafalah.gov.sa · [19] rulebook.sama.gov.sa — Cyber Security Framework · [21] mayerbrown.com (2024/10); kslaw.com — Saudi PDPL transfers · [22] sab.com — non-salary-transfer finance · [23] economymiddleeast.com *(secondary)* · [24] en.amwalalghad.com — FRA extends licence suspension · [25] practiceguides.chambers.com — Fintech 2026, Egypt · [26] lexology.com — Egypt consumer finance · [28] efghermesone.com — CBE debt-burden ratio; cibeg.com · [29] blogs.realestate.gov.eg — CBE mortgage initiatives · [30] eg.andersen.com — Law 176/2018; en.amwalalghad.com — leasing notarisation · [31] amcham.org.eg — non-banking credit · [32] dailynewsegypt.com 2025/03/08 · [34] tamimi.com — Egypt PDPL executive regulations · [35] aecm.eu — CGC Egypt.
+
+
 ---
+
+
+## Surfaces and workloads — the sales model (added 2026-10-16)
+
+Source: `Krim_Enterprise_Deck.pdf` (Sep'26 sales deck), pages 9, 10 and 12. This
+is how the product is actually sold, and it is a better spine than the site's
+architecture framing: a buyer asks "which of my costs does this touch, and who
+owns that budget?" — surfaces and workloads answer that; Kendra and Kriya do not.
+
+**The two-level model.** A *surface* is where work happens — what customers,
+staff or field officers actually touch. A *workload* is the work itself — an
+economically distinct piece with a volume driver, a unit and a budget owner.
+**The twelve surfaces run the thirty workloads between them.** Deploy one
+surface, several or all; every action any of them takes passes the same gate and
+writes to the same ledger.
+
+### The twelve surfaces
+
+**Borrower-facing** — the customer touches these
+| Surface | What it is |
+|---|---|
+| Contact centre agent | Voice, WhatsApp, SMS and email. Every call leaves a decision trace: the policy in force, what the agent was permitted to offer, and what it refused |
+| Consumer app — mobile & web | Self-serve origination, servicing and payments, with an assisted journey for low-literacy borrowers |
+| Video KYC agent | Guided, multilingual, liveness-checked, evidence pack assembled as it runs |
+
+**Staff-facing** — your people work in these
+| Surface | What it is |
+|---|---|
+| Underwriter & officer copilot | Assembles the file, surfaces policy exceptions, drafts the recommendation. The officer decides |
+| Live agent desktop | Case queues, escalations, approvals. Where operators pick up what the agent escalates |
+| Compliance & audit agent | Continuous control testing, evidence assembly and regulatory reporting against your control set |
+
+**Headless** — no surface; these just run
+| Surface | What it is |
+|---|---|
+| Settlement & reconciliation | Payment posting, matching and exception resolution, closed daily rather than chased |
+| Collections strategy | Sets treatment ladder, channel and timing per borrower segment. Execution passes to the contact centre agent |
+| Campaign & creative | Personalised flyers, banners and short-form video by segment and language, gated for suitability and disclosure before anything renders |
+
+**Field** — one app, three missions, different authority on each
+| Surface | What it is |
+|---|---|
+| Collections & recovery visits | Settlement authority capped per officer, contact-hour and conduct rules enforced on the device, every visit geo-stamped and evidenced |
+| Verification & document collection | Address and business verification, document capture with quality checked at the door rather than rejected a week later |
+| Asset & collateral evaluation | Property, vehicle and gold assessment: structured capture, photographs and valuation inputs that feed the LTV decision |
+
+The closing argument on that page: *the gate applies different policy to each. A
+recovery visit carries conduct and settlement limits a verification visit does
+not. A campaign asset must clear suitability and disclosure before it renders.
+Same runtime, same ledger, different authority.*
+
+### The workloads, with their budget owners
+Thirty in total; the deck names fifteen. **Bold = the eight a first deployment
+covers** — both ends of the lifecycle, not a single function.
+
+| Workload | Budget owner |
+|---|---|
+| **Lead & prospect engagement** | Sales / telesales |
+| **Application intake** | Onboarding ops |
+| **KYC verification** | Onboarding ops |
+| **Income & employment verification** | Credit ops |
+| **Credit assessment support** | Credit |
+| Disbursement & release | Disbursal ops |
+| **Delinquency treatment** | Collections |
+| **Promise-to-pay management** | Collections |
+| **Agency & field allocation** | Recovery |
+| Servicing & payment posting | Customer ops |
+| Statements & notices | Customer ops |
+| Complaints & grievance | Grievance |
+| Reconciliation | Finance ops |
+| Regulatory reporting | Compliance |
+| Exception management | Operations risk |
+
+Disbursement sits between the two ends deliberately: the one action that cannot
+be undone, and so the clearest case for checking eligibility before it commits.
+
+### Business rates (deck p12 — "rates from our reference operation")
+These are stated as rates, so they hold at any book size, and the deck says the
+pilot measures them before any saving is claimed.
+
+| Area | Measure | Today | With KrimOS |
+|---|---|---|---|
+| Origination | First contact after a lead arrives | 6–14 hrs | under 3 min |
+| Origination | Leads that become applications | 26–30% | 38–44% |
+| Credit | Credit decision turnaround | 3–7 days | same day |
+| Credit | Files decided straight-through | 5–10% | 55–65% |
+| Onboarding | Sanction to disbursal | 3–6 days | same day |
+| Onboarding | Repayment mandates that fail | 20–30% | 5–8% |
+| Collections | Accounts reached 3+ times, compliantly | 58% | 95% |
+| Collections | Early-bucket roll rate | 32% | 24–27% |
+
+### Adoption path (deck p14)
+1 workflow (90 days, prove the gate) → 3–5 workloads (6–9 months) → 8 workloads
+(12–18 months, the cost line moves) → 30 workloads (ongoing). The pilot runs
+Encode (wks 1–3) → Shadow (wks 4–8) → Execute (wks 9–12).
+
+### Two numbers in the deck that disagree with site canon — owner to settle
+1. **Settled 2026-10-16 (owner):** the standard across the site is **50+ global
+   languages, including 13+ Indian** (was 12+). The deck's "thirteen languages"
+   on p9 refers to the Indian set.
+2. Deck p9 says **twelve surfaces**; deck p13 says "one graph, thirteen surfaces"
+   twice. One of the two is a typo.
 
 ## Proof — impact
 Eyebrow: PROVEN IMPACT · Headline: **Outcomes across the lending lifecycle.**
@@ -400,9 +571,13 @@ Body: Customer data, model weights, orchestration and telemetry stay inside the 
 - **Singapore** (MAS) — Consumer lending: Moneylenders Act 2008 (licensed/excluded moneylenders). Broader fintech: Payment Services Act 2019 (PSA), modular risk-tiered licensing, ASEAN's first regulatory sandbox (2016). Data: Personal Data Protection Act 2012, amended 2020 (effective Feb 2021) — added the mandatory Data Breach Notification Obligation and a "legitimate interests" processing basis; penalties up to S$1M or 10% of local turnover. Distinctive: BNPL is industry self-regulated via the Singapore FinTech Association's BNPL Code of Conduct (Oct 2022; mandatory for accredited members from Nov 2023) — caps per-provider exposure at S$2,000 before further credit checks, mandates fair-fee disclosure and hardship assistance.
 - **Indonesia** (OJK for fintech/P2P lending; Bank Indonesia for payments) — No single omnibus fintech law; Law No. 4 of 2023 (the P2SK Law) is the structural reform. Digital/P2P lending: OJK Regulation No. 40 of 2024 ("IT-Based Joint Funding Services"), effective 27 Dec 2024, replacing POJK 10/2022 — sets a minimum equity ratio (50% of paid-up capital), minimum liquidity ratio (120%), and mandatory AFPI industry-association membership. Data: Law No. 27 of 2022 (UU PDP), Indonesia's first comprehensive data law, full compliance mandatory since 17 Oct 2024. Debt collection: explicit OJK conduct rules embedded in the P2P framework itself — no threats or violence, no third-party harassment, collection only at the debtor's address within permitted hours, collectors must be licensed/certified.
 - **Thailand** (Bank of Thailand, licensing via the Ministry of Finance) — the most codified debt-collection law in the region. Tiered non-bank consumer credit licensing: Nano Finance (credit limit ≤ THB 100,000) and Pico Finance (province-restricted personal loans), both BOT-supervised with interest-rate caps. Data: Personal Data Protection Act B.E. 2562 (2019) ("Thailand PDPA"), effective 1 June 2022, enforced by the PDPC. Debt collection: Debt Collection Act B.E. 2558 (2015) — restricts who may collect out-of-court, mandates identity/creditor/amount disclosure at first contact, bans revealing debt to third parties except spouse/parent/child, restricts contact timing and manner.
-- **Philippines** (SEC, for lending/financing companies under the Lending Company Regulation Act of 2007 / RA 9474 and the Financing Company Act 1998; BSP, for bank-affiliated lenders) — *(status flag: the SEC has proposed transferring lending-app oversight to BSP — treat this regulator split as evolving, not settled; do not state a single final regulator.)* The SEC imposed a moratorium on new Online Lending Platform registrations in Nov 2021 (Memorandum Circular No. 10-2021). Headline consumer-protection law: Republic Act No. 11765, the Financial Products and Services Consumer Protection Act (FCPA), signed 6 May 2022 — covers deposit/credit/insurance/securities/payments, explicitly covers digital financial products, grants BSP/SEC/IC/CDA adjudicatory power up to ₱10M in claims. Data: Data Privacy Act of 2012 (RA 10173), enforced by the National Privacy Commission (NPC). Debt collection: *(status flag: no single named statute — conduct restrictions exist only as SEC guidance/circulars; cite as "regulator guidance," never as a named act — this is a weaker citation than Thailand's or Indonesia's.)*
+- **Philippines** (SEC, for lending/financing companies under the Lending Company Regulation Act of 2007 / RA 9474 and the Financing Company Act 1998; BSP, for bank-affiliated lenders) — *(status flag: the SEC has proposed transferring lending-app oversight to BSP — treat this regulator split as evolving, not settled; do not state a single final regulator.)* The SEC imposed a moratorium on new Online Lending Platform registrations in Nov 2021 (Memorandum Circular No. 10-2021); *(updated 2026-09-22: lifted — SEC MC 20 s.2026 lets new platforms launch from 1 Aug 2026, with capital tiers and at most five platforms per firm; the SEC-to-BSP oversight transfer is still only under discussion, Apr 2026.)* Headline consumer-protection law: Republic Act No. 11765, the Financial Products and Services Consumer Protection Act (FCPA), signed 6 May 2022 — covers deposit/credit/insurance/securities/payments, explicitly covers digital financial products, grants BSP/SEC/IC/CDA adjudicatory power up to ₱10M in claims. Data: Data Privacy Act of 2012 (RA 10173), enforced by the National Privacy Commission (NPC). Debt collection: *(status flag: no single named statute — conduct restrictions exist only as SEC guidance/circulars; cite as "regulator guidance," never as a named act — this is a weaker citation than Thailand's or Indonesia's.)*
 - **Vietnam** (State Bank of Vietnam / SBV) — P2P lending: *(status flag: not yet a permanent law)* — a time-boxed regulatory sandbox pilot under Decree 94, following a March 2024 draft decree, with its legal basis in the Law on Credit Institutions No. 32/2024/QH15; a two-year pilot, extendable twice by one year each, domestic-licensed entities only. Data: Law No. 91/2025/QH15 on Personal Data Protection, passed 26 June 2025, in effect since 1 January 2026 — supersedes Decree 13/2023/ND-CP (Vietnam's first comprehensive data instrument, in force since July 2023; cite only as superseded prior context, not as current law). Debt collection: *(status flag: no clearly citable standalone statute found — do not assert one exists.)*
 - **Malaysia** (Bank Negara Malaysia / BNM, for banking and insurance; Securities Commission Malaysia / SC, for capital markets and P2P lending) — P2P lending is licensed by the SC under the Capital Markets and Services Act 2007 (CMSA). Data: Personal Data Protection Act 2010, substantially amended by the Personal Data Protection (Amendment) Act 2024 (Royal Assent 9 Oct 2024) — new "data controller" terminology, a mandatory Data Protection Officer, mandatory breach notification, data portability, penalties up to RM1,000,000 / 3 years. Responsible-lending conduct: BNM's Responsible Financing Guidelines require a Debt Service Ratio assessment before extending credit; AKPK (established by BNM, 2006) runs free debt-counselling and restructuring.
+
+**Updates 2026-09-22 (sourced in the SEA product table above):** Thailand's car and motorcycle hire purchase came under Bank of Thailand supervision on 2 Dec 2025. Malaysia's Consumer Credit Act 2025 came into force 1 Mar 2026 (licensing from 1 Jun 2026, six-month transition). Indonesia's data-law implementing regulation, GR 33/2026, takes effect 16 Jan 2027; OJK's bank IT rules (POJK 11/2022, PADK 1/2026) require banks to keep data centres in-country unless OJK approves. Vietnam's Cybersecurity Law (in force 1 Jul 2026) carries its data-localisation rules, and a Law on AI (No. 134/2025/QH15) was passed 10 Dec 2025; third-party debt-collection services have been a banned business line since 1 Jan 2021 (Law on Investment 2020). Timor-Leste joined ASEAN on 26 Oct 2025.
+
+**Rendered as** the neutral "Designed around" tabs on `/sea/lending` and `/sea/trust` (lib/jurisdictions.ts · DESIGNED_AROUND.sea).
 
 **Present as *architecture fit*, never as active deployment** — the same non-mint "designed around" marker used for the Compliance footprint above applies here.
 
@@ -416,9 +591,9 @@ Body: Customer data, model weights, orchestration and telemetry stay inside the 
 
 **Compliance footprint — MENA** (frameworks a MENA deployment would be *designed around*):
 
-- **UAE** (Central Bank of the UAE / CBUAE, onshore; DIFC, regulated separately by the DFSA; ADGM, regulated separately by the FSRA — three distinct regimes inside one country) — Digital-lending/finance-company licensing: CBUAE Finance Companies Regulation, reissued 29 Sept 2023, effective 27 Dec 2023 — formally recognizes BNPL as "Short-Term Credit" via a new Restricted License category; concrete caps: maximum short-term credit of AED 20,000 or three months' verified net income (whichever is lower), total fees capped at 30% of the original credit amount. Fintech sandbox: CBUAE Sandbox Conditions Regulation (issued 25 June 2024) plus a broader Open Finance Regulation; DIFC runs the DFSA Innovation Testing Licence (ITL), ADGM runs RegLab — lending products specifically cannot use the lightweight DIFC Innovation Licence; they need the ITL or a full DFSA licence. Data: Federal Decree-Law No. 45 of 2021 on Personal Data Protection (PDPL), effective 2 Jan 2022, enforced by the UAE Data Office — applies **onshore only**, excluding DIFC and ADGM, which run their own separate regimes (DIFC Data Protection Law; ADGM Data Protection Regulations) — a distinctive multi-regime structure worth citing directly, not flattening to "UAE data law."
+- **UAE** (Central Bank of the UAE / CBUAE, onshore; DIFC, regulated separately by the DFSA; ADGM, regulated separately by the FSRA — three distinct regimes inside one country) — Digital-lending/finance-company licensing: CBUAE Finance Companies Regulation, reissued 29 Sept 2023, effective 27 Dec 2023 — formally recognizes BNPL as "Short-Term Credit" via a new Restricted License category; concrete caps: maximum short-term credit of AED 20,000 or three months' verified net income (whichever is lower), total fees capped at 30% of the original credit amount. Fintech sandbox: CBUAE Sandbox Conditions Regulation (issued 25 June 2024) plus a broader Open Finance Regulation; DIFC runs the DFSA Innovation Testing Licence (ITL), ADGM runs RegLab — lending products specifically cannot use the lightweight DIFC Innovation Licence; they need the ITL or a full DFSA licence. Data: Federal Decree-Law No. 45 of 2021 on Personal Data Protection (PDPL), effective 2 Jan 2022, enforced by the UAE Data Office — applies **onshore only**, excluding DIFC and ADGM, which run their own separate regimes (DIFC Data Protection Law; ADGM Data Protection Regulations) — a distinctive multi-regime structure worth citing directly, not flattening to "UAE data law." *(Updated 2026-09-22: the PDPL (Art. 2) also excludes banking and credit data governed by its own legislation. For lenders the operative data rules are the CBUAE Consumer Protection Regulation and Standards — customer data kept in the UAE unless the CBUAE approves and the customer consents in writing — and the Credit Information Law No. 6 of 2010.)*
 - **Saudi Arabia** (Saudi Central Bank / SAMA) — Fintech sandbox: SAMA Regulatory Sandbox, launched 2018 under Vision 2030, has produced graduated fully-licensed regimes (e.g., SAMA licensed its first open-banking providers through this pipeline). Consumer/retail lending: the Finance Companies Control Law and its Implementing Regulation, published on SAMA's public Rulebook; SAMA has also licensed P2P lending as a distinct category. Data: Personal Data Protection Law (PDPL), enacted 14 Sept 2023, full compliance mandatory since the one-year grace period ended 14 Sept 2024, enforced by SDAIA (Saudi Data and AI Authority) — consent as the default lawful basis, 72-hour breach notification to SDAIA, mandatory controller registration, cross-border transfer restrictions, penalties up to SAR 5 million plus criminal sanctions for intentional sensitive-data disclosure; territorial scope broader than GDPR (applies to any individual physically in Saudi Arabia, not just residents).
-- **Egypt** (two-track — a common miscite to avoid: the Central Bank of Egypt / CBE regulates banks and digital banks; the **Financial Regulatory Authority / FRA**, not the CBE, is the operative regulator for consumer, microfinance and nano-finance lending — i.e., most fintech lending) — Banking/digital framework: Central Bank and Banking Sector Law No. 194 of 2020, in force 16 Sept 2020 — modernized the CBE's mandate to cover digital banks, e-money, fintech/regtech. Consumer/digital lending: Consumer Finance Law No. 18 of 2020 (FRA-regulated) — the FRA has since issued its first comprehensive consumer-finance rulebook (licensing, lending conduct, disclosure, capital, cybersecurity). Microfinance/nano-finance: Law 201 of 2020 amended the Microfinance Act, activating nano-lending (credit lines up to EGP 3,000, repayable over 90 days) — a distinctive small-ticket, short-tenor category. *(Status flag, current as of 2026-09: the FRA suspended new consumer-finance/microfinance licence applications in Oct 2024 (Decision No. 184/2024) and has since renewed that suspension at least once, under Resolution No. 237/2025 — treat Egyptian consumer/microfinance licensing as actively tightening right now, not open; fintech-channel entrants are explicitly exempted from the freeze under Law No. 5 of 2022.)* Data: Law No. 151 of 2020, Egypt's first comprehensive data-protection law, in force 14 Oct 2020, enforced by the Personal Data Protection Center (an independent authority under the Ministry of Communications and IT) — requires explicit consent, licensing for sensitive-data processing, covers cross-border transfer and direct marketing.
+- **Egypt** (two-track — a common miscite to avoid: the Central Bank of Egypt / CBE regulates banks and digital banks; the **Financial Regulatory Authority / FRA**, not the CBE, is the operative regulator for consumer, microfinance and nano-finance lending — i.e., most fintech lending) — Banking/digital framework: Central Bank and Banking Sector Law No. 194 of 2020, in force 16 Sept 2020 — modernized the CBE's mandate to cover digital banks, e-money, fintech/regtech. Consumer/digital lending: Consumer Finance Law No. 18 of 2020 (FRA-regulated) — the FRA has since issued its first comprehensive consumer-finance rulebook (licensing, lending conduct, disclosure, capital, cybersecurity). Microfinance/nano-finance: Law 201 of 2020 amended the Microfinance Act, activating nano-lending (credit lines up to EGP 3,000, repayable over 90 days) — a distinctive small-ticket, short-tenor category. *(Status flag, current as of 2026-09: the FRA suspended new consumer-finance/microfinance licence applications in Oct 2024 (Decision No. 184/2024) and has since renewed that suspension at least once, under Resolution No. 237/2025 — treat Egyptian consumer/microfinance licensing as actively tightening right now, not open; fintech-channel entrants were exempted from the freeze under Law No. 5 of 2022 — *updated 2026-09-22: no longer so; FRA Decision 43/2026 (24 Feb 2026) suspended new fintech consumer-finance applications too.*)* Egypt's PDPL Executive Regulations were issued Nov 2025 (Decree 816/2025): cross-border transfers now need a PDPC licence, with a one-year grace period. Data: Law No. 151 of 2020, Egypt's first comprehensive data-protection law, in force 14 Oct 2020, enforced by the Personal Data Protection Center (an independent authority under the Ministry of Communications and IT) — requires explicit consent, licensing for sensitive-data processing, covers cross-border transfer and direct marketing.
 
 **Present as *architecture fit*, never as active deployment** — the same non-mint "designed around" marker used for the Compliance footprint above applies here.
 
@@ -426,13 +601,25 @@ Body: Customer data, model weights, orchestration and telemetry stay inside the 
 
 ---
 
-## Architecture / integration fabric — "no rip, no replace"
-Eyebrow: BUILT TO FIT YOUR STACK · Headline: **No rip. No replace. KrimOS sits on what you run.**
-Body: The integration fabric provides **40+ connectors** across loan-origination & servicing platforms, core banking, CRM, telephony, messaging, payments, credit bureaus, military-status / bankruptcy / deceased checks, and document management. Event-driven (webhooks + streaming) where systems allow, with batch/polling fallback for legacy — common behaviours for auth, field mapping, retries, sync and observability. Existing systems stay canonical; KrimOS reads from them and writes back on validated channels.
+## Architecture / integration fabric — run it whole, or layer it on
+Eyebrow: BUILT TO FIT YOUR STACK · Headline: **Run the whole operation on KrimOS, or layer it onto what you keep.**
+Body: KrimOS integrates directly with the services a lender’s credit workflow actually runs on — credit bureaus (CIBIL, Experian, CRIF Highmark), account aggregators (Finvu, Perfios), DigiLocker and KYC, payments and NACH, e-sign (Digio, Leegality, DocuSign), and CRM. A lender’s own bureau, PAN and Aadhaar APIs can be configured per organisation and go live only after a second person approves that exact configuration. Bulk data arrives by secure SFTP or file upload, with typed feeds for borrower, repayment, contact and prospect files.
+
 
 **One architecture, every market:** the same architecture runs in every market — only Krim-Fabric's rule set changes. A lender adopting Krim in any market inherits the same runtime, audit trail and governance, with the jurisdiction's law already encoded. (Live markets today: US, UK, India — see Global, above. The Southeast Asia and MENA sections above are regulatory-facts references for a possible future build, not live markets.)
 
-Representative systems *(present as "works with," not endorsements):* core banking/LMS (Finacle · Flexcube · BaNCS · in-house) · LOS (Lentra · Tavant · Newgen · Nucleus) · voice (Genesys · NICE CXone · Avaya · Cisco · Exotel) · channels (WhatsApp Business · mobile · web · IVR · SMS) · data (Snowflake · BigQuery · on-prem DWH · Hadoop) · security (OAuth 2.0 · SAML · RBAC · customer-held keys).
+**Bring your own account (resolved per organisation, credentials encrypted at rest):** CRM (Salesforce · HubSpot · Zendesk · SAN Softwares) · SMS (Airtel IQ/Xtelify · Vobiz · Twilio · generic HTTP) · WhatsApp (Meta Cloud API · Gupshup · BSP) · email · payment gateway for borrower collections (Razorpay). A partial credential set **fails closed** — borrower PII is never pushed to an endpoint built from incomplete credentials.
+
+**Krim-operated, NOT bring-your-own (never imply a lender connects its own):** e-sign (Digio · Leegality · DocuSign), telephony (Twilio), and the payout/disbursement merchant. Say "e-signature is supported", never "connects to your DocuSign".
+
+**Read-only market infrastructure:** credit bureaus (CIBIL · Experian · CRIF Highmark — no Equifax client exists) · account aggregators (Finvu · Perfios) · DigiLocker · Signzy · NACH. **Never list a core banking, LOS or LMS vendor — no adapter exists.**
+
+> **Claim-floor note — integrations.** Verified against the platform’s `origin/GTM`, 2026-12-16:
+> **18** real adapters to named external systems; **zero** to core banking, a LOS or a LMS; no link to a
+> lender’s own telephony (Twilio is Krim’s own); bulk data by secure SFTP or file upload only; and
+> **no write path to any lender system of record**. The old "40+ connectors" figure had no basis in
+> the code. Never restore a connector count, never claim core / LOS / LMS connectivity, and never
+> say KrimOS "writes back" to a lender’s systems.
 
 ---
 
@@ -473,7 +660,7 @@ sales@krim.ai · krim.ai · +1 510 345 5686 · US · UK · India
 **The regulatory spec (these define the product, not just constrain it)**
 - **SR 11-7 (US):** models validated *before* use + continuously monitored. HIGH-CONF.
 - **ECOA / Reg B (US):** adverse-action reasons required (~30-day window); **CFPB Circular 2022-03: "too complex" is NOT a defence.** HIGH-CONF. *(The single sharpest fact — black-box lending AI is effectively unshippable.)*
-- **EU AI Act:** credit scoring is **high-risk**; obligations phase in through **2 Aug 2026**; penalties up to **€35M / 7%** (prohibited) and **€15M / 3%** (high-risk). HIGH-CONF — use these exact figures (NOT the misquoted €30M/6%).
+- **EU AI Act:** credit scoring is **high-risk** (Annex III); the Annex III obligations were deferred by the Digital Omnibus on AI and now apply from **2 Dec 2027** (Annex I, product-embedded, from 2 Aug 2028); the Article 50 transparency duties were NOT deferred and have applied since **2 Aug 2026**; penalties up to **€35M / 7%** (prohibited) and **€15M / 3%** (high-risk). HIGH-CONF — use these exact figures (NOT the misquoted €30M/6%).
 - **FCA Consumer Duty (UK):** outcomes-based, no AI-specific rulebook → the firm must *evidence* good outcomes. HIGH-CONF.
 - **RBI FREE-AI (India, Aug 2025):** **7 Sutras, 6 Pillars, 26 recommendations** + data-localisation. HIGH-CONF.
 

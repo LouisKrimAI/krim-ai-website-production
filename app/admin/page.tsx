@@ -107,7 +107,7 @@ export default async function AdminPage() {
   return (
     <main className="mx-auto max-w-[1200px] px-5 py-12 md:px-8">
       <header className="mb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Krim · internal</p>
+        <p className="font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">Krim · internal</p>
         <h1 className="mt-2 font-serif text-display-2 text-ink">Demo leads</h1>
       </header>
 
@@ -121,7 +121,7 @@ export default async function AdminPage() {
         ].map(([label, value, color]) => (
           <div key={label as string} className="glass rounded-lg p-4">
             <div className={`font-serif text-[1.9rem] leading-none ${color as string}`}>{value as number}</div>
-            <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">{label as string}</div>
+            <div className="mt-1.5 font-mono text-label-micro uppercase tracking-[0.14em] text-ink-3">{label as string}</div>
           </div>
         ))}
       </div>

@@ -11,7 +11,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-cost-of-being-wrong')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "One non-compliant action cannot be unmade, and statutory exposure scales across millions of touches. Post-hoc audit explains harm; validation prevents it.",
+})
 
 export default function Page() {
   return (
@@ -28,6 +31,7 @@ export default function Page() {
         { label: 'CFPB: Wells Fargo $3.7B order (Dec 2022)', href: 'https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-wells-fargo-to-pay-37-billion-for-widespread-mismanagement-of-auto-loans-mortgages-and-deposit-accounts/' },
         { label: 'CFPB: Navient $120M order and servicing ban (Sep 2024)', href: 'https://www.consumerfinance.gov/about-us/newsroom/cfpb-bans-navient-from-federal-student-loan-servicing-and-orders-the-company-to-pay-120-million-for-wide-ranging-student-lending-failures/' },
         { label: 'FCA: 2024 fines', href: 'https://www.fca.org.uk/news/news-stories/2024-fines' },
+        { label: 'FCA: monthly PPI refunds and compensation (cumulative Jan 2011 – Dec 2019)', href: 'https://www.fca.org.uk/data/monthly-ppi-refunds-and-compensation' },
       ]}
       cta={{
         heading: 'Make the worst actions structurally impossible.',
@@ -45,7 +49,7 @@ export default function Page() {
           trail can do afterward is describe, precisely, how it happened.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Per-violation, multiplied by everything
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -62,8 +66,8 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
-              Automate a defensible process and you scale safety. Automate a flawed one and you
+            <p className="font-serif text-article leading-snug text-ink">
+              Automate a defensible process and you scale the good version. Automate a flawed one and you
               scale the violation: at $500 a touch, across millions of them.
             </p>
           </GlassCard>
@@ -77,7 +81,7 @@ export default function Page() {
           was told, at scale, without a gate in front of it.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The penalties scale with you
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -103,7 +107,7 @@ export default function Page() {
           process, wrong, paid for after the fact.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Audit explains. Validation prevents.
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">

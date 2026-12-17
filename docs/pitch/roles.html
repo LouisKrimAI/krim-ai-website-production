@@ -729,6 +729,43 @@ html, body {
   max-width: 540px;
 }
 
+
+/* ══════════════════════════════════════════
+   JOURNEY PAGE (one loan, end to end)
+══════════════════════════════════════════ */
+.jr-rows { display: flex; flex-direction: column; gap: 5px; margin-top: 0; }
+.jr-row {
+  background: var(--panel);
+  border: 1px solid var(--pborder);
+  border-radius: 6px;
+  padding: 8px 18px 9px;
+  display: grid;
+  grid-template-columns: 36px 1fr 176px;
+  align-items: start;
+  column-gap: 14px;
+}
+.jr-row.hot { border: 1.5px solid var(--green); }
+.jr-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-weight: 700;
+  font-size: 15px; color: var(--gold); padding-top: 2px;
+}
+.jr-stage {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 14.5px; color: #FFFFFF;
+  margin-bottom: 2px;
+}
+.jr-body { font-size: 10.4px; line-height: 1.45; color: var(--t-mid); max-width: 480px; }
+.jr-who {
+  text-align: right; padding-top: 3px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--green); line-height: 1.9;
+}
+.jr-who span { display: block; color: var(--t-dim); letter-spacing: 0.14em; }
+.jr-close {
+  margin-top: 10px;
+  font-size: 12px; font-weight: 600; color: var(--green);
+}
 </style>
 </head>
 <body>
@@ -738,7 +775,7 @@ html, body {
      PAGE 1 · COVER
 ═══════════════════════════════════════ -->
 <div class="page">
-  <div class="cover-art"><img src="../../public/images/New%20Images/Picture%207.jpg" alt=""></div>
+  <div class="cover-art"><img src="../../public/images/krimos/layers.png" alt=""></div>
   <div class="cover-inner">
 
     <img class="logo-cover" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
@@ -746,26 +783,11 @@ html, body {
     <div class="cover-eyebrow">Roles &amp; Use Cases</div>
 
     <h1 class="cover-headline">From the<br>boardroom<br>to the dialler.</h1>
-    <p class="cover-sub">How KrimOS reshapes daily work across a lending institution: twelve roles, executive to frontline.</p>
+    <p class="cover-sub">How KrimOS reshapes daily work across a lending institution: twelve roles, and one loan followed end to end.</p>
 
     <div style="flex:1;"></div>
 
-    <div class="panel cover-role-panel">
-      <div class="cover-role-grid">
-        <span>Chief Lending Officer</span>
-        <span>Chief Risk Officer</span>
-        <span>Head of Collections</span>
-        <span>Head of Credit Operations</span>
-        <span>Head of Compliance</span>
-        <span>Head of Servicing</span>
-        <span>Credit Risk Manager</span>
-        <span>Senior Credit Analyst</span>
-        <span>Collections Team Leader</span>
-        <span>Compliance Reporting Analyst</span>
-        <span>Loan Relationship Manager</span>
-        <span>Collections Recovery Agent</span>
-      </div>
-    </div>
+    
 
     <div style="flex:1;"></div>
 
@@ -786,76 +808,10 @@ html, body {
 
     <div style="font-size:10px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:#5A6083; margin-bottom:16px;">Sovereign superintelligence for safe autonomous operations</div>
     <div class="cover-foot">
-      <span class="cover-cities">Patna · Bangalore · New York</span>
+      <span class="cover-cities">Bangalore · Patna · New York</span>
       <span class="cover-mail">sales@krim.ai</span>
     </div>
 
-  </div>
-</div>
-
-
-<!-- ═══════════════════════════════════════
-     PAGE 2 · ORG MAP
-═══════════════════════════════════════ -->
-<div class="page">
-  <div class="org-inner">
-
-    <div class="topbar">
-      <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-      <span class="corner-label">The organisation</span>
-    </div>
-
-    <div class="eyebrow eb-green">Who this covers</div>
-    <h2 class="org-pg-title">Intelligence for every level<br>of the credit organisation.</h2>
-    <p class="org-pg-sub">One runtime serves every layer of the institution at once, each role drawing on the intelligence its work demands.</p>
-
-    <div class="org-tier">
-      <div class="org-tier-name" style="color: var(--gold);">Executive</div>
-      <div class="org-tier-roles">
-        <div class="org-role-pill hi">Chief Lending Officer</div>
-        <div class="org-role-pill hi">Chief Risk Officer</div>
-      </div>
-    </div>
-    <div class="org-tier">
-      <div class="org-tier-name" style="color: var(--green);">Senior management</div>
-      <div class="org-tier-roles">
-        <div class="org-role-pill hi">Head of Collections</div>
-        <div class="org-role-pill hi">Head of Credit Operations</div>
-        <div class="org-role-pill hi">Head of Compliance</div>
-        <div class="org-role-pill hi">Head of Servicing</div>
-      </div>
-    </div>
-    <div class="org-tier">
-      <div class="org-tier-name" style="color:#0C9A6A;">Mid-level</div>
-      <div class="org-tier-roles">
-        <div class="org-role-pill hi">Credit Risk Manager</div>
-        <div class="org-role-pill hi">Collections Team Leader</div>
-        <div class="org-role-pill">Compliance Manager</div>
-        <div class="org-role-pill">Operations Manager</div>
-      </div>
-    </div>
-    <div class="org-tier">
-      <div class="org-tier-name" style="color:#989AAC;">Operational</div>
-      <div class="org-tier-roles">
-        <div class="org-role-pill hi">Senior Credit Analyst</div>
-        <div class="org-role-pill hi">Compliance Reporting Analyst</div>
-        <div class="org-role-pill hi">Loan Relationship Manager</div>
-      </div>
-    </div>
-    <div class="org-tier" style="border-bottom:none;">
-      <div class="org-tier-name" style="color:#71738D;">Frontline</div>
-      <div class="org-tier-roles">
-        <div class="org-role-pill hi">Collections Recovery Agent</div>
-        <div class="org-role-pill">Customer Service Agent</div>
-        <div class="org-role-pill">Document Processing</div>
-      </div>
-    </div>
-
-    <div class="panel org-note">Highlighted roles are covered in the pages that follow. Each maps to the specific pressures that role faces today and shows exactly what changes when KrimOS is running.</div>
-
-    <div style="flex:1;"></div>
-    <div class="foot-rule"></div>
-    <div class="foot"><span>KrimOS — Roles &amp; Use Cases</span><span>krim.ai</span></div>
   </div>
 </div>
 
@@ -873,77 +829,147 @@ html, body {
 
     <div class="eyebrow eb-gold">Karta · Autonomous co-workers for credit</div>
     <h2 class="karta-title">Each specialist handles one discipline.<br>Together they run the lifecycle.</h2>
-    <p class="karta-intro">Karta co-workers are domain specialists built for credit. Each handles one discipline, and every action they take clears Krim-Nyāya, the pre-execution validation gate, regardless of operating mode. The mode only sets how much human sign-off sits on top.</p>
+    <p class="karta-intro">A specialist for every part of the lending lifecycle. Every action any of them takes clears Krim-Nyāya, the validation gate, before it happens.</p>
 
     <table class="karta-tbl">
       <thead>
         <tr>
-          <th style="width: 14%;">Co-worker</th>
-          <th style="width: 18%;">Discipline</th>
+          <th style="width: 16%;">Co-worker</th>
+          <th style="width: 22%;">Discipline</th>
           <th>What they handle</th>
-          <th style="width: 20%;">Operating mode</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><span class="kw-name">Vox-Out</span></td>
-          <td><span class="kw-disc">Customer outreach</span></td>
-          <td>Outbound collections calls, payment reminders, campaign execution across voice and digital channels</td>
-          <td><span class="mode-none">&mdash;</span></td>
+          <td><span class="kw-name">Origination</span></td>
+          <td><span class="kw-disc">Enquiry to disbursal</span></td>
+          <td>Guides applicants through applying, verifies identity, assembles the file, and releases funds</td>
         </tr>
         <tr>
-          <td><span class="kw-name">Vox-In</span></td>
-          <td><span class="kw-disc">Inbound service</span></td>
-          <td>Customer queries, hardship applications, statement requests, account change management</td>
-          <td><span class="mode-none">&mdash;</span></td>
+          <td><span class="kw-name">Underwriting</span> <span class="mode-chip">Human-approved</span></td>
+          <td><span class="kw-disc">Credit risk &amp; decisioning</span></td>
+          <td>Builds the borrower picture, scores risk and creditworthiness, and explains the decision in plain language</td>
         </tr>
         <tr>
-          <td><span class="kw-name">Doc</span></td>
-          <td><span class="kw-disc">Document intelligence</span></td>
-          <td>Application documents, KYC packets, legal agreements: extracted, classified, and verified automatically</td>
-          <td><span class="mode-none">&mdash;</span></td>
+          <td><span class="kw-name">Servicing</span></td>
+          <td><span class="kw-disc">Accounts &amp; payments</span></td>
+          <td>Answers balances and account changes, sends proactive reminders, keeps payments reconciled</td>
         </tr>
         <tr>
-          <td><span class="kw-name">Risk</span></td>
-          <td><span class="kw-disc">Credit risk</span></td>
-          <td>Risk scoring, early-warning signals, bureau analysis, portfolio stress indicators</td>
-          <td><span class="mode-chip">Advisory</span></td>
+          <td><span class="kw-name">Collections</span></td>
+          <td><span class="kw-disc">Collections &amp; recovery</span></td>
+          <td>Reaches borrowers as they slip, negotiates plans they can keep, and works recovery through to settlement</td>
         </tr>
         <tr>
-          <td><span class="kw-name">Decide</span></td>
-          <td><span class="kw-disc">Credit decisioning</span></td>
-          <td>Sanction, decline, refer: every decision validated through Krim-Nyāya before it reaches the borrower, executed within your credit policy</td>
-          <td><span class="mode-chip">Human-approved</span></td>
+          <td><span class="kw-name">Hardship</span></td>
+          <td><span class="kw-disc">Disputes &amp; retention</span></td>
+          <td>Handles complaints, hardship and restructuring with care, and works renewals worth keeping</td>
         </tr>
         <tr>
-          <td><span class="kw-name">Cure</span></td>
-          <td><span class="kw-disc">Collections resolution</span></td>
-          <td>Payment plans, settlement offers, and escalation routing, matched to each borrower's risk profile and history</td>
-          <td><span class="mode-none">&mdash;</span></td>
-        </tr>
-        <tr>
-          <td><span class="kw-name">Audit</span></td>
-          <td><span class="kw-disc">Compliance &amp; audit</span></td>
-          <td>Decision trail generation, regulatory documentation, exception flagging, policy adherence monitoring</td>
-          <td><span class="mode-none">&mdash;</span></td>
-        </tr>
-        <tr>
-          <td><span class="kw-name">Report</span></td>
-          <td><span class="kw-disc">Portfolio analytics</span></td>
-          <td>Management reports, portfolio summaries, and regulatory filings, generated from live data</td>
-          <td><span class="mode-none">&mdash;</span></td>
+          <td><span class="kw-name">Oversight</span></td>
+          <td><span class="kw-disc">Compliance &amp; reporting</span></td>
+          <td>Watches the book for drift and fraud, keeps every action audit-ready, turns the record into reporting</td>
         </tr>
       </tbody>
     </table>
 
     <div class="karta-note">
-      <strong>Human-in-the-loop by design.</strong> Unmarked co-workers run autonomous-capable: they act within policy and log everything. Each operates within configurable autonomy settings, from fully supervised (human approves every decision) to fully autonomous. You set the mode per workflow, and loosen it as confidence grows.
+      <strong>You set the autonomy.</strong> Every co-worker runs from fully supervised to fully autonomous, per workflow. Loosen it as confidence grows.
+    </div>
+    <div class="karta-note" style="margin-top: 10px;">
+      <strong>The roster grows with you.</strong> Build a new specialist in Agent Studio: persona, voice, workflow and limits, no code, no engineering ticket.
     </div>
 
     <div style="flex:1;"></div>
     <div class="foot-rule-l"></div>
     <div class="foot foot-l"><span>KrimOS — Roles &amp; Use Cases</span><span>krim.ai</span></div>
 
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PAGE 3B · ONE LOAN, END TO END
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="sc-outer">
+    <div class="sc-topbar">
+      <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+      <div class="sc-counter">
+        <span class="sc-num">Use case</span>
+        <span class="tier-badge tier-midlevel">Lead &rarr; Settlement</span>
+      </div>
+    </div>
+
+    <div class="sc-role-label">One borrower &middot; One system &middot; Every action validated</div>
+    <h2 class="sc-headline" style="font-size:44px;">One loan, end to end.</h2>
+    <p class="sc-context" style="margin-bottom:10px;">Follow a single borrower through the whole lifecycle. At every step, a Karta does the work, Krim-Nyāya checks it before it happens, and the record writes itself.</p>
+
+    <div class="seclabel">The journey</div>
+    <div class="rule-d"></div>
+
+    <div class="jr-rows">
+      <div class="jr-row">
+        <div class="jr-num">01</div>
+        <div><div class="jr-stage">Lead</div>
+        <p class="jr-body">A pre-qualified offer reaches her in her own language, on the channel she already uses. Every outbound message validated before send.</p></div>
+        <div class="jr-who">Origination<span>campaign within policy</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">02</div>
+        <div><div class="jr-stage">Application</div>
+        <p class="jr-body">She applies on WhatsApp. Documents photographed, extracted, and verified in minutes; KYC and bureau pull run automatically.</p></div>
+        <div class="jr-who">Origination<span>no manual intake</span></div>
+      </div>
+      <div class="jr-row hot">
+        <div class="jr-num">03</div>
+        <div><div class="jr-stage">Decision</div>
+        <p class="jr-body">The risk brief assembles itself; the decision is made within your policy, approved by your team where you require it, with a full Krim-Nyāya trail.</p></div>
+        <div class="jr-who">Underwriting<span>pass &middot; amber &middot; fail</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">04</div>
+        <div><div class="jr-stage">Disbursement</div>
+        <p class="jr-body">Agreement generated, signed, and released in one flow. Compliance checked before the money moves.</p></div>
+        <div class="jr-who">Origination<span>checked before release</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">05</div>
+        <div><div class="jr-stage">Servicing</div>
+        <p class="jr-body">Statements, EMI queries, and autopay handled self-serve in her language. Routine never reaches a branch queue.</p></div>
+        <div class="jr-who">Servicing<span>self-serve first</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">06</div>
+        <div><div class="jr-stage">Early stress</div>
+        <p class="jr-body">Kovida reads stress signals across the book and flags her account before a payment is missed, while there are still options.</p></div>
+        <div class="jr-who">Kovida<span>advisory signal</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">07</div>
+        <div><div class="jr-stage">Cure</div>
+        <p class="jr-body">A payment plan she can actually keep, matched to her history, offered at the right moment on the right channel, within permitted hours.</p></div>
+        <div class="jr-who">Collections<span>validated before offered</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">08</div>
+        <div><div class="jr-stage">Settlement</div>
+        <p class="jr-body">If it comes to it: a settlement inside your approved envelope, every step recorded with its reason.</p></div>
+        <div class="jr-who">Collections<span>inside your envelope</span></div>
+      </div>
+      <div class="jr-row">
+        <div class="jr-num">09</div>
+        <div><div class="jr-stage">Closure</div>
+        <p class="jr-body">NOC issued, account closed, the complete record from first offer to final entry available on demand.</p></div>
+        <div class="jr-who">Oversight<span>record complete</span></div>
+      </div>
+    </div>
+
+    <div class="jr-close">One system, start to finish. Every step on the record.</div>
+
+    <div style="flex:1;"></div>
+    <div class="foot-rule"></div>
+    <div class="foot"><span>KrimOS — Roles &amp; Use Cases</span><span>krim.ai</span></div>
   </div>
 </div>
 
@@ -1286,7 +1312,7 @@ html, body {
     <div class="sc-topbar">
       <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
       <div class="sc-counter">
-        <span class="sc-num">Three roles</span>
+        <span class="sc-num">Roles</span>
         <span class="tier-badge tier-midlevel">Mid-level · Operational</span>
       </div>
     </div>
@@ -1355,7 +1381,7 @@ html, body {
     <div class="sc-topbar">
       <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
       <div class="sc-counter">
-        <span class="sc-num">Three roles</span>
+        <span class="sc-num">Roles</span>
         <span class="tier-badge tier-operational">Operational · Frontline</span>
       </div>
     </div>
@@ -1459,7 +1485,7 @@ html, body {
     <div class="close-interlude">Bring one real workflow. Watch every decision checked before it acts. We will show you exactly where KrimOS connects.</div>
 
     <div class="foot-rule" style="margin-top:26px;"></div>
-    <div class="foot"><span>Patna · Bangalore · New York</span><span>Confidential — for discussion only</span></div>
+    <div class="foot"><span>Bangalore · Patna · New York</span><span>krim.ai</span></div>
 
   </div>
 </div>

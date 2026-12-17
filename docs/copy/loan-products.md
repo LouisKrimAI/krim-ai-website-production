@@ -4,6 +4,34 @@
 complement to `/lending` (the flagship). Facts per `krim-content.md` §"Solutions — by loan
 product"; prose original. Glassmorphism, cyan→mint grammar, no tables in the render.*
 
+> **CURRENT BUILD (2026-09-21) — sections 2 and 3 below are superseded.** They describe the
+> first build. The page went through a card grid, a picker-and-sheet, and an index + sticky
+> sheet + five-step engine rail before landing here. Lessons that drove each change:
+>
+> - **The engine rail is gone.** The owner asked what it was for twice, after two redesigns
+>   meant to explain it. A graphic that needs defending isn't earning its place.
+> - **The page now says how the platform actually configures a product** (verified in
+>   `krim-ai-platform`, not inferred from website docs): one `loan_accounts` record with a
+>   `productType` for every loan; an asset file for secured products (`home_loan_details`,
+>   `gold_loan_details`, `auto_loan_details`); and per-product rules in the validation gate
+>   (`krim-nyaya/yogyata-checker.ts` PRODUCT_RULES, run on every action via
+>   `validation-orchestrator` from the Kriya executor and the Karta base). Only the
+>   CREDIT_CARD, STUDENT_LOAN and AUTO_LOAN rules match real product types; the
+>   FIXED_RATE_MORTGAGE key matches none and never fires, so never cite it.
+> - **Products trimmed 18 → 13 per region**, cutting the niche and the overlapping.
+> - **Shape:** Hero → four big full-width family panels (house peer-set pattern from
+>   `components/home/TrustPillars.tsx`: hue rim + corner wash + bar + name; `.fam-*` in
+>   globals.css) with products as editorial rows → "The gate knows what each loan can never
+>   do" (three `.glass` cards: one account record / its own asset file / what it can never
+>   do) → close. Server-rendered, no client island; every product is visible in the HTML.
+>
+> Rules learned in review, keep them: no figure ever sits on a single loan (impact ranges live
+> on /lending#impact); never "validated engine" (reads as model-validation certification);
+> never reuse the site idiom "the systems you already run" for KrimOS itself; Global stays
+> market-neutral via `GLOBAL_FAMILIES` (geo-routing sends India/US elsewhere); regional
+> spelling split, shared UI strings spelling-neutral; label the gate's examples the way the
+> market's own list names the product.
+
 **Page job.** A CLO, CRO or Head of Ops arrives asking one question: *does this thing
 actually run my book?* The page answers yes, and it earns the yes by showing that it
 understands how a gold loan differs from a thirty-year mortgage — without ever implying
@@ -22,12 +50,11 @@ this page comes from the `Proof — impact` table in `krim-content.md`, is quote
 *group* level, and carries the modelled/own-baseline frame. Never attach a figure to an
 individual product.
 
-**Signature element.** The **engine rail**: a slim glass rail that stays pinned while the
-four product families scroll past it, showing the same five-step sequence every time, with
-the Validate node pulsing cyan→mint on each pass. Only the four configuration chips beside
-it (SIGNAL · RULEBOOK · CADENCE · CURE) change from family to family. The rail is the
-argument, made visually.
-
+**Signature element.** The four family panels: big full-width glass, each in its family's
+identity hue (cyan consumer, gold secured, azure business, ice priority/education), and one
+mint panel for the validation gate below them. The five-step engine rail that used to be the
+signature was REMOVED on 2026-09-21 after the owner asked, twice, what it was for. Do not
+bring it back; the gate is now shown concretely instead (see the rebuild note above).
 ---
 
 ## 1 · Hero

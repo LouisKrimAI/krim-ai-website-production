@@ -31,12 +31,12 @@ import Reveal from '@/components/Reveal'
 import { Section, Eyebrow } from '@/components/ui'
 
 const EASE_CSS = 'cubic-bezier(0.16,1,0.3,1)'
-const GOLD = '200,161,74' // amber/gold token — oversight / boundary
-const MINT = '0,255,178'
+const GOLD = 'var(--gold-rgb)' // amber/gold token — oversight / boundary
+const MINT = 'var(--mint-rgb)'
 const HOVER_DEBOUNCE = 90 // ms — commit the stage the cursor settles on, skip a fast sweep
 
 // The current: cyan (in-flow) warming to mint (validated) across the lifecycle.
-const CURRENT = 'linear-gradient(90deg, rgba(57,214,255,0.9) 0%, rgba(0,255,178,0.95) 100%)'
+const CURRENT = 'linear-gradient(90deg, rgb(var(--c-cyan) / 0.9) 0%, rgb(var(--c-mint) / 0.95) 100%)'
 
 type Group = { label: string; items: readonly string[] }
 type Stage = {
@@ -49,40 +49,40 @@ type Stage = {
 // switch stages. Exported: LifecycleOverview (§2) renders the same stages as
 // the glanceable current — one source of truth.
 export const STAGES: Stage[] = [
-  { n: '01', area: 'Acquisition', rgb: '57,214,255', role: 'Growth & contact centre', impact: 'No enquiry waits, whatever the volume.',
+  { n: '01', area: 'Acquisition', rgb: 'var(--cyan-rgb)', role: 'Growth & contact centre', impact: 'No enquiry waits, whatever the volume.',
     groups: [
       { label: 'Reach', items: ['Enquiry handling', 'Eligibility pre-check', 'Multilingual outreach'] },
       { label: 'Convert', items: ['Application invite', 'Abandoned re-engagement', 'Channel routing'] },
     ] },
-  { n: '02', area: 'Origination', rgb: '49,220,244', role: 'Credit operations', impact: 'Complete files, first time — nothing stalls.',
+  { n: '02', area: 'Origination', rgb: 'var(--cyan-rgb)', role: 'Credit operations', impact: 'Complete files, first time — nothing stalls.',
     groups: [
       { label: 'Intake & identity', items: ['Application capture', 'KYC / KYB', 'Sanctions screening'] },
       { label: 'Documents & data', items: ['Document capture', 'OCR & extraction', 'Bureau pulls'] },
       { label: 'Routing', items: ['Triage & prioritise', 'Stalled-file chase', 'Hand-off to underwriting'] },
     ] },
-  { n: '03', area: 'Underwriting support', rgb: '41,226,233', role: 'Credit risk', impact: 'Underwriters see only the judgment cases.',
+  { n: '03', area: 'Underwriting support', rgb: 'var(--stage-3)', role: 'Credit risk', impact: 'Underwriters see only the judgment cases.',
     groups: [
       { label: 'Prepare', items: ['File assembly', 'Affordability evidence', 'Income & employment'] },
       { label: 'Check', items: ['Policy & eligibility', 'Adverse-action notices', 'Exception flags'] },
     ] },
-  { n: '04', area: 'Disbursal', rgb: '33,232,222', role: 'Loan operations', impact: 'Funds move the moment every check clears.',
+  { n: '04', area: 'Disbursal', rgb: 'var(--stage-4)', role: 'Loan operations', impact: 'Funds move the moment every check clears.',
     groups: [
       { label: 'Contract', items: ['Agreement generation', 'E-sign', 'Compliance pre-checks'] },
       { label: 'Fund', items: ['Disbursal', 'Autopay enrolment', 'Welcome & first payment'] },
     ] },
-  { n: '05', area: 'Servicing', rgb: '24,237,211', role: 'Servicing & support', impact: 'Answers on first contact, day or night.',
+  { n: '05', area: 'Servicing', rgb: 'var(--stage-5)', role: 'Servicing & support', impact: 'Answers on first contact, day or night.',
     groups: [
       { label: 'Money', items: ['Payments & autopay', 'Statements', 'Reconciliation'] },
       { label: 'Care', items: ['Queries & changes', 'Self-serve resolution', 'Multilingual support'] },
       { label: 'Lifecycle', items: ['Renewals & top-ups', 'Account maintenance', 'Human hand-off'] },
     ] },
-  { n: '06', area: 'Collections', rgb: '16,243,200', role: 'Collections & cure', impact: 'Recovery that never breaks the rules.',
+  { n: '06', area: 'Collections', rgb: 'var(--stage-6)', role: 'Collections & cure', impact: 'Recovery worked to the rule, every contact cleared before it goes out.',
     groups: [
       { label: 'Contact', items: ['Right-party contact', 'Consent & hours checks', 'Frequency caps'] },
       { label: 'Cure', items: ['Payment plans', 'Promise-to-pay', 'Settlement'] },
       { label: 'Stages', items: ['DPD 1–30', 'DPD 31+', 'Early-warning'] },
     ] },
-  { n: '07', area: 'Hardship', rgb: '8,249,189', role: 'Care & complaints', impact: 'Care at scale, inside the rules.',
+  { n: '07', area: 'Hardship', rgb: 'var(--stage-7)', role: 'Care & complaints', impact: 'Care at scale, inside the rules.',
     groups: [
       { label: 'Support', items: ['Hardship signposting', 'Restructuring', 'Forbearance'] },
       { label: 'Resolve', items: ['Disputes & complaints', 'Vulnerable routing', 'Case handover'] },
@@ -94,15 +94,15 @@ export const STAGES: Stage[] = [
     ] },
 ]
 
-// The oversight layer — human control first (HITL + Kupa), then the
+// The oversight layer — human control first (HITL + Kupa Desk), then the
 // cross-cutting functions it covers. Every note traces to docs/krim-content.md.
 const OVERSIGHT = [
-  { name: 'Human-in-the-loop', note: 'low-confidence and high-risk decisions route to a person' },
-  { name: 'Kupa command', note: 'see, set, step in, prove' },
+  { name: 'Reserved for people', note: 'low-confidence and high-risk decisions stay with a person' },
+  { name: 'Kupa Desk', note: 'see, set, step in, prove' },
   { name: 'Risk & portfolio', note: 'early-warning, strategy testing' },
   { name: 'Compliance & audit', note: 'evidence by construction' },
   { name: 'Fraud & financial crime', note: 'anomalies surfaced' },
-  { name: 'MIS & reporting', note: 'regulatory submissions on demand' },
+  { name: 'MIS & reporting', note: 'the operating picture, read off the record' },
 ] as const
 
 // A small node sitting on the current — repeated at each band's eyebrow.
@@ -166,7 +166,7 @@ export default function LoanMeridian() {
 
   return (
     <Section hairline id="who">
-      <Reveal>
+      <Reveal ground>
         <div className="mx-auto max-w-[760px] text-center">
           <Eyebrow>Inside the lifecycle</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-[26ch] font-serif text-display-1 text-ink">
@@ -201,11 +201,11 @@ export default function LoanMeridian() {
         >
           <div className="relative">
             {/* the current — channelled: bed (always legible) · bloom · core (gold dip at underwriting) · flow */}
-            <div aria-hidden className="absolute left-[6.25%] right-[6.25%] top-[7px] h-px -translate-y-px opacity-[0.18]" style={{ background: 'linear-gradient(90deg, rgba(57,214,255,0.5), rgba(0,255,178,0.5))' }} />
+            <div aria-hidden className="absolute left-[6.25%] right-[6.25%] top-[7px] h-px -translate-y-px opacity-[0.18]" style={{ background: 'linear-gradient(90deg, rgb(var(--c-cyan) / 0.5), rgb(var(--c-mint) / 0.5))' }} />
             <div aria-hidden className="absolute left-[6.25%] right-[6.25%] top-[7px] h-[2px] -translate-y-px opacity-40 blur-[6px]" style={{ background: CURRENT }} />
             <div aria-hidden className="absolute left-[6.25%] right-[6.25%] top-[7px] h-px -translate-y-px opacity-90" style={{ background: CURRENT }} />
             {(
-              <div aria-hidden className="meridian-flow motion-reduce:hidden absolute left-[6.25%] top-[6px] h-px w-[22%] opacity-90" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent)', mixBlendMode: 'screen' }} />
+              <div aria-hidden className="meridian-flow motion-reduce:hidden absolute left-[6.25%] top-[6px] h-px w-[22%] opacity-90" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-mint) / 0.75), transparent)' }} />
             )}
             {/* the traveller — a comet of light that runs to the active node (CSS, SSR-safe).
                 Sized up so the "current" reads at a glance, not only on close inspection. */}
@@ -251,8 +251,13 @@ export default function LoanMeridian() {
                       {on && (
                         <span key={`pulse-${active}`} aria-hidden className="motion-reduce:hidden absolute h-[14px] w-[14px] rounded-full" style={{ border: `1px solid rgba(${st.rgb},0.6)`, animation: 'pulseRing 0.62s cubic-bezier(0.16,1,0.3,1) both' }} />
                       )}
-                      {/* keyboard focus ring (replaces the global mint outline) */}
-                      <span aria-hidden className="absolute h-[21px] w-[21px] rounded-full opacity-0 transition-opacity group-focus-visible:opacity-100" style={{ boxShadow: '0 0 0 2px rgba(255,255,255,0.6)' }} />
+                      {/* Keyboard focus ring (replaces the global mint outline).
+                          Was hardcoded rgba(255,255,255,0.6): white on the light
+                          canvas (#F2F5F9) and on white cards measured ~1.05:1 —
+                          invisible, so all seven stage buttons had no visible
+                          focus on one of two shipped themes (WCAG 2.4.7).
+                          --focus exists for exactly this and flips with theme. */}
+                      <span aria-hidden className="absolute h-[21px] w-[21px] rounded-full opacity-0 transition-opacity group-focus-visible:opacity-100" style={{ boxShadow: '0 0 0 2px var(--focus)' }} />
                       {/* the jewel core — glass highlight + glow */}
                       <span
                         aria-hidden
@@ -282,7 +287,7 @@ export default function LoanMeridian() {
                         ['--rgb' as string]: st.rgb,
                         borderColor: on ? `rgba(${st.rgb},0.55)` : undefined,
                         boxShadow: on
-                          ? `inset 0 1px 0 0 rgba(255,255,255,0.12), inset 0 -22px 30px -24px rgba(${st.rgb},0.72), 0 0 26px -6px rgba(${st.rgb},0.4), 0 10px 30px -16px rgba(2,4,10,0.8)`
+                          ? `inset 0 1px 0 0 rgba(255,255,255,0.12), inset 0 -22px 30px -24px rgba(${st.rgb},0.72), 0 0 26px -6px rgba(${st.rgb},0.4), 0 10px 30px -16px rgb(var(--shadow-rgb) / 0.8)`
                           : undefined,
                       } as React.CSSProperties}
                     >
@@ -300,7 +305,7 @@ export default function LoanMeridian() {
 
       {/* ===== mobile — vertical current (tap to select) ===== */}
       <div className="relative mt-12 lg:hidden" role="tablist" aria-label="Lending lifecycle stages" onKeyDown={onKey}>
-        <div aria-hidden className="absolute bottom-5 left-[5px] top-5 w-px" style={{ background: 'linear-gradient(180deg, rgba(57,214,255,0.7), rgba(0,255,178,0.7))' }} />
+        <div aria-hidden className="absolute bottom-5 left-[5px] top-5 w-px" style={{ background: 'linear-gradient(180deg, rgb(var(--c-cyan) / 0.7), rgb(var(--c-mint) / 0.7))' }} />
         <div className="flex flex-col">
           {STAGES.map((st, i) => {
             const on = i === active
@@ -313,7 +318,7 @@ export default function LoanMeridian() {
                 aria-selected={on}
                 tabIndex={on ? 0 : -1}
                 onClick={() => commit(i)}
-                className="relative flex items-center py-3.5 pl-8 text-left outline-none focus-visible:bg-white/[0.02]"
+                className="relative flex items-center py-3.5 pl-8 text-left outline-none focus-visible:bg-ink/[0.02]"
               >
                 <span aria-hidden className="absolute left-0 top-1/2 block -translate-y-1/2 rounded-full transition-all" style={{ width: on ? '11px' : '7px', height: on ? '11px' : '7px', background: on ? `rgb(${st.rgb})` : `rgba(${st.rgb},0.5)`, boxShadow: on ? `0 0 12px rgba(${st.rgb},0.9)` : 'none' }} />
                 <span className={`font-serif text-[1.2rem] leading-tight transition-colors ${on ? 'text-ink' : 'text-ink-3'}`}>{st.area}</span>
@@ -329,7 +334,7 @@ export default function LoanMeridian() {
         <span
           aria-hidden
           className="absolute bottom-2 left-[5.5px] top-2 w-px motion-reduce:!transition-none"
-          style={{ background: `linear-gradient(180deg, rgb(${s.rgb}) 0%, rgba(${GOLD},0.75) 100%)`, transition: 'background 600ms ease' }}
+          style={{ background: `linear-gradient(180deg, rgb(${s.rgb}) 0%, rgba(${GOLD}, var(--accent-mid)) 100%)`, transition: 'background 600ms ease' }}
         />
 
         {/* ---- console — the runtime surface ---- */}
@@ -339,19 +344,19 @@ export default function LoanMeridian() {
             <div
               className="relative overflow-hidden rounded-[20px] border p-8 md:p-10 motion-reduce:!transition-none"
               style={{
-                borderColor: 'rgba(255,255,255,0.14)',
-                background: `radial-gradient(120% 120% at 0% 0%, rgba(${s.rgb},0.08), transparent 45%), linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.014)), rgba(9,11,16,0.8)`,
+                borderColor: 'var(--hair-strong)',
+                background: `radial-gradient(120% 120% at 0% 0%, rgba(${s.rgb},0.08), transparent 45%), linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.014)), rgb(var(--pane-rgb) / 0.8)`,
                 backdropFilter: 'blur(22px) saturate(135%)', WebkitBackdropFilter: 'blur(22px) saturate(135%)',
-                boxShadow: `inset 0 1px 0 0 rgba(255,255,255,0.10), inset 0 -40px 80px -60px rgba(${s.rgb},0.2), 0 30px 70px -30px rgba(0,0,0,0.7)`,
+                boxShadow: `inset 0 1px 0 0 var(--glass-thread), inset 0 -40px 80px -60px rgba(${s.rgb},0.2), 0 30px 70px -30px rgb(var(--shadow-rgb) / 0.7)`,
                 transition: 'background 600ms ease, box-shadow 600ms ease',
               }}
             >
               {/* HUD — top status strip + corner ticks (the active colour signs the panel) */}
               <span aria-hidden className="pointer-events-none absolute inset-x-6 top-1 h-px" style={{ background: `linear-gradient(90deg, transparent, rgba(${s.rgb},0.4) 12%, rgba(${s.rgb},0.4) 88%, transparent)` }} />
               <span aria-hidden className="pointer-events-none absolute left-4 top-4 h-3 w-3 border-l border-t" style={{ borderColor: `rgba(${s.rgb},0.55)` }} />
-              <span aria-hidden className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-white/[0.12]" />
-              <span aria-hidden className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/[0.12]" />
-              <span aria-hidden className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/[0.12]" />
+              <span aria-hidden className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-ink/[0.12]" />
+              <span aria-hidden className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-ink/[0.12]" />
+              <span aria-hidden className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-ink/[0.12]" />
 
               {/* keyed remount → CSS fade (no AnimatePresence state machine to stall) */}
               <div
@@ -361,7 +366,7 @@ export default function LoanMeridian() {
               >
                   {/* left rail — the stage identity, top-aligned so the id sits in the same place every stage */}
                   <div className="flex flex-col">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.22em]" style={{ color: `rgba(${s.rgb},0.92)` }}>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.22em]" style={{ color: `rgba(${s.rgb}, var(--accent-mid))` }}>
                       {s.n} · {s.area}
                     </p>
                     <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">{s.role}</p>
@@ -380,7 +385,7 @@ export default function LoanMeridian() {
                         {/* column header */}
                         <div className="flex items-center gap-2">
                           <span aria-hidden className="h-1 w-1 shrink-0 rounded-full" style={{ background: `rgb(${s.rgb})`, boxShadow: `0 0 8px rgba(${s.rgb},0.7)` }} />
-                          <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: `rgba(${s.rgb},0.74)` }}>{g.label}</p>
+                          <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: `rgba(${s.rgb}, var(--accent-mid))` }}>{g.label}</p>
                         </div>
                         <span aria-hidden className="mt-2 h-px w-full rounded-full" style={{ background: `linear-gradient(90deg, rgba(${s.rgb},0.5), transparent)` }} />
                         {/* the glass chips */}
@@ -407,23 +412,23 @@ export default function LoanMeridian() {
             <div
               className="relative overflow-hidden rounded-[20px] border p-8 md:p-10"
               style={{
-                borderColor: 'rgba(255,255,255,0.10)',
-                background: `radial-gradient(130% 120% at 50% 0%, rgba(${GOLD},0.10) 0%, transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)), rgba(9,11,16,0.8)`,
+                borderColor: 'var(--ctl-brd)',
+                background: `radial-gradient(130% 120% at 50% 0%, rgba(${GOLD},0.10) 0%, transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)), rgb(var(--pane-rgb) / 0.8)`,
                 backdropFilter: 'blur(22px) saturate(135%)', WebkitBackdropFilter: 'blur(22px) saturate(135%)',
-                boxShadow: `inset 0 1px 0 0 rgba(${GOLD},0.22), 0 24px 60px -24px rgba(0,0,0,0.6)`,
+                boxShadow: `inset 0 1px 0 0 rgba(${GOLD},0.22), 0 24px 60px -24px rgb(var(--shadow-rgb) / 0.6)`,
               }}
             >
               {/* gold horizon scanline — signs the band as the oversight layer */}
               <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, rgba(${GOLD},0.35), transparent)` }} />
 
               {/* thesis — single column, headline runs wide and confident */}
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em]" style={{ color: `rgba(${GOLD},0.92)` }}>The oversight layer</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em]" style={{ color: `rgba(${GOLD}, var(--accent-mid))` }}>The oversight layer</p>
               <h3 className="mt-3 max-w-[26ch] font-serif text-display-3 text-ink">
                 The AI runs the work. Your people run the bank.
               </h3>
               <p className="mt-5 max-w-[60ch] font-sans text-body-lg leading-relaxed text-ink-2">
                 Everything above runs on the record, monitored and evidenced. KrimOS proves what happened.{' '}
-                <span style={{ color: `rgb(${GOLD})` }}>It never makes the credit decision.</span>
+                <span style={{ color: `rgb(${GOLD})` }}>The credit decision stays yours.</span>
               </p>
 
               {/* divider → the coverage areas KrimOS runs, shown equally */}

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krim — Event Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Dark:  #1A1E47 · panel #202557 · hairline #2E3563 · green #00FF87 · gold #C8973B */
+/* Light: #FAFAFA · ink #1A1E47 · body #40466B · hairline #EAE9E4 · deep green #00794A */
+/* Frame: 16:9 — 338.667mm x 190.5mm = 13.333in x 7.5in = 1280 x 720 CSS px.       */
+/* The height is the binding constraint, not the width. Type is scaled to 720px.   */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: 338.667mm 190.5mm; margin: 0; }
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: #555;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 338.667mm; height: 190.5mm;
+  position: relative; overflow: hidden;
+  page-break-after: always;
+  display: flex; flex-direction: column;
+}
+.page:last-child { page-break-after: auto; }
+.dark  { background: #1A1E47; color: #F2F3F9; }
+.light { background: #FAFAFA; color: #1A1E47; }
+.dark-inner, .light-inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; height: 100%;
+  padding: 38px 62px 30px;
+}
+.cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding: 44px 62px 36px; }
+
+/* ---------- full-bleed art ---------- */
+.cover-art { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.cover-art img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%; filter: brightness(0.52) saturate(0.85); }
+.cover-art::after { content: ''; position: absolute; inset: 0; background: rgba(21,24,62,0.58); }
+
+/* ---------- logos ---------- */
+.logo-w { height: 38px; width: auto; align-self: flex-start; margin-bottom: 15px; }
+.cover-logo { height: 72px; margin-bottom: 0; }
+
+/* ---------- type ---------- */
+.display-hero { font-family:'Playfair Display',serif; font-weight:700; font-size:82px; line-height:1.0; letter-spacing:-0.005em; color:#FFFFFF; }
+.display-hero .os { color:#00FF87; }
+.display-md { font-family:'Playfair Display',serif; font-weight:700; font-size:43px; line-height:1.07; letter-spacing:-0.005em; }
+.light .display-md { color:#1A1E47; }
+.dark .display-md { color:#FFFFFF; }
+.cover-sub { font-family:'Lora',serif; font-weight:400; font-size:21px; line-height:1.4; color:#EDEFF8; }
+.sub-d { font-family:'Lora',serif; font-weight:400; font-size:17.5px; line-height:1.44; color:#C6CBE2; }
+.sub-l { font-family:'Lora',serif; font-weight:400; font-size:17.5px; line-height:1.44; color:#363C60; }
+.body-d { font-size:13px; line-height:1.56; color:#C6CBE2; }
+.body-l { font-size:13px; line-height:1.56; color:#40466B; }
+.body-d em, .body-l em { font-style:normal; font-weight:600; }
+.body-d em { color:#FFFFFF; }
+.body-l em { color:#1A1E47; }
+
+.cover-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.34em; text-transform:uppercase; color:#00FF87; }
+.eyebrow { font-size:10px; font-weight:700; letter-spacing:0.30em; text-transform:uppercase; margin-bottom:11px; }
+.eb-green { color:#00FF87; }
+.eb-gold  { color:#C8973B; }
+.cover-cities { font-size:9.5px; font-weight:700; letter-spacing:0.26em; text-transform:uppercase; color:#9AA0B8; }
+.cover-mail { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#00FF87; }
+
+/* ---------- cards ---------- */
+.gcard   { background:#202557; border:1px solid #2B3266; border-radius:6px; }
+.gcard.hl { background:#242B60; border:1.5px solid #00FF87; }
+.gcard-l { background:#FFFFFF; border:1px solid #EAE9E4; border-radius:6px; }
+.gcard-l.hl { background:#FFFFFF; border:1.5px solid #00794A; }
+
+.card-label { font-size:8.5px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; margin-bottom:7px; }
+.cl-green { color:#00FF87; } .cl-gold { color:#C8973B; } .cl-dgreen { color:#00794A; } .cl-dim { color:#A8A69C; }
+.card-title { font-family:'Playfair Display',serif; font-weight:700; font-size:17px; line-height:1.16; margin-bottom:7px; }
+.dark .card-title { color:#FFFFFF; } .light .card-title { color:#1A1E47; }
+.card-body { font-size:12.5px; line-height:1.52; }
+.dark .card-body { color:#C6CBE2; } .light .card-body { color:#40466B; }
+
+/* ---------- stack rows ---------- */
+.stack-row { display:grid; grid-template-columns:128px 1fr; gap:16px; padding:9px 0 9px; border-top:1px solid #EAE9E4; align-items:baseline; }
+.stack-name { font-family:'Playfair Display',serif; font-weight:700; font-size:16.5px; color:#1A1E47; }
+.stack-tag { display:block; font-family:'Inter',sans-serif; font-size:7.5px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#C8973B; margin-top:3px; }
+.stack-body { font-size:13.5px; line-height:1.45; color:#40466B; }
+
+/* ---------- stats ---------- */
+.stat-n { font-family:'Playfair Display',serif; font-weight:700; font-size:40px; line-height:1; color:#00794A; margin-bottom:9px; }
+.dark .stat-n { color:#00FF87; }
+/* Each stat is a full-height flex column so the source lines share one baseline
+   however many lines the caption above them runs to. */
+.statcell { display:flex; flex-direction:column; height:100%; }
+.stat-b { font-size:13px; line-height:1.5; color:#40466B; flex:1; }
+.dark .stat-b { color:#C6CBE2; }
+.src { display:block; font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:400; color:#A8A69C; margin-top:6px; }
+.dark .src { color:#7C86A2; }
+
+/* ---------- identity grid ---------- */
+.idgrid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(255,255,255,0.18); }
+.idcell { padding:13px 20px 0 0; }
+.idlabel { font-size:8px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:#00FF87; margin-bottom:6px; }
+.idval { font-size:11.5px; line-height:1.45; color:#EDEFF8; font-weight:500; }
+.idval span { color:#9AA0B8; font-weight:400; }
+
+/* ---------- table ---------- */
+.tbl { width:100%; border-collapse:collapse; }
+.tbl tbody tr:first-child td { border-top:1px solid #1A1E47; }
+.tbl tbody td { padding:13px 16px 14px 0; border-bottom:1px solid #EAE9E4; font-size:13.5px; color:#40466B; vertical-align:top; line-height:1.45; }
+.tbl tbody td:last-child { padding-right:0; }
+.tbl .nm { font-family:'Playfair Display',serif; font-weight:700; font-size:14px; color:#C8973B; line-height:1.25; }
+.tbl .ok { color:#00794A; font-weight:500; }
+
+/* ---------- verdict + footer ---------- */
+.pquote-d, .pquote-l { font-family:'Lora',serif; font-style:italic; font-weight:600; font-size:20px; line-height:1.24; margin-top:14px; }
+.pquote-d { color:#FFFFFF; } .pquote-d .g { color:#00FF87; }
+.pquote-l { color:#1A1E47; } .pquote-l .g { color:#00794A; }
+.foot-rule-d { width:100%; height:1px; background:#2E3563; }
+.foot-rule-l { width:100%; height:1px; background:#EAE9E4; }
+.foot { font-size:8.5px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; display:flex; justify-content:space-between; align-items:baseline; margin-top:11px; }
+.foot-d { color:#5A6083; } .foot-l { color:#A8A69C; }
+
+/* ---------- misc ---------- */
+/* Official marks sit on their own white chip in their real colours. The source
+   PNGs are not all transparent, so inverting them to a single tone leaves grey
+   boxes in print. */
+.badges { display:flex; align-items:stretch; gap:10px; }
+.badge-chip { background:#FFFFFF; border-radius:4px; padding:7px 11px; display:flex; align-items:center; justify-content:center; }
+.badge-chip img { height:19px; width:auto; object-fit:contain; }
+/* The image is taken out of flow so it can never push its box taller than the
+   grid row. Without this, height:100% resolves against an auto-height parent,
+   falls back to the file's natural height, and overruns the slide. */
+.imgbox { position:relative; border-radius:6px; overflow:hidden; min-height:0; }
+.prod-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+/* Grid bodies must be allowed to shrink inside the flex column. */
+.slide-body { flex:1; min-height:0; display:grid; align-items:stretch; }
+.slide-body > * { min-height:0; }
+.spacer { flex:1; }
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · COVER / IDENTITY ============ -->
+<div class="page dark">
+  <div class="cover-art"><img src="../../public/images/krimos/layers.png" alt=""></div>
+  <div class="cover-inner">
+    <img class="logo-w cover-logo" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div style="flex:1.05;"></div>
+    <div class="cover-eyebrow" style="margin-bottom:14px;">Company &amp; product introduction</div>
+    <div class="display-hero">Krim<span class="os">OS.</span></div>
+    <div class="cover-sub" style="max-width:560px; margin-top:15px;">The operating system for lending.</div>
+    <div style="flex:1;"></div>
+    <div class="idgrid">
+      <div class="idcell">
+        <div class="idlabel">Company</div>
+        <div class="idval">Krim SSI Labs Private Limited<br><span>Trading as Krim</span></div>
+      </div>
+      <div class="idcell">
+        <div class="idlabel">Incorporated</div>
+        <div class="idval">11 December 2025<br><span>Muzaffarpur, Bihar, India</span></div>
+      </div>
+      <div class="idcell">
+        <div class="idlabel">Product</div>
+        <div class="idval">KrimOS</div>
+      </div>
+      <div class="idcell">
+        <div class="idlabel">Sector</div>
+        <div class="idval">Artificial intelligence · Fintech</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:20px;">
+      <span class="cover-cities">Bengaluru · Patna · New York &nbsp;·&nbsp; CIN U62010BR2025PTC080620</span>
+      <span class="cover-mail">krim.ai</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 · OVERVIEW ============ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-gold">The company · Overview</div>
+    <div class="display-md" style="max-width:900px; margin-bottom:12px;">Lending's AI problem is not intelligence. It is proof.</div>
+    <p class="sub-l" style="max-width:880px; margin-bottom:22px;">Krim builds KrimOS — the operating system for lending. AI co-workers run the whole loan lifecycle, from origination to collections, across voice, chat and back office. Every action clears a policy gate before it executes, and every outcome is recorded. It deploys inside your environment; no foreign API in the loop.</p>
+
+    <div class="spacer"></div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+      <div class="gcard-l" style="padding:22px 22px 24px;">
+        <div class="card-label cl-dim">01 · The wall</div>
+        <div class="card-title">Two teams, one lender</div>
+        <div class="card-body">Customer-facing and back-office run on separate systems. People are the integration layer.</div>
+      </div>
+      <div class="gcard-l" style="padding:22px 22px 24px;">
+        <div class="card-label cl-dim">02 · The ceiling</div>
+        <div class="card-title">Pilots die at the risk committee</div>
+        <div class="card-body">No lender can deploy AI it cannot explain to its examiner.</div>
+      </div>
+      <div class="gcard-l hl" style="padding:22px 22px 24px;">
+        <div class="card-label cl-dgreen">03 · Our answer</div>
+        <div class="card-title">Validate before the action fires</div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="foot-rule-l"></div>
+    <div class="pquote-l">An AI that cannot show its work<br><span class="g">does not belong near a lending decision.</span></div>
+    <div class="foot foot-l"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 03 · PRODUCT ============ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">The product · KrimOS</div>
+    <div class="display-md" style="max-width:900px; margin-bottom:18px;">AI co-workers that prove it before they act.</div>
+
+    <div class="slide-body" style="grid-template-columns:1.05fr 1fr; gap:36px;">
+      <div style="display:flex; flex-direction:column;">
+        <p class="body-d" style="font-size:13.5px; line-height:1.62;">
+          KrimOS is the operating system for lending. <em>Karta</em> co-workers — composed from 500+ credit-native actions — handle origination, underwriting support, servicing, hardship and collections across voice, WhatsApp, SMS, email and in-app, in 50+ languages, 13+ of them Indian.
+        </p>
+        <p class="body-d" style="font-size:13.5px; line-height:1.62; margin-top:11px;">
+          Before any action fires, <em>Krim-Nyāya</em> checks it against policy, fair-lending and contact rules. If it fails the check, it never happens. <em>Kupa</em> gives operators a cockpit to direct the work in plain language. <em>Kendra</em> records each action, its reasoning and its outcome on one ledger. That record sharpens <em>Kovida</em>, the world lending model underneath. No rip, no replace: it sits above the core you run.
+        </p>
+        <div class="spacer"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; min-height:0;">
+        <div class="imgbox" style="border:1px solid #2B3266; flex:1;">
+          <img class="prod-img" src="../../public/images/harness/harness-gate.png" alt="Five proposed actions reach the gate; the one that fails policy is stopped">
+        </div>
+        <div style="font-size:10.5px; line-height:1.45; color:#8A94A9; margin-top:9px;">Five proposed actions reach the gate. The one that fails policy never leaves it.</div>
+      </div>
+    </div>
+
+    <div class="foot-rule-d" style="margin-top:16px;"></div>
+    <div class="pquote-d">Validated before it acts.<br><span class="g">Sharper after it acts.</span></div>
+    <div class="foot foot-d"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 04 · THE STACK ============ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-gold">The product · How it works</div>
+    <div class="display-md" style="max-width:900px; margin-bottom:9px;">One stack. Both sides of the wall.</div>
+    <p class="sub-l" style="max-width:880px; margin-bottom:14px;">Nothing here reaches a borrower without clearing the gate.</p>
+
+    <div class="slide-body" style="grid-template-columns:1.35fr 1fr; gap:38px;">
+      <div>
+        <div class="stack-row">
+          <div><span class="stack-name">Kupa &amp; Kula</span><span class="stack-tag">For your teams</span></div>
+          <div class="stack-body">The command center. Direct the work in plain language.</div>
+        </div>
+        <div class="stack-row">
+          <div><span class="stack-name">Krimkar &amp; Kira</span><span class="stack-tag">For your customers</span></div>
+          <div class="stack-body">The app and AI advisor your borrowers meet, on every channel.</div>
+        </div>
+        <div class="stack-row">
+          <div><span class="stack-name">Karta</span><span class="stack-tag">Co-workers</span></div>
+          <div class="stack-body">Built from validated actions, held to measured outcomes.</div>
+        </div>
+        <div class="stack-row" style="border-top:1.5px solid #00794A; border-bottom:1.5px solid #00794A;">
+          <div><span class="stack-name" style="color:#00794A;">Kendra</span><span class="stack-tag" style="color:#00794A;">The engine &amp; the gate</span></div>
+          <div class="stack-body" style="color:#1A1E47; font-weight:600;">The gate every action clears, and the ledger it lands in after.</div>
+        </div>
+        <div class="stack-row" style="border-top:none;">
+          <div><span class="stack-name">Kriya</span><span class="stack-tag">Action library</span></div>
+          <div class="stack-body">500+ credit-native actions, compliance checks built in.</div>
+        </div>
+        <div class="stack-row" style="border-bottom:1px solid #EAE9E4;">
+          <div><span class="stack-name">Kovida</span><span class="stack-tag">World lending model</span></div>
+          <div class="stack-body">Learns how your book behaves.</div>
+        </div>
+      </div>
+      <div class="imgbox" style="border:1px solid #EAE9E4;">
+        <img class="prod-img" src="../../public/images/krimos/neural-stack.jpg" alt="The KrimOS stack, layer by layer">
+      </div>
+    </div>
+
+    <div class="foot-rule-l" style="margin-top:14px;"></div>
+    <div class="pquote-l">The gate is the runtime.<br><span class="g">Take it out and nothing runs.</span></div>
+    <div class="foot foot-l"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 05 · COMPETITIVE ADVANTAGE ============ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Competitive advantage</div>
+    <div class="display-md" style="max-width:960px; margin-bottom:10px;">Everyone is selling agentic. Nobody is selling provable.</div>
+    <p class="sub-d" style="max-width:1000px; margin-bottom:20px;">Cores sell rails. Startups sell copilots that rarely act. Consultancies call agents the future, then warn they cannot be trusted to act.</p>
+
+    <div class="spacer"></div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
+      <div class="gcard hl" style="padding:17px 18px 19px;">
+        <div class="card-label cl-green">The moat</div>
+        <div class="card-title">The gate and the record</div>
+        <div class="card-body">One ledger: every action, its reasoning, and the option not taken. Cores record only the transaction, and no later join recovers the rest.</div>
+      </div>
+      <div class="gcard" style="padding:17px 18px 19px;">
+        <div class="card-label cl-gold">Sovereignty</div>
+        <div class="card-title">Inside your perimeter</div>
+        <div class="card-body">On-prem, hybrid, or your own sovereign cloud region.</div>
+      </div>
+      <div class="gcard" style="padding:17px 18px 19px;">
+        <div class="card-label cl-gold">Coverage</div>
+        <div class="card-title">The whole lifecycle</div>
+        <div class="card-body">Origination through collections, on one record. Point tools see a single slice.</div>
+      </div>
+      <div class="gcard" style="padding:17px 18px 19px;">
+        <div class="card-label cl-gold">Deployability</div>
+        <div class="card-title">No rip, no replace</div>
+        <div class="card-body">Sits above the core you already run, through 40+ connectors.</div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="foot-rule-d"></div>
+    <div class="pquote-d">We do not compete on model benchmarks.<br><span class="g">We compete on what survives the risk committee.</span></div>
+    <div class="foot foot-d"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 06 · MARKET BENCHMARKS ============ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-gold">Market benchmarks</div>
+    <div class="display-md" style="max-width:960px; margin-bottom:9px;">The industry is adopting faster than it can explain.</div>
+    <div class="spacer"></div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:34px; align-items:stretch;">
+      <div class="statcell">
+        <div class="stat-n">75%</div>
+        <div class="stat-b">of UK financial-services firms use AI. Nearly half only partly understand it.</div>
+        <span class="src">Bank of England / FCA, 2024</span>
+      </div>
+      <div class="statcell">
+        <div class="stat-n">&gt;40%</div>
+        <div class="stat-b">of agentic-AI projects will be scrapped by end-2027. Inadequate risk controls, named as a cause.</div>
+        <span class="src">Gartner, June 2025</span>
+      </div>
+      <div class="statcell">
+        <div class="stat-n">73/44/33</div>
+        <div class="stat-b">per cent. Top three cloud providers' share of financial-services cloud, model provision and data.</div>
+        <span class="src">Bank of England / FCA, 2024</span>
+      </div>
+      <div class="statcell">
+        <div class="stat-n">15/18/21</div>
+        <div class="stat-b">per cent of surveyed Indian firms using AI had interpretability, audit logs, drift monitoring.</div>
+        <span class="src">RBI FREE-AI Committee, Aug 2025</span>
+      </div>
+    </div>
+
+    <div class="gcard-l hl" style="padding:15px 20px 17px; margin-top:20px;">
+      <div class="card-label cl-dgreen">The prize</div>
+      <div class="card-body" style="font-size:13.5px;">McKinsey sizes generative AI's contribution to banking at <strong style="font-weight:600; color:#1A1E47;">$200–340B a year</strong>, and the cost of standing still at <strong style="font-weight:600; color:#1A1E47;">~$170B</strong> of profit pools eroded over five to ten years.</div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="foot-rule-l"></div>
+    <div class="pquote-l">The market wants agents that act.<br><span class="g">Every rulebook asks the same thing first: show why.</span></div>
+    <div class="foot foot-l"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 07 · CUSTOMERS ============ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Customers &amp; traction</div>
+    <div class="display-md" style="max-width:900px; margin-bottom:9px;">Over a million borrowers. One contract away.</div>
+    <p class="sub-d" style="max-width:960px; margin-bottom:18px;">Nine months old. No production customer yet.</p>
+
+    <div class="slide-body" style="grid-template-columns:1.2fr 1fr; gap:32px; align-items:start;">
+      <div class="gcard hl" style="padding:18px 22px 20px;">
+        <div class="card-label cl-green">Design partner · terms substantially agreed, contract in final negotiation</div>
+        <div class="card-title" style="font-size:20px;">A regulated NBFC-MFI</div>
+        <div class="card-body" style="font-size:13px; margin-bottom:14px;">An Indian microfinance lender. 100,000 borrowers contacted monthly for collections.</div>
+        <div style="border-top:1px solid #2E3563; padding-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+          <div><div class="card-label cl-gold">Scope</div><div class="card-body" style="font-size:12.5px;">~50,000 borrowers a month, 2.5 attempts each, against a live human control group.</div></div>
+          <div><div class="card-label cl-gold">Term</div><div class="card-body" style="font-size:12.5px;">12 months, reviewed at month six, when five languages are live.</div></div>
+          <div><div class="card-label cl-gold">Agreed targets</div><div class="card-body" style="font-size:12.5px;">Every account attempted within 48 hours. Zero critical compliance violations.</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="gcard" style="padding:16px 18px 18px;">
+          <div class="card-label cl-gold">The team</div>
+          <div class="card-title">Vishwa Nath Jha · Founder &amp; CEO</div>
+          <div class="card-body">Previously founder of Saarthi.ai (2017–2025), India's largest voice-AI platform for banks and lenders.</div>
+        </div>
+        <div class="gcard" style="padding:16px 18px 16px;">
+          <div class="card-label cl-gold">Recognition &amp; programmes</div>
+          <div class="badges" style="margin:12px 0 10px;">
+            <span class="badge-chip"><img src="../../public/images/badges/dpiit-startup-india.png" alt="Recognised by DPIIT — Startup India"></span>
+            <span class="badge-chip"><img src="../../public/images/badges/nvidia-inception.png" alt="Member of NVIDIA Inception"></span>
+            <span class="badge-chip"><img src="../../public/images/badges/stpi.png" alt="Incubated at STPI"></span>
+          </div>
+          <div class="card-body" style="font-size:10.5px; color:#8A94A9;">Not customers, investors or endorsements.</div>
+        </div>
+        <div class="gcard" style="padding:15px 18px 16px;">
+          <div class="card-label cl-gold">How a deal lands</div>
+          <div class="card-body" style="font-size:12.5px;">Deep-dive → 30-day proof of value → go-live in 60–90 days.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-rule-d" style="margin-top:16px;"></div>
+    <div class="pquote-d">The first logo on this page<br><span class="g">will be one we earned.</span></div>
+    <div class="foot foot-d"><span>Krim — Company &amp; product introduction</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ============ 08 · FUNDING & FUTURE ============ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-gold">Funding stage &amp; future plans</div>
+    <div class="display-md" style="max-width:900px; margin-bottom:11px;">Bootstrapped to the first contract.</div>
+    <p class="sub-l" style="max-width:940px; margin-bottom:22px;">Krim is founder-funded, with no external round closed to date. Near-term: convert the first design partner into production, prove the collections beachhead against that lender's own baseline, and expand across the lifecycle on the same runtime. We are preparing a seed round to fund engineering, sovereign infrastructure and go-live capacity.</p>
+
+    <table class="tbl">
+      <tbody>
+        <tr>
+          <td class="nm" style="width:190px;">Next two quarters</td>
+          <td style="width:360px;">Sign the first design partner. Go live on their collections book.</td>
+          <td>An architecture claim becomes <span class="ok">a measured result.</span></td>
+        </tr>
+        <tr>
+          <td class="nm">Through 2027</td>
+          <td>Two to three more lenders, then expand across the lifecycle.</td>
+          <td>Land-and-expand on one runtime: <span class="ok">same gate, wider surface.</span></td>
+        </tr>
+        <tr>
+          <td class="nm">The build</td>
+          <td>Self-hosted sovereign inference. Kovida on real outcome data.</td>
+          <td>Better margins, and a model <span class="ok">that sharpens as it runs.</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="spacer"></div>
+    <div class="foot-rule-l"></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div class="pquote-l">The AI your <span class="g">regulator can read.</span></div>
+      <div style="text-align:right; padding-bottom:3px;">
+        <div class="card-label cl-dim" style="margin-bottom:6px;">Book a demo</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#00794A;">sales@krim.ai</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#1A1E47; margin-top:3px;">krim.ai</div>
+      </div>
+    </div>
+    <div class="foot foot-l"><span>Krim SSI Labs Private Limited · CIN U62010BR2025PTC080620</span><span>Bengaluru · Patna · New York</span></div>
+  </div>
+</div>
+
+</body>
+</html>

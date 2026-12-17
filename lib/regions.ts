@@ -14,16 +14,28 @@
 export const REGIONS = ['in', 'us', 'sea', 'mena'] as const
 export type Region = (typeof REGIONS)[number]
 
-/** Regions with real, built pages today. Grows as content ships (see the
- *  build plan — SEA/MENA land after India/USA prove the mechanism). Only
- *  LIVE_REGIONS are ever redirected into or offered in the switcher; a
- *  visitor whose country maps to a not-yet-live region is treated as Global. */
-export const LIVE_REGIONS = ['in', 'us'] as const satisfies readonly Region[]
+/** Regions with real, built pages. Only LIVE_REGIONS are ever redirected
+ *  into or offered in the switcher; a visitor whose country maps to a
+ *  not-yet-live region is treated as Global. India and the US are encoded
+ *  markets; Southeast Asia and MENA are markets KrimOS is
+ *  designed to fit (docs/krim-content.md claim-floor notes), and their pages
+ *  say so. */
+export const LIVE_REGIONS = ['in', 'us', 'sea', 'mena'] as const satisfies readonly Region[]
 export type LiveRegion = (typeof LIVE_REGIONS)[number]
 
 export const REGION_LABELS: Record<Region, string> = {
   in: 'India',
   us: 'United States',
+  sea: 'Southeast Asia',
+  // Owner-set (2026-10-01): MENA, not a narrower label. Page coverage is the
+  // Gulf and Egypt, which body copy says where it matters.
+  mena: 'MENA',
+}
+
+/** The region as it reads mid-sentence ("Loan products in the US"). */
+export const REGION_IN_PROSE: Record<Region, string> = {
+  in: 'India',
+  us: 'the US',
   sea: 'Southeast Asia',
   mena: 'MENA',
 }
@@ -36,15 +48,40 @@ export const REGIONAL_PATHS: readonly string[] = ['/', '/lending', '/trust', '/l
 
 export const REGION_COOKIE = 'krim_region'
 
-const SEA_COUNTRIES = ['SG', 'MY', 'TH', 'ID', 'PH', 'VN', 'BN', 'KH', 'LA', 'MM']
-const MENA_COUNTRIES = ['AE', 'SA', 'EG', 'QA', 'KW', 'BH', 'OM', 'JO', 'MA', 'DZ', 'TN', 'LB', 'IQ']
+/** ISO 3166 country codes each region serves. The single source for both
+ *  the geo-redirect (COUNTRY_TO_REGION) and hreflang (regionAlternates), so
+ *  the two can never disagree about who a variant is for. */
+export const REGION_COUNTRIES: Record<Region, readonly string[]> = {
+  in: ['IN'],
+  us: ['US', 'PR'], // PR = Puerto Rico
+  // ASEAN's eleven, Timor-Leste included (admitted 26 Oct 2025).
+  sea: ['SG', 'MY', 'TH', 'ID', 'PH', 'VN', 'BN', 'KH', 'LA', 'MM', 'TL'],
+  // The GCC plus Egypt and Jordan, which share the salary-transfer and
+  // debt-burden mechanics the page describes. The French-first Maghreb and the
+  // markets whose regulators the page doesn't cover stay on Global.
+  mena: ['AE', 'SA', 'EG', 'QA', 'KW', 'BH', 'OM', 'JO'],
+}
 
-const COUNTRY_TO_REGION: Record<string, Region> = {
-  IN: 'in',
-  US: 'us',
-  PR: 'us', // Puerto Rico
-  ...Object.fromEntries(SEA_COUNTRIES.map((c) => [c, 'sea' as Region])),
-  ...Object.fromEntries(MENA_COUNTRIES.map((c) => [c, 'mena' as Region])),
+const COUNTRY_TO_REGION: Record<string, Region> = Object.fromEntries(
+  REGIONS.flatMap((r) => REGION_COUNTRIES[r].map((c) => [c, r] as const))
+)
+
+const SITE = 'https://www.krim.ai'
+
+/** hreflang map for one REGIONAL_PATHS page, shared by the Global page and
+ *  every regional variant (hreflang must be reciprocal: each URL in the set
+ *  lists all the others, itself included). A multi-country region has no
+ *  hreflang code of its own, so each of its countries is annotated
+ *  separately, all pointing at the one regional URL, which is valid. The
+ *  pages are English throughout, hence en-XX. `globalPath` is the Global
+ *  route: '' for the homepage, '/lending' and so on. */
+export function regionAlternates(globalPath: string): Record<string, string> {
+  const languages: Record<string, string> = {}
+  for (const r of LIVE_REGIONS) {
+    for (const c of REGION_COUNTRIES[r]) languages[`en-${c}`] = `${SITE}/${r}${globalPath}`
+  }
+  languages['x-default'] = `${SITE}${globalPath}`
+  return languages
 }
 
 export function isRegion(value: string | undefined | null): value is Region {

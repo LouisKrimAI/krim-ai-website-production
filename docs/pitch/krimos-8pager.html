@@ -14,6 +14,9 @@ html, body {
   print-color-adjust: exact;
 }
 .page {
+  /* Sized in the same units as the @page rule; rendered with --css-page-size so
+     Chrome takes the paper from @page. Any mismatch between the two leaves a
+     hairline of unpainted paper or body colour down an edge. */
   width: 154.2mm;
   height: 215.9mm;
   position: relative;
@@ -302,21 +305,21 @@ html, body {
 /* ================= P4 ARCHITECTURE ================= */
 .arch-row {
   display: grid;
-  grid-template-columns: 80px 1fr;
-  padding: 10px 0 11px;
+  grid-template-columns: 74px 1fr;
+  padding: 6px 0 7px;
   border-top: 1px solid #EAE9E4;
 }
 .arch-glyph {
-  font-size: 20px;
+  font-size: 17px;
   color: #1A1E47;
   line-height: 1.3;
   font-family: 'Playfair Display', 'Kohinoor Devanagari', 'Devanagari MT', serif;
 }
-.arch-name-row { display: flex; align-items: baseline; gap: 13px; margin-bottom: 6px; }
+.arch-name-row { display: flex; align-items: baseline; gap: 13px; margin-bottom: 4px; }
 .arch-name {
   font-family: 'Playfair Display', serif;
   font-weight: 700;
-  font-size: 19px;
+  font-size: 17px;
   color: #1A1E47;
 }
 .arch-role {
@@ -327,10 +330,10 @@ html, body {
   color: #C8973B;
 }
 .arch-body {
-  font-size: 10.5px;
-  line-height: 1.55;
+  font-size: 9.8px;
+  line-height: 1.5;
   color: #40466B;
-  max-width: 430px;
+  max-width: 445px;
 }
 .mono-prims {
   font-family: 'JetBrains Mono', monospace;
@@ -341,11 +344,11 @@ html, body {
 
 /* ================= P5 KENDRA ================= */
 .p5-lede {
-  font-size: 10.5px;
-  line-height: 1.62;
+  font-size: 10px;
+  line-height: 1.55;
   color: #8A94A9;
-  max-width: 440px;
-  margin-bottom: 22px;
+  max-width: 460px;
+  margin-bottom: 12px;
 }
 .p5-lede .em {
   font-weight: 600;
@@ -356,7 +359,7 @@ html, body {
   grid-template-columns: 1fr 1fr;
   column-gap: 30px;
 }
-.sys-card { padding: 18px 0 16px; }
+.sys-card { padding: 11px 0 10px; }
 .sys-name {
   font-family: 'Playfair Display', serif;
   font-weight: 700;
@@ -377,16 +380,21 @@ html, body {
 .sys-role .dev { font-size: 10px; letter-spacing: 0; text-transform: none; font-weight: 400;
   font-family: 'Inter', 'Kohinoor Devanagari', 'Devanagari MT', sans-serif; }
 .sys-body {
-  font-size: 10px;
-  line-height: 1.58;
+  font-size: 9.3px;
+  line-height: 1.5;
   color: #9AA0B8;
 }
 .sys-card.hot {
   background: #242B60;
   border-radius: 6px;
-  padding: 16px 16px 14px;
-  margin: 2px -16px 0 0;
+  padding: 11px 14px 10px;
+  margin: 2px -14px 0 0;
 }
+.sys-group {
+  font-size: 8px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  color: #7C86A2; padding: 8px 0 0;
+}
+.sys-group .g { color: #00FF87; }
 .p5-verdict { color: #fff; font-size: 26px; }
 .p5-verdict .g { color: #00FF87; }
 
@@ -428,7 +436,7 @@ html, body {
 .chg-row {
   display: grid;
   grid-template-columns: 112px 1fr;
-  padding: 12px 0 13px;
+  padding: 9px 0 10px;
   border-top: 1px solid #2E3563;
 }
 .chg-label {
@@ -444,13 +452,27 @@ html, body {
   font-weight: 700;
   font-size: 18.5px;
   color: #00FF87;
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 .chg-b {
   font-size: 10.5px;
-  line-height: 1.6;
+  line-height: 1.5;
   color: #E4E5E9;
   max-width: 400px;
+}
+.chg-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  margin-bottom: 5px;
+}
+.chg-stat .dim-s { color: #7C86A2; }
+.chg-basis {
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: #7C86A2;
+  margin-bottom: 6px;
 }
 .p7-verdict { color: #fff; }
 .p7-verdict .g { color: #00FF87; }
@@ -525,12 +547,12 @@ html, body {
     <img class="logo cover-logo" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
     <div class="cover-eyebrow">Product Overview &nbsp;·&nbsp; 2026</div>
     <div class="cover-title">Krim<span class="os">OS.</span></div>
-    <div class="cover-sub">Agent-Native OS for Safe Automation <span style="white-space:nowrap">of Lending Operations</span></div>
+    <div class="cover-sub">Agent Operating System for Safe Automation <span style="white-space:nowrap">of Lending Operations</span></div>
     <div style="flex:1"></div>
     <div class="cover-line">Delivering an agentic future. Safely.</div>
     <div style="font-size:8.5px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:#5A6083; margin-bottom:14px;">Sovereign superintelligence for safe autonomous operations</div>
     <div class="cover-foot">
-      <div class="cover-cities">Patna &nbsp;·&nbsp; Bangalore &nbsp;·&nbsp; New York</div>
+      <div class="cover-cities">Bangalore &nbsp;·&nbsp; Patna &nbsp;·&nbsp; New York</div>
       <div class="cover-url">krim.ai</div>
     </div>
   </div>
@@ -542,7 +564,7 @@ html, body {
     <img class="logo" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
     <div class="eyebrow eb-gold">The Problem</div>
     <div class="h1 h1-l">The problems no single AI stack solves.</div>
-    <div class="sub sub-l" style="max-width:420px;">General-purpose agent stacks solve one. Vertical SaaS solves another. Krim is built for all three.</div>
+    <div class="sub sub-l" style="max-width:420px;">General-purpose agent stacks solve one. Vertical SaaS solves another. Krim solves them all.</div>
     <div style="height:30px"></div>
     <div class="rule-l"></div>
     <div class="prob-row">
@@ -571,7 +593,7 @@ html, body {
     <div style="flex:1"></div>
     <div class="rule-l"></div>
     <div style="height:22px"></div>
-    <div class="closer">More applications cannot fix this.<br><span class="g">KrimOS does.</span></div>
+    <div class="closer">More applications cannot fix this.<br><span class="g">KrimOS does, on top of the ones you have.</span></div>
     <div class="foot foot-l">KrimOS Overview</div>
   </div>
 </div>
@@ -587,7 +609,7 @@ html, body {
     <div class="rule-d"></div>
     <div class="does-row">
       <div class="does-word">Runs.</div>
-      <div class="does-body">Multi-modal, multi-lingual AI co-workers across customer-facing and back-office workflows. <span class="dim-d">Twelve Indian languages. Voice, chat, document, structured data.</span></div>
+      <div class="does-body">Multi-modal, multi-lingual AI co-workers across customer-facing and back-office workflows. <span class="dim-d">50+ global languages, 13+ Indian. Voice, chat, document, structured data.</span></div>
     </div>
     <div class="does-row">
       <div class="does-word">Checks.</div>
@@ -614,7 +636,6 @@ html, body {
       <div class="layer-name">AI Models</div>
       <div class="layer-desc">Any frontier LLM, open or proprietary</div>
     </div>
-    <div class="p3-caption">KrimOS spans six layers: Kūpa, Kula, Karta, Kendra, Kriya, and beneath them Kovida — the world lending model. Kendra is where the runtime executes; the others compose around it.</div>
     <div style="flex:1"></div>
     <div class="verdict" style="color:#F2F3F9;">The compliant path to <span style="color:#00FF87;">AI adoption</span>.</div>
     <div style="height:20px"></div>
@@ -625,56 +646,56 @@ html, body {
 <!-- ============ PAGE 4 · ARCHITECTURE ============ -->
 <div class="page light">
   <div class="inner" style="padding-top:38px;">
-    <img class="logo" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim" style="margin-bottom:20px;">
+    <img class="logo" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim" style="margin-bottom:14px; height:40px;">
     <div class="eyebrow eb-gold">Architecture</div>
-    <div class="h1 h1-l" style="font-size:39px;">Six layers. One runtime.</div>
-    <div class="sub sub-l" style="max-width:430px; margin-bottom:14px;">Each layer does one job, composable and addressable through clean contracts.</div>
+    <div class="h1 h1-l" style="font-size:36px;">Independent layers. One runtime.</div>
+    <div class="sub sub-l" style="max-width:430px; margin-bottom:10px;">Each layer does one job, composable through clean contracts. Beneath them, one learned foundation.</div>
     <div class="arch-row">
-      <div class="arch-glyph">कूप</div>
+      <div class="arch-glyph">कूप<br>कुल</div>
       <div>
-        <div class="arch-name-row"><span class="arch-name">Kūpa</span><span class="arch-role">Audit Surface</span></div>
-        <div class="arch-body">Every decision on one pane. The view operators, auditors, and regulators share.</div>
+        <div class="arch-name-row"><span class="arch-name">Kūpa &middot; Kula</span><span class="arch-role">For Your Teams</span></div>
+        <div class="arch-body">Kūpa, the command centre where your teams supervise and step in; Kula, the plain-language copilot for every operator.</div>
       </div>
     </div>
     <div class="arch-row">
-      <div class="arch-glyph">कुल</div>
+      <div class="arch-glyph">किरा</div>
       <div>
-        <div class="arch-name-row"><span class="arch-name">Kula</span><span class="arch-role">Digital Twins</span></div>
-        <div class="arch-body">A twin per role. Operators describe campaigns and workflows in plain language; the twin proposes governed strategies and instructs Karta to execute.</div>
+        <div class="arch-name-row"><span class="arch-name">Kira &middot; Krimkar</span><span class="arch-role">For Your Customers</span></div>
+        <div class="arch-body">Kira, the borrower advisor across voice, WhatsApp, IVR and chat; Krimkar, the customer app.</div>
       </div>
     </div>
     <div class="arch-row">
       <div class="arch-glyph">कर्ता</div>
       <div>
         <div class="arch-name-row"><span class="arch-name">Karta</span><span class="arch-role">AI Co-Workers</span></div>
-        <div class="arch-body">Multi-modal agents in two latency classes: sub-200ms voice, 1–30s back-office. End-to-end across customer channels and back-office workflows.</div>
+        <div class="arch-body">The AI workforce: real-time voice and asynchronous back-office agents behind every workflow.</div>
       </div>
     </div>
     <div class="arch-row">
       <div class="arch-glyph">केन्द्र</div>
       <div>
         <div class="arch-name-row"><span class="arch-name">Kendra</span><span class="arch-role">Intelligence Runtime</span></div>
-        <div class="arch-body">Where the thirty-three validators live. Routes models, manages context, persists memory. Pauses when a warrant fails.</div>
+        <div class="arch-body">The runtime. Thirty-three validators clear every action before it fires.</div>
       </div>
     </div>
     <div class="arch-row">
       <div class="arch-glyph">क्रिया</div>
       <div>
         <div class="arch-name-row"><span class="arch-name">Kriya</span><span class="arch-role">Atomic Primitives</span></div>
-        <div class="arch-body">Five hundred-plus compliance-encoded actions. Each versioned, scoped, contract-bound. <span class="mono-prims">fetch_credit_bureau, validate_kyc, draft_offer…</span></div>
+        <div class="arch-body">Five hundred-plus compliance-encoded actions. <span class="mono-prims">fetch_credit_bureau, validate_kyc, draft_offer…</span></div>
       </div>
     </div>
     <div class="arch-row">
       <div class="arch-glyph">कोविद</div>
       <div>
-        <div class="arch-name-row"><span class="arch-name">Kovida</span><span class="arch-role">World Lending Model</span></div>
-        <div class="arch-body">The model foundation. It learns from every transaction the runtime validates, understanding lending, and your book, more precisely the longer it runs.</div>
+        <div class="arch-name-row"><span class="arch-name">Kovida</span><span class="arch-role">The Foundation &middot; World Lending Model</span></div>
+        <div class="arch-body">The learned model of how lending behaves, trained offline on your recorded outcomes. It proposes; your people decide.</div>
       </div>
     </div>
     <div style="flex:1"></div>
     <div class="rule-l"></div>
-    <div style="height:18px"></div>
-    <div class="verdict verdict-gold">Composable from layer zero.</div>
+    <div style="height:12px"></div>
+    <div class="verdict verdict-gold" style="font-size:20px;">Composable from layer zero.</div>
     <div class="foot foot-l">KrimOS Overview</div>
   </div>
 </div>
@@ -684,25 +705,26 @@ html, body {
   <div class="inner">
     <img class="logo" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
     <div class="eyebrow eb-green">The Runtime</div>
-    <div class="p3-title" style="font-size:52px;">Kendra<span class="os">.</span></div>
-    <div class="p3-sub" style="margin-bottom:18px;">The intelligence runtime.</div>
-    <div class="p5-lede">The runtime is itself composed. <span class="em">Six sub-systems.</span> Every action a Karta proposes passes through all of them before it reaches the real world.</div>
+    <div class="p3-title" style="font-size:44px;">Kendra<span class="os">.</span></div>
+    <div class="p3-sub" style="margin-bottom:12px;">The intelligence runtime.</div>
+    <div class="p5-lede">The runtime is itself composed. <span class="em">Eight sub-systems, two groups:</span> a harness that governs every action, and an adaptive memory that learns from every outcome.</div>
     <div class="rule-d"></div>
+    <div class="sys-group">The Harness &nbsp;<span class="g">governs every action</span></div>
     <div class="sys-grid">
       <div class="sys-card">
-        <div class="sys-name">Krim-Orchestra</div>
-        <div class="sys-role">Orchestration</div>
-        <div class="sys-body">Routes every request to the right model: frontier, fine-tuned, on-prem. Composes multi-step workflows with deterministic replay.</div>
+        <div class="sys-name">Krim-Core</div>
+        <div class="sys-role">Kernel &amp; Model Routing</div>
+        <div class="sys-body">Routes every request to the right model. Omni-model; no single-provider dependence.</div>
       </div>
       <div class="sys-card">
-        <div class="sys-name">Krim-Fabric</div>
-        <div class="sys-role">Context &amp; Memory</div>
-        <div class="sys-body">One unified context layer across structured records, documents, and conversation history. Memory persists, scoped by tenancy.</div>
+        <div class="sys-name">Krim-Karya</div>
+        <div class="sys-role">Task Execution</div>
+        <div class="sys-body">Composes multi-step workflows. Every step checked, not just the final commit.</div>
       </div>
       <div class="sys-card">
         <div class="sys-name">Krim-Govern</div>
         <div class="sys-role">Policy Engine</div>
-        <div class="sys-body">Country, sectoral, and institution rules encoded once. The rules library Krim-Nyāya enforces: versioned, scoped, regulator-readable.</div>
+        <div class="sys-body">Country, sectoral, and institution rules encoded once, versioned, regulator-readable.</div>
       </div>
       <div class="sys-card hot">
         <div class="sys-name">Krim-<span class="gold">Nyāya</span></div>
@@ -710,20 +732,33 @@ html, body {
         <div class="sys-body">Thirty-three validators from Navya-Nyāya, the 14th-century formal logic of Mithila. Pramāṇa · Doṣa · Yogyatā. Each fires before every action.</div>
       </div>
       <div class="sys-card">
-        <div class="sys-name">Krim-Learn</div>
-        <div class="sys-role">Continuous Learning</div>
-        <div class="sys-body">Outcomes feed back into the runtime within guardrails. The system improves, never outside its compliance envelope.</div>
+        <div class="sys-name">Krim-Ledger</div>
+        <div class="sys-role">Immutable Record</div>
+        <div class="sys-body">Every action, verdict, and reason recorded as it happens. The audit trail.</div>
       </div>
       <div class="sys-card">
         <div class="sys-name">Krim-Sense</div>
         <div class="sys-role">Observability</div>
-        <div class="sys-body">Every prompt, every validator outcome, every action streamed to an immutable audit trail. Reproducible. Exportable.</div>
+        <div class="sys-body">Live monitoring of every agent and model. What the kill switch watches.</div>
+      </div>
+    </div>
+    <div class="sys-group">Adaptive Memory &nbsp;<span class="g">learns from every outcome</span></div>
+    <div class="sys-grid">
+      <div class="sys-card">
+        <div class="sys-name">Krim-Fabric</div>
+        <div class="sys-role">Context &amp; Memory</div>
+        <div class="sys-body">One context layer across records, documents, and conversations.</div>
+      </div>
+      <div class="sys-card">
+        <div class="sys-name">Krim-Learn</div>
+        <div class="sys-role">Supervised Learning</div>
+        <div class="sys-body">Recorded outcomes train the system offline, under supervision.</div>
       </div>
     </div>
     <div style="flex:1"></div>
     <div class="rule-d"></div>
-    <div style="height:22px"></div>
-    <div class="verdict p5-verdict">Pre-execution. <span class="g">Not post-audit.</span></div>
+    <div style="height:12px"></div>
+    <div class="verdict p5-verdict" style="font-size:22px;">Pre-execution. <span class="g">Not post-audit.</span></div>
     <div class="foot foot-d">KrimOS Overview</div>
   </div>
 </div>
@@ -749,7 +784,7 @@ html, body {
       </div>
       <div class="life-cell">
         <div class="life-h">Decisioning</div>
-        <div class="life-b">Credit decisions within your policy. Sanction, decline, refer, each with a recorded reason.</div>
+        <div class="life-b">Credit decisions within your policy. Sanction, decline, refer: each with a recorded reason, a human wherever you require one.</div>
       </div>
       <div class="life-cell">
         <div class="life-h">Recovery</div>
@@ -764,6 +799,8 @@ html, body {
         <div class="life-b">Reconciliation, exceptions, MIS, audit packs.</div>
       </div>
     </div>
+    <div style="height:6px"></div>
+    <div class="life-b" style="color:#6E7494;">40+ connectors into core banking, LOS, and LMS. Nothing to tear out.</div>
     <div style="flex:1"></div>
     <div class="rule-l"></div>
     <div style="height:22px"></div>
@@ -779,11 +816,12 @@ html, body {
     <div class="eyebrow eb-green">What Changes</div>
     <div class="h1 h1-d" style="font-size:45px;">For the institution that adopts it.</div>
     <div class="sub sub-d" style="max-width:440px;">One workforce across the wall. Compliance encoded in the runtime. Sovereignty as an architectural commitment.</div>
-    <div style="height:16px"></div>
+    <div style="height:6px"></div>
     <div class="chg-row">
       <div class="chg-label">Origination</div>
       <div>
         <div class="chg-h">Onboarding compresses to hours.</div>
+        <div class="chg-stat"><span class="dim-s">Sanction to disbursal:</span> 3&ndash;7 days &rarr; same day</div>
         <div class="chg-b">KYC, bureau, document parsing collapse manual handoffs. <span class="dim-d">Underwriter time concentrates on cases that need judgement.</span></div>
       </div>
     </div>
@@ -791,13 +829,15 @@ html, body {
       <div class="chg-label">Servicing</div>
       <div>
         <div class="chg-h">Routine work goes self-serve.</div>
+        <div class="chg-stat"><span class="dim-s">Resolved with no human touch:</span> 2 in 3 contacts</div>
         <div class="chg-b">Statements, EMIs, autopay, prepayments across voice, WhatsApp, IVR, chat. <span class="dim-d">Human capacity redeploys to disputes, hardship, sensitive segments.</span></div>
       </div>
     </div>
     <div class="chg-row">
       <div class="chg-label">Collections</div>
       <div>
-        <div class="chg-h">Strategy build time falls to hours.</div>
+        <div class="chg-h">Outreach covers the whole book.</div>
+        <div class="chg-stat"><span class="dim-s">Compliant contact coverage:</span> 58% &rarr; 95%</div>
         <div class="chg-b">Heads describe journeys in plain language; the twin proposes governed strategies; Karta executes within fixed compliance limits. <span class="dim-d">Iteration moves from quarterly to weekly.</span></div>
       </div>
     </div>
@@ -805,10 +845,12 @@ html, body {
       <div class="chg-label">Back-Office</div>
       <div>
         <div class="chg-h">Audit-ready, on demand.</div>
+        <div class="chg-stat"><span class="dim-s">Board pack ready:</span> working day 12 &rarr; day 2</div>
         <div class="chg-b">MIS, regulatory submissions, audit packs generated from the structured action trail every Karta produces. <span class="dim-d">Days become minutes; the evidence chain is complete by construction.</span></div>
       </div>
     </div>
     <div style="flex:1"></div>
+    <div class="chg-basis">&#8377;40 crore a year on a &#8377;3,000 crore book with 100,000 active loans.</div>
     <div class="verdict p7-verdict">Validated before it acts. <span class="g">Smarter after it acts.</span></div>
     <div class="foot foot-d">KrimOS Overview</div>
   </div>
@@ -847,7 +889,7 @@ html, body {
     <div style="flex:1; min-height:20px"></div>
     <div class="rule-d"></div>
     <div style="height:16px"></div>
-    <div style="font-family:'Lora',serif; font-style:normal; font-size:16px; line-height:1.55; color:#C6CBE2; max-width:440px; margin-bottom:20px;">One sovereign intelligence across the whole of lending, sharper with every loan it touches. An agentic future, delivered safely.</div>
+    <div style="font-family:'Lora',serif; font-style:normal; font-size:16px; line-height:1.55; color:#C6CBE2; max-width:440px; margin-bottom:20px;">One sovereign intelligence across the whole of lending, learning from every outcome it records. An agentic future, delivered safely.</div>
     <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:14px;">
       <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:24px; color:#00FF87;">Book a working session.</div>
       <div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFFFFF;">sales@krim.ai</div>
@@ -857,7 +899,7 @@ html, body {
       <div class="p8-mail"></div>
       <div class="p8-right">
         <div class="p8-url">krim.ai</div>
-        <div class="p8-cities">Patna &nbsp;·&nbsp; Bangalore &nbsp;·&nbsp; New York</div>
+        <div class="p8-cities">Bangalore &nbsp;·&nbsp; Patna &nbsp;·&nbsp; New York</div>
       </div>
     </div>
   </div>

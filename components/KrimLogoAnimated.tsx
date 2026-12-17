@@ -20,9 +20,33 @@ export default function KrimLogoAnimated({
   className?: string
   title?: string
 }) {
-  // eslint-disable-next-line @next/next/no-img-element
+  /* Both marks render and CSS reveals one, so the markup is identical on the
+     server and the client — the same hydration-safe pattern the theme switch
+     uses. (-dark is the mark FOR dark backgrounds; -light is the ink mark for
+     light ones.) The hidden one is display:none, so it costs no layout.
+     width/height match the SVG viewBox aspect (~4.18:1) so the box is reserved
+     before paint — no CLS. */
   return (
-    // width/height match the SVG viewBox aspect (~4.18:1) so the box is reserved before paint (no CLS)
-    <img src="/brand/logo/KRIM-horizontal-animated-dark.svg" alt={title} width={5919} height={1415} className={className} />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-logo-for="dark"
+        src="/brand/logo/KRIM-horizontal-animated-dark.svg"
+        alt={title}
+        width={5919}
+        height={1415}
+        className={className}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-logo-for="light"
+        src="/brand/logo/KRIM-horizontal-animated-light.svg"
+        alt=""
+        aria-hidden
+        width={5919}
+        height={1415}
+        className={className}
+      />
+    </>
   )
 }

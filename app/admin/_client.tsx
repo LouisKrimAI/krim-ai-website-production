@@ -34,7 +34,7 @@ export type LeadRow = {
 const STATUS_STYLE: Record<string, string> = {
   new: 'bg-mint/10 text-mint border-mint/30',
   booked: 'bg-mint/20 text-mint border-mint/50',
-  unsubscribed: 'bg-white/5 text-ink-3 border-soft',
+  unsubscribed: 'bg-ink/5 text-ink-3 border-soft',
   bounced: 'bg-gold/10 text-gold border-gold/30',
 }
 
@@ -78,14 +78,14 @@ export function AdminTable({ rows }: { rows: LeadRow[] }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search name, email, company, role…"
-        className="mb-4 h-11 w-full max-w-[380px] rounded border border-soft bg-white/[0.03] px-3.5 font-sans text-[15px] text-ink placeholder:text-ink-3 focus:border-mint/60 focus:outline-none focus:ring-1 focus:ring-mint/40"
+        className="mb-4 h-11 w-full max-w-[380px] rounded border border-soft bg-ink/[0.03] px-3.5 font-sans text-[15px] text-ink placeholder:text-ink-3 focus:border-mint/60 focus:outline-none focus:ring-2 focus:ring-[color:var(--focus)]"
       />
 
       <div className="glass overflow-hidden rounded-lg">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-soft font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">
+              <tr className="border-b border-soft font-mono text-label-micro uppercase tracking-[0.12em] text-ink-3">
                 <th className="px-4 py-3 font-medium">Lead</th>
                 <th className="px-4 py-3 font-medium">Company</th>
                 <th className="px-4 py-3 font-medium">Stage</th>
@@ -144,7 +144,7 @@ function FragmentRow({
   }
   return (
     <>
-      <tr className="border-b border-soft/60 align-top transition-colors hover:bg-white/[0.02]">
+      <tr className="border-b border-strong align-top transition-colors hover:bg-ink/[0.02]">
         <td className="px-4 py-3">
           <button onClick={onToggle} className="text-left">
             <div className="font-medium text-ink">{r.name || '—'}</div>
@@ -157,7 +157,7 @@ function FragmentRow({
         </td>
         <td className="px-4 py-3">
           <span
-            className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
+            className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-label-micro uppercase tracking-[0.1em] ${
               STATUS_STYLE[r.status] || STATUS_STYLE.new
             }`}
           >
@@ -183,7 +183,7 @@ function FragmentRow({
         </td>
       </tr>
       {open && (
-        <tr className="border-b border-soft/60 bg-white/[0.015]">
+        <tr className="border-b border-strong bg-ink/[0.015]">
           <td colSpan={7} className="px-4 py-4">
             <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
               <Detail label="Role" value={r.role} />
@@ -222,7 +222,7 @@ function ActionBtn({ label, onClick, disabled }: { label: string; onClick: () =>
 function Detail({ label, value }: { label: string; value: string | null }) {
   return (
     <div>
-      <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">{label}</dt>
+      <dt className="font-mono text-label-micro uppercase tracking-[0.12em] text-ink-3">{label}</dt>
       <dd className="mt-0.5 font-sans text-[14px] text-ink-2">{value || '—'}</dd>
     </div>
   )

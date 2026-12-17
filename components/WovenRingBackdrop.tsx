@@ -24,7 +24,8 @@
  *
  * React wrapper unchanged:
  *   - route-gated (null on /krimos* + Research routes)
- *   - isFreshArrival() — morph plays only on fresh homepage load
+ *   - isFreshArrival() — morph plays only on a fresh load of a homepage: '/',
+ *     a regional root (/in, /us, /sea, /mena) or the /home-v2 draft
  *   - non-fresh arrivals start with elapsed past T_END — in-site navigation
  *     lands on the settled ring instantly, and tab-returns resume (never
  *     replay) via the persisted elapsed clock
@@ -35,6 +36,7 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { isFreshArrival } from '@/lib/arrival'
+import { parseRegionalPath } from '@/lib/regions'
 
 export default function WovenRingBackdrop() {
   const pathname = usePathname()
@@ -56,11 +58,69 @@ function WovenRingCanvas() {
 
     const reduceMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    /* ---------- theme ----------
+       Read straight from the DOM and kept current by an observer. This is a
+       canvas painted inside an effect, so no React render depends on the theme
+       and the hydration rule is untouched.
+
+       On light the whole figure inverts its physics: 'lighter' adds toward
+       white, which is a mathematical no-op on a white page, so the light pass
+       composites with 'multiply' and the strands darken the paper instead of
+       lighting the void. Alpha still accumulates where strands overlap, so the
+       weave keeps exactly the depth it has in dark. */
+    let light = document.documentElement.getAttribute('data-theme') === 'light'
+    const themeObs = new MutationObserver(() => {
+      light = document.documentElement.getAttribute('data-theme') === 'light'
+    })
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    const ADD = () => (light ? 'multiply' : 'lighter') as GlobalCompositeOperation
+    let bgCache = ''
+    let bgTheme = ''
+    const pageBg = () => {
+      const t = document.documentElement.getAttribute('data-theme') || 'dark'
+      if (t !== bgTheme) {
+        bgTheme = t
+        bgCache = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#F2F5F9'
+      }
+      return bgCache
+    }
+    /* Multiply deposits far less per pass than additive build-up, so the light
+       figure carries its own alphas rather than a scaled version of the dark
+       ones. Each value below is the author's, from the supplied white-ground
+       reference (public/videos/Intro torus (white background)/…/
+       woven-ring-white.html) — tuned by eye, not derived. */
+    const pick = (dark: number, lightV: number) => (light ? lightV : dark)
+
+    /* Canvas opacity is set inline every frame (see the choreography below), so
+       it beats any stylesheet. On dark the ring settles to a faint 0.51 backdrop
+       because the glass sections own the light. On paper nothing competes with
+       it, and at 0.51 the figure measured half the ink depth of the supplied
+       reference — a watermark rather than a wreath. Light therefore settles far
+       higher, and a phone keeps a little more veil since the ring runs closer to
+       the copy there. */
+    const phone = window.innerWidth < 768
+    const opPeak = () => (light ? (phone ? 0.86 : 1) : 0.6)
+    // 2026-12-01: light settled 0.88 -> 0.72. Light runs the canvas nearly
+    // twice as hot as dark (0.88 vs 0.51) on a page with a tenth of the
+    // luminance headroom — `multiply` can only darken a 0.910-luminance paper.
+    // That asymmetry, not the copy treatment, is why every legibility fix
+    // looked right on dark and failed on light. Quieting the source halves the
+    // work every local treatment has to do, and adds no edges anywhere.
+    const opSettled = () => (light ? (phone ? 0.68 : 0.72) : 0.51)
     const small =
       Math.min(window.innerWidth, window.innerHeight) < 720 ||
       (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
 
-    const playMorph = isFreshArrival() && window.location.pathname === '/'
+    // The morph plays on a fresh load of ANY homepage. It used to test
+    // `pathname === '/'` only, which silently killed the whole sequence once
+    // the regional homepages went live: a visitor geo-redirected from / to
+    // /in or /us landed on an already-settled ring while the hero text still
+    // played its cascade over the top of it. Region roots parse to rest === ''.
+    const path = window.location.pathname
+    const { region, rest } = parseRegionalPath(path)
+    const isHomepage = path === '/' || (!!region && rest === '') || path === '/home-v2'
+    const playMorph = isFreshArrival() && isHomepage
 
     // ---------- viewport ----------
     let W = 0, H = 0, DPR = 1, U = 1, sized = false
@@ -97,8 +157,14 @@ function WovenRingCanvas() {
     function smooth(x: number) { x = clamp01(x); return x * x * x * (x * (x * 6 - 15) + 10) }
     function seg(q: number, a: number, b: number) { return smooth((q - a) / (b - a)) }
 
-    // ---------- palette (luminous teal → aqua, white-hot cores) ----------
-    const emerald = [16, 255, 168], aqua = [74, 206, 255]
+    // ---------- palette ----------
+    // dark: luminous teal → aqua with white-hot cores.
+    // light: the same two grammar hues taken to ink depth (#0A6B4E mint,
+    // #0E7295 cyan) with cores that go DARKER rather than hotter.
+    const EM_D = [16, 255, 168], AQ_D = [74, 206, 255]
+    const EM_L = [0, 158, 112], AQ_L = [0, 122, 182]   // the reference's white-ground hues
+    const emeraldOf = () => (light ? EM_L : EM_D)
+    const aquaOf = () => (light ? AQ_L : AQ_D)
 
     // ---------- timeline + density ----------
     const T_END = 8.5    // morph completes here, then the ring loops
@@ -130,7 +196,7 @@ function WovenRingCanvas() {
         poloDrift: rand(0, TWO_PI), poloRate: rand(0.09, 0.19) * (Math.random() < 0.5 ? 1 : -1),
         tubeFreq: 2 + ((Math.random() * 3) | 0), tubePhase: rand(0, TWO_PI), tubeAmp: rand(0.08, 0.17),
         majAmp: rand(0.012, 0.03), majPhase: rand(0, TWO_PI),
-        c0, color: mix(emerald, aqua, c0),
+        c0, color: mix(emeraldOf(), aquaOf(), c0),
         huePhase: rand(0, TWO_PI),
         lumPhase: rand(0, TWO_PI), lumRate: rand(0.7, 1.4), lumPhase2: rand(0, TWO_PI),
         // chaotic luminosity field: bright lengths drifting both ways, no order
@@ -162,25 +228,41 @@ function WovenRingCanvas() {
       stars.push({ x: Math.random(), y: Math.random(), sz: rand(0.4, 1.4), tw: rand(0, TWO_PI), tws: rand(0.4, 1.2) })
 
     function drawBackground(time: number, cloudGlow: number, ringPhase: number, cx: number, cy: number) {
-      ctx!.fillStyle = '#02060a'; ctx!.fillRect(0, 0, W, H)
+      // read the canvas colour from the token rather than repeating it here —
+      // the plate must match the page exactly or its rectangle shows as an edge
+      ctx!.fillStyle = light ? pageBg() : '#02060a'; ctx!.fillRect(0, 0, W, H)
       const vg = ctx!.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.72)
-      vg.addColorStop(0, 'rgba(8,32,36,0.55)'); vg.addColorStop(1, 'rgba(2,6,10,0)')
+      if (light) {
+        // a cool breath of tint at the centre instead of a glow in the void
+        vg.addColorStop(0, 'rgba(214,240,236,0.35)'); vg.addColorStop(1, 'rgba(255,255,255,0)')
+      } else {
+        vg.addColorStop(0, 'rgba(8,32,36,0.55)'); vg.addColorStop(1, 'rgba(2,6,10,0)')
+      }
       ctx!.fillStyle = vg; ctx!.fillRect(0, 0, W, H)
 
       for (let s = 0; s < stars.length; s++) {
         const sp = stars[s]
         const a = 0.14 + 0.16 * Math.sin(time * sp.tws + sp.tw)
-        ctx!.fillStyle = 'rgba(180,235,225,' + a.toFixed(3) + ')'
+        // on light the starfield becomes the faintest tooth in the paper
+        ctx!.fillStyle = light
+          ? 'rgba(60,150,150,' + (0.10 + 0.08 * Math.sin(time * sp.tws + sp.tw)).toFixed(3) + ')'
+          : 'rgba(180,235,225,' + a.toFixed(3) + ')'
         ctx!.beginPath(); ctx!.arc(sp.x * W, sp.y * H, sp.sz, 0, TWO_PI); ctx!.fill()
       }
 
       const glow = Math.max(cloudGlow * 0.5, ringPhase)
       if (glow > 0.001) {
-        ctx!.save(); ctx!.globalCompositeOperation = 'lighter'
+        ctx!.save(); ctx!.globalCompositeOperation = ADD()
         const cg = ctx!.createRadialGradient(cx, cy, 0, cx, cy, U * (0.5 + 0.18 * ringPhase))
-        cg.addColorStop(0, 'rgba(10,70,66,' + (0.20 * glow).toFixed(3) + ')')
-        cg.addColorStop(0.55, 'rgba(6,40,50,' + (0.07 * glow).toFixed(3) + ')')
-        cg.addColorStop(1, 'rgba(0,0,0,0)')
+        if (light) {
+          cg.addColorStop(0, 'rgba(180,228,222,' + (0.30 * glow).toFixed(3) + ')')
+          cg.addColorStop(0.55, 'rgba(200,232,236,' + (0.12 * glow).toFixed(3) + ')')
+          cg.addColorStop(1, 'rgba(255,255,255,0)')
+        } else {
+          cg.addColorStop(0, 'rgba(10,70,66,' + (0.20 * glow).toFixed(3) + ')')
+          cg.addColorStop(0.55, 'rgba(6,40,50,' + (0.07 * glow).toFixed(3) + ')')
+          cg.addColorStop(1, 'rgba(0,0,0,0)')
+        }
         ctx!.fillStyle = cg; ctx!.fillRect(0, 0, W, H); ctx!.restore()
       }
     }
@@ -368,12 +450,20 @@ function WovenRingCanvas() {
       const sphereGlow = done ? 0 : 0.45 * seg(qE, 0.40, 0.52) * (1 - seg(qE, 0.54, 0.74))
       const spherePeak = done ? 0 : seg(qE, 0.42, 0.54) * (1 - seg(qE, 0.54, 0.72))
       if (sphereGlow > 0.002) {
-        ctx!.save(); ctx!.globalCompositeOperation = 'lighter'
+        ctx!.save(); ctx!.globalCompositeOperation = ADD()
         const sg = ctx!.createRadialGradient(cx, cy, 0, cx, cy, R * 0.68)
-        sg.addColorStop(0, rgba([120, 245, 220], 0.15 * sphereGlow))
-        sg.addColorStop(0.32, rgba([28, 200, 178], 0.10 * sphereGlow))
-        sg.addColorStop(0.7, rgba([14, 130, 158], 0.05 * sphereGlow))
-        sg.addColorStop(1, 'rgba(0,0,0,0)')
+        if (light) {
+          // the zenith reads as the figure GATHERING rather than flaring
+          sg.addColorStop(0, rgba([130, 215, 200], 0.28 * sphereGlow))
+          sg.addColorStop(0.32, rgba([120, 210, 200], 0.14 * sphereGlow))
+          sg.addColorStop(0.7, rgba([150, 205, 222], 0.06 * sphereGlow))
+          sg.addColorStop(1, 'rgba(255,255,255,0)')
+        } else {
+          sg.addColorStop(0, rgba([120, 245, 220], 0.15 * sphereGlow))
+          sg.addColorStop(0.32, rgba([28, 200, 178], 0.10 * sphereGlow))
+          sg.addColorStop(0.7, rgba([14, 130, 158], 0.05 * sphereGlow))
+          sg.addColorStop(1, 'rgba(0,0,0,0)')
+        }
         ctx!.fillStyle = sg; ctx!.fillRect(0, 0, W, H); ctx!.restore()
       }
 
@@ -388,7 +478,7 @@ function WovenRingCanvas() {
 
       // cloud dots
       if (grainVis > 0.002) {
-        ctx!.globalCompositeOperation = 'lighter'
+        ctx!.globalCompositeOperation = ADD()
         for (let pi = 0; pi < buf.length; pi++) {
           const pp = buf[pi]
           const col = strands[pp.si].color
@@ -396,9 +486,11 @@ function WovenRingCanvas() {
           const sz = lerp(0.7, 1.7, dep)
           const tw = 0.7 + 0.3 * Math.sin(time * 1.2 + pp.tw * 6.0)
           const br = grainVis * lerp(0.55, 1.1, dep) * tw
-          ctx!.fillStyle = rgba(col, 0.085 * br)
+          ctx!.fillStyle = rgba(col, pick(0.085 * br, 0.08 * br))
           ctx!.beginPath(); ctx!.arc(pp.x, pp.y, 4.2 * sz, 0, TWO_PI); ctx!.fill()
-          ctx!.fillStyle = rgba([Math.min(255, col[0] + 90), Math.min(255, col[1] + 50), Math.min(255, col[2] + 50)], 0.38 * br)
+          ctx!.fillStyle = light
+            ? rgba([col[0] * 0.6, col[1] * 0.68, col[2] * 0.75], 0.58 * br)
+            : rgba([Math.min(255, col[0] + 90), Math.min(255, col[1] + 50), Math.min(255, col[2] + 50)], 0.38 * br)
           ctx!.beginPath(); ctx!.arc(pp.x, pp.y, 1.0 * sz, 0, TWO_PI); ctx!.fill()
         }
         ctx!.globalCompositeOperation = 'source-over'
@@ -420,15 +512,18 @@ function WovenRingCanvas() {
           const i = order[oi].i, sd = strands[i], base = i * SEG
           const dep = clamp01(0.5 + order[oi].z / zN)
           const hm = clamp01(sd.c0 + 0.18 * Math.sin(time * 0.3 + sd.huePhase))
-          let col = mix(emerald, aqua, hm)
+          let col = mix(emeraldOf(), aquaOf(), hm)
           // a gentle brightening at the orb's zenith — threads stay resolvable
-          if (spherePeak > 0.001) col = mix(col, [205, 255, 244], 0.12 * spherePeak)
-          const hot = [Math.min(255, col[0] + 155), Math.min(255, col[1] + 80), Math.min(255, col[2] + 55)]
+          if (spherePeak > 0.001) col = mix(col, light ? [0, 150, 140] : [205, 255, 244], 0.12 * spherePeak)
+          // the thread's core: hotter on dark, deeper on light
+          const hot = light
+            ? [col[0] * 0.28, col[1] * 0.46, col[2] * 0.55]
+            : [Math.min(255, col[0] + 155), Math.min(255, col[1] + 80), Math.min(255, col[2] + 55)]
           const ul = lum(sd)
 
-          ctx!.globalCompositeOperation = 'lighter'
+          ctx!.globalCompositeOperation = ADD()
           strandPath(base, SEG)
-          ctx!.strokeStyle = rgba(col, 0.042 * lerp(0.7, 1.1, dep) * lerp(ul, 0.9, ringPhase) * lineReveal * (1 - 0.45 * spherePeak))
+          ctx!.strokeStyle = rgba(col, pick(0.042, 0.05) * lerp(0.7, 1.1, dep) * lerp(ul, 0.9, ringPhase) * lineReveal * (1 - 0.45 * spherePeak))
           ctx!.lineWidth = lerp(7, 13, dep) * formed; ctx!.stroke()
 
           for (let s = 0; s < SEG - 1; s++) {
@@ -440,13 +535,13 @@ function WovenRingCanvas() {
             const dseg = clamp01(0.5 + (a2.z + b2.z) * 0.5 / zN)
             const dfac = lerp(0.75, 1.18, dseg)
 
-            ctx!.strokeStyle = rgba(col, 0.17 * br * dfac * (1 - 0.35 * spherePeak))
+            ctx!.strokeStyle = rgba(col, pick(0.17, 0.30) * br * dfac * (1 - 0.35 * spherePeak))
             ctx!.lineWidth = lerp(1.7, 3.4, dseg) * formed
             ctx!.beginPath(); ctx!.moveTo(a2.x, a2.y); ctx!.lineTo(b2.x, b2.y); ctx!.stroke()
 
             if (br > 0.4) {
               const hotA = (br - 0.4) / 0.6
-              ctx!.strokeStyle = rgba(hot, 0.42 * hotA * hotA * dfac)
+              ctx!.strokeStyle = rgba(hot, pick(0.42, 0.40) * hotA * hotA * dfac)
               ctx!.lineWidth = lerp(0.6, 1.5, dseg)
               ctx!.beginPath(); ctx!.moveTo(a2.x, a2.y); ctx!.lineTo(b2.x, b2.y); ctx!.stroke()
             }
@@ -483,7 +578,8 @@ function WovenRingCanvas() {
       // non-fresh visits start already settled and get 0.51 from frame one.
       if (ref.current) {
         const fade = t <= T_END ? 0 : Math.min(1, (t - T_END) / 2)
-        ref.current.style.opacity = String(0.6 - 0.09 * fade)
+        const peak = opPeak(), settled = opSettled()
+        ref.current.style.opacity = String(peak - (peak - settled) * fade)
       }
       render(t)
       raf = requestAnimationFrame(frame)
@@ -495,7 +591,7 @@ function WovenRingCanvas() {
     document.addEventListener('visibilitychange', onVisibility)
 
     if (reduceMotion) {
-      ;(function still() { if (!sized && !resize()) { raf = requestAnimationFrame(still); return } render(40.0); if (ref.current) ref.current.style.opacity = '0.51' })()
+      ;(function still() { if (!sized && !resize()) { raf = requestAnimationFrame(still); return } render(40.0); if (ref.current) ref.current.style.opacity = String(opSettled()) })()
     } else {
       raf = requestAnimationFrame(frame)
     }
@@ -503,6 +599,7 @@ function WovenRingCanvas() {
     return () => {
       if (raf) cancelAnimationFrame(raf)
       if (retry) clearTimeout(retry)
+      themeObs.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointer)
       document.removeEventListener('visibilitychange', onVisibility)
@@ -512,15 +609,10 @@ function WovenRingCanvas() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-bg">
-      <canvas ref={ref} className="absolute inset-0 h-full w-full" style={{ opacity: 0.6 }} />
-      {/* scrim — keeps nav, hero copy and footer legible over the ring */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(9,9,12,0.55) 0%, rgba(9,9,12,0.12) 26%, rgba(9,9,12,0.12) 64%, rgba(9,9,12,0.62) 100%)',
-        }}
-      />
+      <canvas ref={ref} className="krim-ring-canvas absolute inset-0 h-full w-full" />
+      {/* scrim — keeps nav, hero copy and footer legible over the ring. Painted
+          in canvas colours, so it carries a per-theme pair (see globals.css). */}
+      <div className="absolute inset-0 krim-ring-scrim" />
     </div>
   )
 }

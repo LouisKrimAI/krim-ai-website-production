@@ -11,7 +11,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-automation-gap')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "AI is everywhere except where an action carries legal consequence. Pilots stall at the compliance ceiling. The way through is to validate before acting.",
+})
 
 export default function Page() {
   return (
@@ -26,7 +29,7 @@ export default function Page() {
       ]}
       cta={{
         heading: 'See automation reach the desk that matters.',
-        body: 'KrimOS validates every action before it fires, so the consequential work can finally run without leaving compliance behind.',
+        body: 'KrimOS checks every outbound contact and money-moving instruction before it goes out, so the consequential work can run with compliance in the path of the action.',
         href: '/krimos',
         label: 'Explore KrimOS',
       }}
@@ -42,7 +45,7 @@ export default function Page() {
           It is a regulator.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Use is high. Value is not.
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -56,27 +59,24 @@ export default function Page() {
         <p className="mt-5 font-sans text-body text-ink-2">
           That picture has a darker companion. MIT’s NANDA initiative
           reported in 2025 that <span className="text-gold">around 95%</span> of enterprise
-          generative-AI pilots delivered no measurable return, a figure worth treating as
-          directional rather than precise but one that rhymes with what every operations
-          leader already feels. The demos work. The deployments don’t.
+          generative-AI pilots delivered no measurable return. The demos work. The deployments
+          don’t.
         </p>
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
-              The blocker isn’t capability. It’s consequence. You cannot ship an action you can
-              only explain after it has fired.
+            <p className="font-serif text-article leading-snug text-ink">
+              The blocker is consequence. You cannot ship an action you can only explain after
+              it has fired.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The compliance ceiling
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
-          Watch where the pilots die. Gartner expects{' '}
-          <span className="text-ink">at least 30% of generative-AI projects to be abandoned
-          after proof-of-concept</span> by the end of 2025, and forecasts that{' '}
+          Watch where the pilots die. Gartner forecasts that{' '}
           <span className="text-ink">more than 40% of agentic-AI projects</span> will be
           cancelled by the end of 2027, citing costs, unclear value and inadequate risk
           controls. In regulated operations, that last clause is the whole story. A
@@ -87,19 +87,19 @@ export default function Page() {
         <p className="mt-5 font-sans text-body text-ink-2">
           So the project hits a wall the slide deck never mentioned. The model can act; nobody
           can prove the action was allowed before it happened. And in work governed by law,
-          <span className="text-ink"> an explanation produced afterward is not the same thing
+          <span className="text-ink">an explanation produced afterward is not the same thing
           as permission produced beforehand</span>. The compliance team is right to say no.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Prove the action, then take it
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
-          The way through the ceiling is not a better model. It is a different order of
-          operations. Move the check in front of the action: test every proposed step against
-          law, policy, consent and context <span className="text-ink">before</span> it can
-          fire, and let nothing through that doesn’t clear. What passes carries its reasoning
-          with it; what fails never happens.
+          The way through the ceiling is a different order of operations. Move the check in
+          front of the action: test each outbound step against policy, opt-in and contact
+          rules <span className="text-ink">before</span> it can fire, and block what doesn’t
+          clear. What passes carries its reasoning with it; what fails is stopped, with the
+          reason on record.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           That is the discipline KrimOS is built on:{' '}

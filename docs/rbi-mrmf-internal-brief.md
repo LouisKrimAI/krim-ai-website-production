@@ -1,7 +1,28 @@
 # INTERNAL — Why our RBI response says what it says
 
-**Not for submission or external sharing.** Companion to docs/rbi-mrmf-consultation-response.md.
+**Not for submission or external sharing.** Companion to **docs/rbi-mrmf-submission-FINAL.md** (the letter actually submitted). The older docs/rbi-mrmf-consultation-response.md is the superseded first draft.
 Purpose: for each recommendation, exactly how it helps Krim, exactly who it is good for in the industry, and whether it survives the disinterested-expert test — plus the downsides and failure modes.
+
+---
+
+## ⚠️ RECONCILIATION — 22 July 2026 (read before relying on anything below)
+
+The submitted letter moved substantially after an external expert review. **Several rows in the analysis below now describe positions we no longer take.** Anyone reading this document must treat the sections after this note as a record of earlier reasoning, not as a description of what we filed.
+
+**What changed, and where this brief is now wrong:**
+
+1. **Rec 6 reversed.** This brief records Rec 6 as "keep the broad definition — a larger governed surface is a larger market." **The submitted letter argues the opposite**: keep substance-over-label, but pair it with classification tiers and a light register tier, because a literal reading would bury small model-risk teams in spreadsheets and pull attention away from models that can actually cause harm. This reduces our addressable surface. It is better supervisory advice and we made the change deliberately.
+2. **"Produced by construction" dropped.** This brief records that we kept the coined phrase over the neutral "contemporaneous and complete." The letter now uses the neutral phrasing throughout. All Krim coinages ("prevention-capable," "decision-grade") have been stripped from the submission — we should not be seeding our own vocabulary into a central bank's final text.
+3. **The maker-checker fact is now IN the letter.** This brief noted privately that a manual maker-checker queue already satisfies the Rec 2 property, i.e. nobody is forced to buy anything. Withholding that from the letter while using the same fact in Rec 4 to make that ask look cheap was selective disclosure. It is now stated plainly in Rec 2.
+4. **The backfire risk is now IN the letter.** This brief identified, privately, that mandating prevention-capability could push entities away from higher-autonomy AI entirely, and called the risk "real." Not telling RBI that was the most legitimate bad-faith charge available against us. It is now on the record in Rec 2.
+5. **The explainability "drafting note" now carries a declared interest.** The para 7(2)/54(1) alignment ask is effectively our own marketing thesis proposed as a definitional amendment. It had no interest declaration anywhere, including in this brief's own six-row table. The letter now flags it explicitly.
+6. **Factual corrections.** SR 11-7 was superseded by **SR 26-2 (Fed/OCC/FDIC, 17 April 2026)**. All present-tense SR 11-7 citations were wrong and are replaced. SR 26-2 helpfully excludes spreadsheets and deterministic rule-based processes from the model definition, which now anchors Rec 6. EU AI Act high-risk obligations are **deferred to 2 December 2027**; the letter states this and argues India need not wait.
+7. **New Rec 7 added** on validation capacity and third-party models that cannot be validated at source (CIC scores in particular). This is the recommendation the industry is most likely to co-sign and it is not about us at all.
+8. **Rec 4's cost claim withdrawn.** "Most REs already operate maker-checker queues, so this is largely extending existing controls" was not true at model volumes and is removed.
+
+**Standing rule going forward:** if a fact is material to how RBI should weigh a recommendation, it goes in the letter — including when it caps our upside. The test is not whether we disclosed an interest, it is whether we disclosed the analysis.
+
+**Campaign note:** LinkedIn Post 2 ("It's the one we build") must NOT ship in the same week as the submission. Submission + that post + a meeting request, read together, is a regulatory-capture narrative a competitor can assemble without ever seeing this document. Decouple by at least three weeks.
 
 ---
 
@@ -22,7 +43,7 @@ We respond as a **supporter urging the regulator to hold the line**, not as a ve
 | 1 | Standardised vendor disclosure | Indirectly, strongly — disadvantages opaque vendors; we comply by design | Yes — fixes an information asymmetry that crushes small REs | **Passes.** Classic market-failure remedy |
 | 2 | Prevention-capable controls | Directly, maximally — our thesis written into regulation | Yes — irreversible actions need gates, not dashboards | **Passes on content; the emphasis is ours** |
 | 3 | Decision-grade records | Directly, strongly — native to our architecture, costly to retrofit | Yes — disputes, examiners, and consumer grievance all need them | **Passes with an accent** — a neutral expert would phrase it as an outcome; "by construction" is our phrasing, chosen deliberately |
-| 4 | Action-level override | Modestly — Kupa is this | Yes — removes the operator's all-or-nothing dilemma | **Passes cleanly** |
+| 4 | Action-level override | Modestly — Kula is this | Yes — removes the operator's all-or-nothing dilemma | **Passes cleanly** |
 | 5 | Sequenced implementation | Only indirectly — and it costs us near-term | Yes — RBI's own survey shows the cliff | **Passes** — industry bodies would ask for it themselves (minus our firm end date) |
 | 6 | Broad model definition | Directly — a larger governed surface is a larger market | **Split** — good for the system and consumers; burdensome for small REs | **Contested** — systemic-risk experts say yes; SME-lender advocates would push back |
 
@@ -62,7 +83,7 @@ We respond as a **supporter urging the regulator to hold the line**, not as a ve
 
 ### 4 · Action-level override, distinct from the kill switch
 
-**How it helps Krim.** Modestly. Kupa, the command centre, is action-level supervision — but this is the least commercially loaded ask in the letter.
+**How it helps Krim.** Modestly. Kula, the command centre, is action-level supervision — but this is the least commercially loaded ask in the letter.
 
 **Why it is genuinely good for the industry.** Without action-level intervention, an operator facing a misbehaving system has two buttons: "let it run" and "shut down everything." History across industries says nobody presses the second button until after the harm — the cost of a full stop is too visible, the cost of continuing too diffuse. Action-granularity gives supervisors a scalpel, which protects the bank's operators as much as its customers. It also makes para 60's human-in-command real rather than ceremonial.
 
@@ -108,8 +129,8 @@ The letter was checked line-by-line against the actual draft ("RBI draft guide.p
 ## Pre-submission checklist
 
 1. ☑ Primary-source check — done 6 July 2026; recommendations 1 and 2 revised as a result.
-2. ☐ Confirm the FREE-AI survey figures (15/18/21/~⅓) against the FREE-AI Committee report itself.
-3. ☐ Confirm press-release number and dates against the published release (the draft PDF header uses placeholders).
+2. ☑ Confirm the FREE-AI survey figures (15/18/21/~⅓) against the FREE-AI Committee report itself. — VERIFIED 22 Jul 2026: interpretability 15%, audit logs 18%, drift 21%, board oversight ~⅓ (FREE-AI Committee report, Aug 2025; Dvara & Khaitan summaries).
+3. ☑ Confirm press-release number and dates against the published release. — VERIFIED 22 Jul 2026: Press Release 2026-2027/528, 24 Jun 2026; comments due 24 Jul 2026; channel = "Connect 2 Regulate" portal on rbi.org.in.
 4. ☐ Fill: signatory name, title, email (personal or hello@, not sales@); legal entity line; date.
 5. ☐ Confirm the submission channel and format; send; retain the acknowledgement.
 6. ☐ Then: publish the response on the site, and LinkedIn post 1 goes live ("Ours goes in this week" must already be true).

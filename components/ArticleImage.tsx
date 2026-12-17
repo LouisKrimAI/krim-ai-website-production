@@ -32,10 +32,10 @@ export default function ArticleImage({ src, alt, tint = 'cyan', priority = false
   const meta = CINEMATIC[src]
   const w = meta?.w ?? 1137
   const h = meta?.h ?? 1600
-  const wash = tint === 'mint' ? 'rgba(0,255,178,0.07)' : 'rgba(57,214,255,0.07)'
+  const wash = tint === 'mint' ? 'rgb(var(--c-mint) / 0.07)' : 'rgb(var(--c-cyan) / 0.07)'
   return (
     <figure className="mx-auto my-4 w-full max-w-[440px] px-6">
-      <div className="relative overflow-hidden rounded-2xl border border-soft">
+      <div className="relative overflow-hidden rounded-lg border border-soft">
         <Image
           src={src}
           alt={alt}

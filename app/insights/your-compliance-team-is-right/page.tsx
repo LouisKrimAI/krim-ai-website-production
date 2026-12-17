@@ -14,7 +14,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('your-compliance-team-is-right')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Every stalled AI pilot has the same last meeting: compliance asks one question nobody can answer. They are the only people asking the right question.",
+})
 
 export default function Page() {
   return (
@@ -55,7 +58,7 @@ export default function Page() {
           quarter, and everybody exhales, and the project quietly becomes a line in a statistic.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The statistic
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -74,14 +77,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               They are not the last obstacle in front of the future. They are the only people in the
               room asking the question the future has to answer.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Take the question seriously
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -101,14 +104,14 @@ export default function Page() {
           first hundred actions. It is a confession that you cannot do the hundred thousandth.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          The compliance officer is not asking for accuracy, or oversight in the abstract, or a
-          promise. She is asking for something narrower and much harder:{' '}
+          What the compliance officer wants is narrower and much harder than accuracy, oversight
+          or a promise:{' '}
           <span className="text-mint">evidence, produced before the action, that the action was
           permitted</span>. Nothing in a conventional AI stack produces that. Which is why she says
           no. Which is why she is right.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The way the meeting ends differently
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -119,8 +122,7 @@ export default function Page() {
           report behind it.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          Build that, and the meeting ends the other way. Not because compliance lowered the bar,
-          and not because someone finally persuaded them. Because for the first time, somebody
+          Build that, and the meeting ends the other way, because for the first time somebody has
           brought them a system that answers the question they have been asking, correctly, for
           years.
         </p>

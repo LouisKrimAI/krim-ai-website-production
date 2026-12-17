@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krim — Company &amp; Product Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Krim house print system — navy #1A1E47 · mint #00FF87 (navy grounds only) ·
+   deep green #00794A (light grounds only) · gold #C8973B on light and its
+   navy-safe partner #E6C178 (#C8973B is only 2.9:1 on navy). Gold does two
+   jobs and no more: section labels on light, and Kovida at the foundation.
+   Two A4 pages: page 1 light, the company; page 2 navy, the product. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+html, body { font-family: 'Inter', sans-serif; background: #555;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.light { background: #FAFAFA; color: #1A1E47; }
+.dark  { background: #1A1E47; color: #EDEFF8; }
+
+/* ---------- page 1 header band ---------- */
+.head { background: #1A1E47; color: #F2F3F9; padding: 20px 26px 19px; }
+.head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.logo { height: 34px; width: auto; }
+.reg { text-align: right; font-size: 8px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #9AA0B8; line-height: 1.85; white-space: nowrap; }
+.reg b { color: #F2F3F9; font-weight: 700; }
+.thesis { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px;
+  line-height: 1.05; letter-spacing: -0.005em; color: #FFFFFF; margin-top: 13px; }
+.sub { font-family: 'Lora', serif; font-size: 14.5px; line-height: 1.35;
+  color: #EDEFF8; margin-top: 9px; }
+.sub .g { color: #00FF87; }
+
+/* ---------- shared body ---------- */
+.body { flex: 1; padding: 17px 26px 0; display: flex; flex-direction: column; }
+.lab { font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #C8973B; margin-bottom: 7px; }
+.dark .lab { color: #00FF87; }
+.lede { font-size: 13.2px; line-height: 1.5; color: #2E3457; max-width: 16.2cm; }
+.lede em { font-style: normal; font-weight: 600; color: #1A1E47; }
+.p { font-size: 11px; line-height: 1.52; color: #40466B; }
+.dark .p { color: #C9CDE4; }
+.p em { font-style: normal; font-weight: 600; color: #1A1E47; }
+.dark .p em { color: #FFFFFF; }
+.rule { height: 1px; background: #D5D4CE; margin: 15px 0; }
+.dark .rule { background: #2E3563; }
+.fill { flex: 1; }
+.gap { height: 15px; }
+
+/* the one line per page that should be remembered */
+.big { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 41px;
+  line-height: 1.1; letter-spacing: -0.012em; color: #1A1E47; max-width: 17.4cm; }
+.dark .big { color: #FFFFFF; font-size: 42px; max-width: 16cm; }
+.big .g { color: #00794A; }
+.dark .big .g { color: #00FF87; }
+
+ul { list-style: none; }
+li { font-size: 10.4px; line-height: 1.45; color: #40466B; padding-left: 11px;
+  position: relative; margin-bottom: 8px; }
+.dark li { color: #C9CDE4; }
+li:last-child { margin-bottom: 0; }
+li::before { content: ''; position: absolute; left: 0; top: 5.5px;
+  width: 4px; height: 4px; border-radius: 50%; background: #00794A; }
+.dark li::before { background: #00FF87; }
+li b { color: #1A1E47; font-weight: 600; }
+.dark li b { color: #FFFFFF; }
+
+.cols { display: grid; grid-template-columns: 1.06fr 1fr; gap: 24px; }
+.card { background: #FFFFFF; border: 1px solid #E8E7E2; border-radius: 5px; padding: 12px 14px 13px; }
+.dark .card { background: #262C63; border-color: #39406E; }
+
+.cap { font-family: 'Lora', serif; font-style: italic; font-size: 9.8px; line-height: 1.38;
+  color: #6E739A; margin-top: 6px; }
+.dark .cap { color: #8E95BC; }
+.shot { width: 100%; border-radius: 4px; border: 1px solid #DCDBD6; display: block; }
+.dark .shot { border-color: #2B3266; }
+
+.verdict { font-family: 'Lora', serif; font-style: italic; font-weight: 600;
+  font-size: 17px; line-height: 1.3; color: #1A1E47; padding-bottom: 4px; }
+.dark .verdict { color: #FFFFFF; }
+.verdict .g { color: #00794A; }
+.dark .verdict .g { color: #00FF87; }
+
+/* ---------- the gate: the wedge, shown once ---------- */
+.gate { display: flex; flex-direction: column; }
+.gstep { display: grid; grid-template-columns: 15px 1fr; gap: 9px; align-items: start; }
+.gdot { width: 8px; height: 8px; border-radius: 50%; background: #FAFAFA;
+  border: 2px solid #1A1E47; margin: 4px 0 0 3px; }
+.gdot.on { background: #00794A; border-color: #00794A; }
+.gname { font-size: 11.5px; font-weight: 600; color: #1A1E47; line-height: 1.35; }
+.gwhat { font-size: 9.8px; color: #565C86; line-height: 1.42; margin-top: 2px; }
+.gbar { width: 1px; background: #BFC3D4; height: 28px; margin: 3px 0 3px 7px; }
+
+/* ---------- the stack ---------- */
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.srow { display: grid; grid-template-columns: 62px 1fr; gap: 11px; align-items: baseline;
+  border-left: 2px solid #2B3266; padding: 4px 0 4px 10px; }
+.srow.base { border-left-color: #C8973B; }
+.sname { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13.5px;
+  color: #FFFFFF; line-height: 1; }
+.srow.base .sname { color: #E6C178; }
+.sjob { font-size: 9.8px; line-height: 1.42; color: #C9CDE4; }
+.sjob b { color: #FFFFFF; font-weight: 600; }
+
+/* ---------- the lifecycle rail (page 1) ---------- */
+.life { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid #D8D7D2; }
+.lstage { padding: 11px 12px 0 0; position: relative; }
+.lstage::before { content: ''; position: absolute; top: -4.5px; left: 0;
+  width: 8px; height: 8px; border-radius: 50%; background: #FAFAFA;
+  border: 2px solid #00794A; }
+.lnum { font-size: 8.5px; font-weight: 700; letter-spacing: 0.16em; color: #6E739A; margin-bottom: 4px; }
+.lname { font-size: 9.8px; line-height: 1.34; color: #40466B; font-weight: 500; }
+
+/* ---------- the figures (page 2) ---------- */
+.figs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.fig { background: #262C63; border: 1px solid #39406E; border-radius: 5px; padding: 14px 14px 15px; }
+.fnum { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 25px;
+  color: #00FF87; line-height: 1; }
+.ffrom { font-size: 8.4px; color: #8E95BC; margin-top: 5px; letter-spacing: 0.02em; }
+.fwhat { font-size: 9.8px; line-height: 1.36; color: #C9CDE4; margin-top: 5px; }
+.tag { display: inline-block; font-size: 7.5px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: #9AA0B8; border: 1px solid #39406E;
+  border-radius: 3px; padding: 2px 7px; }
+
+/* ---------- use cases: the work, by area ---------- */
+.uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px 20px; }
+.ucrow { border-top: 1px solid #39406E; padding-top: 8px; }
+.ucarea { font-size: 10px; font-weight: 700; color: #FFFFFF; line-height: 1.3; margin-bottom: 4px; }
+.ucwork { font-size: 9.8px; line-height: 1.44; color: #C9CDE4; }
+
+/* the one number the page is really about */
+.headline { display: flex; align-items: baseline; gap: 11px; margin-top: 11px; }
+.hnum { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px;
+  color: #00FF87; line-height: 1; white-space: nowrap; }
+.hwhat { font-size: 10px; line-height: 1.4; color: #C9CDE4; }
+
+/* ---------- key/value ---------- */
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 10.2px; line-height: 1.4; }
+.kv dt { color: #6E739A; font-weight: 600; white-space: nowrap; }
+.kv dd { color: #1A1E47; font-weight: 500; }
+.dark .kv dt { color: #8E95BC; }
+.dark .kv dd { color: #FFFFFF; }
+
+.cols.shot-lead { grid-template-columns: 1fr 1.3fr; }
+
+/* ---------- page 2 reduced head ---------- */
+.head2 { padding: 20px 26px 0; display: flex; align-items: center; justify-content: space-between; }
+.logo2 { height: 26px; width: auto; }
+.pnum { font-size: 8px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8E95BC; }
+
+/* ---------- thin foot (page 1) ---------- */
+.foot-thin { border-top: 1px solid #D5D4CE; margin: 0 26px; padding: 11px 0 20px;
+  display: flex; justify-content: space-between;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6E739A; }
+
+.dark .foot-thin { border-top-color: #2E3563; color: #8E95BC; }
+
+/* ---------- full contact band (page 2) ---------- */
+.foot { background: #0C0F2C; color: #EDEFF8; padding: 14px 26px 20px; margin-top: 15px; }
+.foot-grid { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.foot-lab { font-size: 7.5px; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #00FF87; margin-bottom: 5px; }
+.foot-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px; color: #FFFFFF; }
+.foot-role { font-size: 9px; color: #9AA0B8; margin-top: 2px; }
+.foot-mono { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  color: #00FF87; line-height: 1.5; text-align: right; }
+.foot-cities { font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #5A6083; margin-top: 5px; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ PAGE 1 · THE COMPANY ═══════════════════ -->
+<div class="page light">
+
+  <div class="head">
+    <div class="head-top">
+      <img class="logo" src="assets/KRIM-horizontal-mint.svg" alt="Krim">
+      <div class="reg">
+        Krim SSI Labs Private Limited<br>
+        Incorporated <b>11 December 2025</b><br>
+        CIN <b>U62010BR2025PTC080620</b><br>
+        Patna · Bengaluru · New York
+      </div>
+    </div>
+    <p class="thesis">The operating system for lending.</p>
+    <p class="sub">AI co-workers run the loan book. <span class="g">Your policy clears every move they make.</span></p>
+  </div>
+
+  <div class="body">
+
+    <p class="lab">The company</p>
+    <p class="lede">Krim is a technology research and product company. It is building
+      <em>KrimOS</em>, the agent operating system for safe automation of end-to-end lending
+      operations, for Indian banks, NBFCs and microfinance institutions, under the lender's
+      own policy and inside the lender's own walls.</p>
+
+    <div class="rule"></div>
+
+    <p class="lab">The gap</p>
+    <p class="big">Every lender wants this work automated. None will hand it to an AI
+      that cannot <span class="g">show its reasoning</span>.</p>
+
+    <p class="p" style="margin-top:17px">So KrimOS runs the lifecycle from first contact to
+      closure on every channel a borrower uses, and tests each action a co-worker proposes
+      against the institution's own policy before it executes. A refusal is recorded as
+      carefully as an execution.</p>
+
+    <div class="rule"></div>
+
+    <div class="cols">
+      <div>
+        <p class="lab">How an action clears</p>
+        <div class="gate">
+          <div class="gstep"><span class="gdot"></span>
+            <div><p class="gname">A co-worker proposes</p>
+              <p class="gwhat">Drawn from a library of credit-native actions, with the
+                compliance checks encoded in the action itself.</p></div></div>
+          <div class="gbar"></div>
+          <div class="gstep"><span class="gdot"></span>
+            <div><p class="gname">The gate decides</p>
+              <p class="gwhat">Krim-Nyāya tests it against policy, fair-lending and contact
+                rules before anything fires.</p></div></div>
+          <div class="gbar"></div>
+          <div class="gstep"><span class="gdot on"></span>
+            <div><p class="gname">It executes, or it is refused</p>
+              <p class="gwhat">A failed check blocks the action and routes the file to a
+                named officer.</p></div></div>
+          <div class="gbar"></div>
+          <div class="gstep"><span class="gdot on"></span>
+            <div><p class="gname">The record is written</p>
+              <p class="gwhat">The action, its reasoning and its outcome land on one ledger,
+                replayable on demand.</p></div></div>
+        </div>
+
+        <p class="p" style="margin-top:13px">Autonomy is a setting: four modes, from
+          human-in-the-loop through to autonomous, set per workflow or risk band.</p>
+      </div>
+
+      <div>
+        <p class="lab">Why this team</p>
+        <p class="p">Krim was founded in December 2025 by the team behind <em>Saarthi.ai</em>,
+          once India's largest voice-AI platform for debt collection. Its founder has spent
+          sixteen years as an AI researcher, educator and entrepreneur.</p>
+
+        <div class="gap"></div>
+
+        <p class="lab">Standing and recognition</p>
+        <p class="p">Senior banking leaders, including the former CFO of SBI Cards, a former
+          Managing Director of Investments at Temasek and a former Deputy General Manager at
+          ICICI Bank. Recognised by <em>NVIDIA Inception</em> and <em>DPIIT Startup India</em>,
+          incubated at <em>STPI</em>, and a respondent to the RBI's 2026 draft guidance on
+          model-risk management.</p>
+
+        <div class="gap"></div>
+
+        <p class="lab">Who it is for</p>
+        <div class="card">
+          <dl class="kv">
+            <dt>Institutions</dt><dd>Banks, NBFCs, microfinance institutions and digital lenders</dd>
+            <dt>Buyers</dt><dd>Chief Risk, Lending, Compliance and Operations officers, and the Head of AI</dd>
+            <dt>Supervision</dt><dd>Designed around the RBI Digital Lending Guidelines, the Fair Practices Code, recovery-agent norms and the DPDP Act</dd>
+            <dt>Engagement</dt><dd>Two-week deep-dive, 30-day proof of value, then pilot to go-live</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="fill"></div>
+
+    <p class="lab">What it runs</p>
+    <div class="life">
+      <div class="lstage"><p class="lnum">01</p><p class="lname">Sourcing &amp;<br>onboarding</p></div>
+      <div class="lstage"><p class="lnum">02</p><p class="lname">Underwriting &amp;<br>decision</p></div>
+      <div class="lstage"><p class="lnum">03</p><p class="lname">Disbursal</p></div>
+      <div class="lstage"><p class="lnum">04</p><p class="lname">Servicing</p></div>
+      <div class="lstage"><p class="lnum">05</p><p class="lname">Collections &amp;<br>hardship</p></div>
+      <div class="lstage"><p class="lnum">06</p><p class="lname">Closure &amp;<br>re-engagement</p></div>
+    </div>
+    <p class="p" style="margin-top:12px">The credit decision stays with the institution.
+      KrimOS runs the operation around it.</p>
+
+    <div class="rule"></div>
+    <p class="verdict">The AI your <span class="g">regulator can read</span>.</p>
+  </div>
+
+  <div class="foot-thin">
+    <span>Krim · Company &amp; Product Profile</span>
+    <span>krim.ai · sales@krim.ai</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 2 · THE WORK ═══════════════════
+        Rebuilt 2026-11-13 at the owner's direction: the named parts of the stack
+        came out, and the page now carries the work the product does, what it can
+        do, and what that moves. The model learning the institution's own book
+        survives as a capability line, because that is a commercial argument
+        rather than a module name. Figures are India-denominated. -->
+<div class="page dark">
+
+  <div class="head2">
+    <img class="logo2" src="assets/KRIM-horizontal-mint.svg" alt="Krim">
+    <span class="pnum">KrimOS</span>
+  </div>
+
+  <div class="body">
+
+    <p class="lab">The product</p>
+    <p class="big">One system for the <span class="g">whole loan</span>.</p>
+
+    <div class="rule"></div>
+
+    <p class="lab">Where it works</p>
+    <div class="uc">
+      <div class="ucrow"><p class="ucarea">Sourcing &amp; telesales</p>
+        <p class="ucwork">Qualifies inbound and outbound leads, answers the product
+          questions, and books the application.</p></div>
+      <div class="ucrow"><p class="ucarea">Onboarding &amp; KYC</p>
+        <p class="ucwork">Document capture and checking, video KYC, and the eNACH mandate
+          set up before the file moves on.</p></div>
+      <div class="ucrow"><p class="ucarea">Underwriting support</p>
+        <p class="ucwork">Assembles the file, tests it against your credit policy and drafts
+          the recommendation. The officer still decides.</p></div>
+      <div class="ucrow"><p class="ucarea">Servicing &amp; payments</p>
+        <p class="ucwork">Statements, notices, payment posting, hardship requests and
+          grievance, on the borrower's own channel.</p></div>
+      <div class="ucrow"><p class="ucarea">Collections &amp; hardship</p>
+        <p class="ucwork">Treatment ladder, promise-to-pay and field allocation, with
+          contact-hour and conduct rules enforced on every attempt.</p></div>
+      <div class="ucrow"><p class="ucarea">Compliance &amp; audit</p>
+        <p class="ucwork">Screens every action before it executes and assembles the evidence
+          as it goes, rather than reconstructing it later.</p></div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="cols shot-lead">
+      <div>
+        <p class="lab">What it can do</p>
+        <ul>
+          <li><b>An AI workforce on both sides of the desk.</b> Co-workers that face your
+            customers, and co-workers that run the enterprise workflows behind them.</li>
+          <li><b>Every channel the borrower uses.</b> Voice, WhatsApp, SMS, email and in-app,
+            in 50+ global languages including 13+ Indian.</li>
+          <li><b>Video KYC.</b> Guided and liveness-checked, with the evidence pack assembled
+            as it runs.</li>
+          <li><b>Hand-off to a person, mid-conversation.</b> The agent picks up with the full
+            context and the record already written.</li>
+          <li><b>Your own contact centre, on the platform.</b> Your agents log in and make
+            calls through it, recorded and monitored for compliance and for training.</li>
+          <li><b>Advice on the book itself.</b> Where a loan product, a collections strategy
+            or a credit policy is costing you, read from your own portfolio. The model
+            sharpens as it sees more.</li>
+          <li><b>Sovereign by construction.</b> On-premises, hybrid or your own cloud region.
+            No foreign API in the loop.</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="lab">The console</p>
+        <img class="shot" src="assets/product-krimos-console.jpg"
+             alt="The KrimOS console, showing compliance standing against the frameworks encoded for the institution">
+        <p class="cap">Compliance standing against the frameworks encoded for your
+          jurisdiction, updated as the rules change.</p>
+      </div>
+    </div>
+
+    <div class="fill"></div>
+
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:9px">
+      <p class="lab" style="margin-bottom:0">What it moves</p>
+      <span class="tag">Modelled</span>
+    </div>
+    <div class="figs">
+      <div class="fig"><p class="fnum">60%</p><p class="ffrom">from 5&ndash;10%</p>
+        <p class="fwhat">of files clear every policy check with no manual touch</p></div>
+      <div class="fig"><p class="fnum">Same day</p><p class="ffrom">from 3&ndash;6 days</p>
+        <p class="fwhat">sanction to disbursal on unsecured personal lending</p></div>
+      <div class="fig"><p class="fnum">26.5%</p><p class="ffrom">from 32%</p>
+        <p class="fwhat">roll rate, 1&ndash;30 into 31&ndash;60 DPD</p></div>
+      <div class="fig"><p class="fnum">95%</p><p class="ffrom">from 58%</p>
+        <p class="fwhat">of 1&ndash;90 DPD accounts get three or more compliant contacts</p></div>
+      <div class="fig"><p class="fnum">1.8<span style="font-family:'Inter',sans-serif; font-weight:700; font-size:0.68em">&times;</span></p><p class="ffrom">same team</p>
+        <p class="fwhat">the volume, at 45% lower cost to serve</p></div>
+    </div>
+    <div class="headline">
+      <span class="hnum">&#8377;40 cr</span>
+      <p class="hwhat">a year on a &#8377;3,000 crore book: cost saved plus losses avoided.
+        Modelled on a mid-sized NBFC with 100,000 active loans at full deployment, scaled on
+        live account count. Your own numbers are measured against your own baseline in the
+        30-day proof of value.</p>
+    </div>
+
+    <div class="rule"></div>
+    <p class="verdict">Validated before it acts. <span class="g">Smarter after it acts.</span></p>
+  </div>
+
+  <div class="foot-thin">
+    <span>Krim · Company &amp; Product Profile</span>
+    <span>krim.ai</span>
+  </div>
+</div>
+
+</body>
+</html>

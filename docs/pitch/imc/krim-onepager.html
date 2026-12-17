@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krim — Company &amp; Product Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Krim house print system — navy #1A1E47 · green #00FF87 · deep green #00794A · gold #C8973B */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+html, body { font-family: 'Inter', sans-serif; background: #555;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; background: #FAFAFA; color: #1A1E47;
+  position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ---------- header ---------- */
+.head { background: #1A1E47; color: #F2F3F9; padding: 20px 26px 18px; }
+.head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.logo { height: 30px; width: auto; }
+.co { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px;
+  line-height: 1.05; letter-spacing: -0.005em; color: #FFFFFF; margin-top: 12px; }
+.tag { font-family: 'Lora', serif; font-size: 14.5px; line-height: 1.35; color: #EDEFF8; margin-top: 9px; }
+.tag .g { color: #00FF87; }
+.reg { text-align: right; font-size: 8px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #9AA0B8; line-height: 1.85; white-space: nowrap; }
+.reg b { color: #F2F3F9; font-weight: 700; }
+
+/* ---------- body ---------- */
+.body { flex: 1; padding: 20px 26px 0; display: flex; flex-direction: column; }
+.lab { font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #C8973B; margin-bottom: 6px; }
+.p { font-size: 11px; line-height: 1.52; color: #40466B; }
+.p em { font-style: normal; font-weight: 600; color: #1A1E47; }
+.rule { height: 1px; background: #E4E3DE; margin: 15px 0; }
+
+.cols { display: grid; grid-template-columns: 1.06fr 1fr; gap: 22px; flex: 1; }
+.card { background: #FFFFFF; border: 1px solid #E8E7E2; border-radius: 5px; padding: 12px 14px 13px; }
+
+ul { list-style: none; }
+li { font-size: 10.4px; line-height: 1.45; color: #40466B; padding-left: 11px;
+  position: relative; margin-bottom: 8.5px; }
+li:last-child { margin-bottom: 0; }
+li::before { content: ''; position: absolute; left: 0; top: 5.5px;
+  width: 4px; height: 4px; border-radius: 50%; background: #00794A; }
+li b { color: #1A1E47; font-weight: 600; }
+
+.shot { width: 100%; border-radius: 4px; border: 1px solid #DCDBD6; display: block; }
+.cap { font-family: 'Lora', serif; font-style: italic; font-size: 9.2px; line-height: 1.38;
+  color: #8A8880; margin-top: 5px; }
+
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 10.2px; line-height: 1.4; }
+.kv dt { color: #8A8880; font-weight: 600; white-space: nowrap; }
+.kv dd { color: #1A1E47; font-weight: 500; }
+
+.verdict { font-family: 'Lora', serif; font-style: italic; font-weight: 600;
+  font-size: 17px; line-height: 1.3; color: #1A1E47; padding-bottom: 4px; }
+.verdict .g { color: #00794A; }
+
+/* ---------- footer ---------- */
+.foot { background: #1A1E47; color: #EDEFF8; padding: 13px 26px 14px; margin-top: 14px; }
+.foot-grid { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+.foot-lab { font-size: 7.5px; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #00FF87; margin-bottom: 5px; }
+.foot-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px; color: #FFFFFF; }
+.foot-role { font-size: 9px; color: #9AA0B8; margin-top: 2px; }
+.foot-mono { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  color: #00FF87; line-height: 1.55; text-align: right; }
+.foot-cities { font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #5A6083; margin-top: 5px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <div class="head">
+    <div class="head-top">
+      <div style="flex:1;">
+        <img class="logo" src="../../../public/brand/logo/KRIM-horizontal-mint.svg" alt="Krim">
+        <div class="co">Krim SSI Labs Private Limited</div>
+      </div>
+      <div class="reg">
+        Incorporated<br><b>11 December 2025</b><br>
+        Muzaffarpur, Bihar, India<br>
+        <b>CIN U62010BR2025PTC080620</b><br>
+        Sector · Artificial intelligence, fintech
+      </div>
+    </div>
+    <div class="tag">KrimOS — the operating system for lending. <span class="g">Every action validated before it executes.</span></div>
+  </div>
+
+  <!-- ============ BODY ============ -->
+  <div class="body">
+
+    <div class="lab">Company overview</div>
+    <p class="p">Krim builds <em>KrimOS</em>, the operating system for lending. AI co-workers run the loan
+      lifecycle, from origination to collections, on every channel a borrower uses. Every action clears a
+      policy gate before it executes, and every outcome is recorded — inside the lender's own perimeter.
+      Founded December 2025 by the team that built and shipped voice AI across India's largest banks.</p>
+
+    <div class="rule"></div>
+
+    <div class="cols">
+      <!-- ---- left column ---- -->
+      <div>
+        <div class="lab">Product / solution</div>
+        <p class="p" style="margin-bottom:12px;">KrimOS is a sovereign agent operating system for lenders.
+          <em>Karta</em> co-workers handle origination, underwriting support, servicing, hardship and
+          collections across voice, WhatsApp, SMS, email and in-app, in 50+ languages. They are composed
+          from <em>Kriya</em>, a library of 500+ credit-native actions with the compliance checks built in.
+          Before any action executes, <em>Krim-Nyāya</em> clears it against policy, fair-lending and contact
+          rules, and blocks it if it fails. <em>Kendra</em> records each action, its reasoning and its
+          outcome on one immutable ledger, which sharpens <em>Kovida</em>, the world lending model.</p>
+
+        <div class="lab">Key features</div>
+        <ul>
+          <li><b>Pre-execution validation.</b> Krim-Nyāya clears every action against policy, fair-lending and contact rules before it fires — not an audit after the fact.</li>
+          <li><b>Autonomous co-workers.</b> Karta agents run the whole lifecycle, customer-facing and back-office, as one workforce.</li>
+          <li><b>500+ credit-native actions.</b> The Kriya library, with compliance encoded in the action itself.</li>
+          <li><b>One attributed ledger.</b> Every action, its reasoning and its outcome, recorded and replayable for a regulator.</li>
+          <li><b>Kovida, the world lending model.</b> Learns the institution's own book and sharpens as it sees more.</li>
+          <li><b>Sovereign by design.</b> On-premises, hybrid, or the customer's own cloud region. No foreign API in the loop.</li>
+          <li><b>No rip, no replace.</b> Sits above the core already in place, through 40+ connector integrations.</li>
+          <li><b>Four operating modes.</b> Autonomous, oversight, copilot or human-in-the-loop, set per workflow and risk band.</li>
+        </ul>
+      </div>
+
+      <!-- ---- right column ---- -->
+      <div>
+        <div class="lab">Product</div>
+        <img class="shot" src="product-onepager.jpg" alt="The KrimOS console">
+        <div class="cap">The KrimOS console — live compliance standing across every framework the
+          institution is held to, with Kula, the natural-language interface, alongside.</div>
+
+        <div class="lab" style="margin-top:13px;">Target market</div>
+        <div class="card" style="margin-bottom:12px;">
+          <ul>
+            <li>Banks, NBFCs, microfinance institutions and digital lenders</li>
+            <li>Bought by the Chief Risk, Lending, Compliance and Operations officers, and the Head of AI who must get a pilot past the risk committee</li>
+            <li>Five encoded jurisdictions: India, United States, United Kingdom, Nigeria, Brazil</li>
+          </ul>
+          <dl class="kv" style="margin-top:9px;">
+            <dt>TAM</dt><dd>$49 Bn — global lending operations</dd>
+            <dt>SAM</dt><dd>$4.7 Bn — India</dd>
+          </dl>
+        </div>
+
+        <div class="lab">Achievements</div>
+        <ul>
+          <li><b>NVIDIA Inception · DPIIT Startup India · STPI-incubated.</b> Programme memberships and recognitions.</li>
+          <li><b>First design partner.</b> A regulated NBFC-MFI — terms substantially agreed, contract in final negotiation.</li>
+          <li><b>TRL 6</b>, validated in a relevant environment.</li>
+          <li><b>Founder track record.</b> Sixteen years in AI; previously founded Saarthi.ai (2017–2025), India's largest voice-AI platform for banks and lenders.</li>
+          <li><b>Advisory board</b> drawn from SBI Cards, Kotak Mahindra Bank, ICICI Bank and Temasek.</li>
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="rule"></div>
+    <div class="verdict">The AI your <span class="g">regulator can read.</span> Sovereign by construction, auditable by default.</div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="foot">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-lab">Contact</div>
+        <div class="foot-name">Vishwa Nath Jha</div>
+        <div class="foot-role">Founder &amp; Chief Executive Officer</div>
+      </div>
+      <div>
+        <div class="foot-mono">hello@krim.ai<br>krim.ai</div>
+        <div class="foot-cities">Bengaluru · Patna · New York</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

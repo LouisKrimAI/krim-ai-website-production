@@ -4,12 +4,29 @@
  * HomeHero — the first-load choreography, tuned to the v5 Woven Ring
  * (T_END = 8.5 s): cloud → grand spiral → temari orb → ring.
  *
- * Design (MoE synthesis, 2026-07-15): a three-line serif monument —
- * "Sovereign" / "Superintelligence" / "for Safe Automation" — vertically
- * matched to the ring's round frame. The gradient lives ONLY on the middle
+ * Design (MoE synthesis, 2026-07-15; line 3 split 2026-12-01): a four-line
+ * serif monument — "Sovereign" / "Superintelligence" / "for Safe Autonomy" —
+ * vertically matched to the ring's round frame.
+ *
+ * Owner decision 2026-12-01: the hero names lending, by scoping the shipped
+ * phrase rather than replacing it. The preposition is load-bearing. "Autonomy
+ * IN lending" = the system is autonomous, operating within lending. "Autonomy
+ * OF lending" would say the lending itself is autonomous, which is a step from
+ * "autonomous lending" — and the full autonomous lending stack is DIRECTION
+ * only (WORLD-LENDING-MODEL-THESIS §190), with credit approval and pricing
+ * still the institution's (krim-content.md:183). Do not change "in" to "of".
+ *
+ * Rejected on the way here, so nobody retries them: "for Safe Lending" and
+ * "Safe Lending Automation" (the rendered line reads "for Safe Lending", and
+ * "safe lending" is prudential language the docs bar in three places);
+ * "for Autonomous Lending" (claims autonomous underwriting); "for Safe
+ * Agentic Lending Operations" (defensible, but POSITIONING §3 is titled
+ * "own provable, not agentic", and "Lending" sat inside the phrase "Safe"
+ * governs). The gradient lives ONLY on the middle
  * word, which sits over the ring's dark hollow (white lines take the thread
  * belts above/below — that's the contrast logic). A canvas-coloured halo
- * (not grey shadow) holds the serif against the moving threads. The subline
+ * (theme-aware via --c-ground; see .hero-lift) holds the serif against the
+ * moving threads. The subline
  * hangs from a glowing mint tick — mint appears once, as a woven thread,
  * never as link-coloured text; its payoff line resolves to white via
  * luminance + weight.
@@ -17,6 +34,8 @@
  * Beats (fast one-by-one cascade, riding the DARKENING center after the orb
  * zenith so contrast climbs through every reveal): logo 4.1 s on the zenith
  * (top-left, off the hot core) → h1 lines 5.6 / 6.05 / 6.5 s → subline 7.1 s
+ * The headline and choreography are fixed; only the subline is a prop, so a
+ * comparison build can try different product copy without touching the hero.
  * → CTAs 7.7 s. Full stack home at 8.7 s, settling just as the ring resolves
  * (8.5 s) — the text arrives and the ring closes the frame together. No
  * centered logo — the brand is held by the top-left mark, pinned at the
@@ -38,7 +57,18 @@ const OUT_SOFT = [0.16, 1, 0.3, 1] as const
 const EASE_BLOOM = [0.33, 1, 0.68, 1] as const
 const DEMO_HREF = '/contact'
 
-export default function HomeHero() {
+export default function HomeHero({
+  subline = 'All-in-one agent solutions for lending services',
+  sublineDetail,
+}: {
+  /** The italic serif line under the KrimOS signature. Defaults to the live
+   *  homepage's own copy, so /(the Global and regional homepages) are
+   *  untouched; the comparison build at /home-v2 passes its own. */
+  subline?: string
+  /** Optional second, quieter line beneath it — used where the subline carries
+   *  the category and the detail carries the mechanism. */
+  sublineDetail?: string
+} = {}) {
   const reduce = useReducedMotion()
   const [settled] = useState(() => typeof window !== 'undefined' && !isFreshArrival())
   const disabled = !!reduce || settled
@@ -52,6 +82,20 @@ export default function HomeHero() {
     () => typeof window !== 'undefined' && window.scrollY > window.innerHeight * 0.5
   )
 
+  // PHONE TIMING — owner decision 2026-12-02, "fast on phones only".
+  // Measured on a production build: mobile LCP was 9,096ms (median, N=5) on /
+  // and 9,064ms on /in, because the h1 sits at opacity 0 until 5.6s and LCP
+  // ignores invisible elements. Desktop measured 224ms and keeps the full
+  // cinematic cascade. CLS was 0.0000 everywhere, so the four-line h1 is not
+  // implicated — this is purely the delay.
+  //
+  // HYDRATION: client-only initialiser, same shape as `settled` above. It must
+  // only ever feed `transition` and the logo timeout — NEVER `initial`, or the
+  // server's hidden state and the client's first render diverge (React #418).
+  const [phone] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
+  const DELAY = phone ? 0.25 : 1
+  const DUR = phone ? 0.6 : 1
+
   // Disarm the CSS failsafe as soon as we hydrate: it exists only for the
   // JS-never-ran case. If left armed it fires at 9.6s on every element —
   // forcing compositor layers up and (at ~10.5s, fill-forwards) back down,
@@ -62,9 +106,9 @@ export default function HomeHero() {
 
   useEffect(() => {
     if (logoReady) return
-    const t = setTimeout(() => setLogoReady(true), 4100)
+    const t = setTimeout(() => setLogoReady(true), 4100 * DELAY)
     return () => clearTimeout(t)
-  }, [logoReady])
+  }, [logoReady, DELAY])
 
   useEffect(() => {
     const handler = () => setScrolledPast(window.scrollY > window.innerHeight * 0.5)
@@ -88,7 +132,7 @@ export default function HomeHero() {
     animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
     transition: disabled
       ? { duration: 0 }
-      : { duration, delay, ease: EASE_BLOOM },
+      : { duration: duration * DUR, delay: delay * DELAY, ease: EASE_BLOOM },
   })
   // headline lines: slightly deeper blur + a micro-scale (0.995→1) so the big
   // serif blooms into focus with real weight — GPU/paint only, no layout
@@ -97,7 +141,7 @@ export default function HomeHero() {
     animate: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' },
     transition: disabled
       ? { duration: 0 }
-      : { duration, delay, ease: EASE_BLOOM },
+      : { duration: duration * DUR, delay: delay * DELAY, ease: EASE_BLOOM },
   })
 
   return (
@@ -112,9 +156,16 @@ export default function HomeHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: logoVisible ? 1 : 0 }}
           transition={disabled ? { duration: 0 } : { duration: 0.9, ease: OUT_SOFT }}
-          style={{ pointerEvents: logoVisible ? 'auto' : 'none' }}
         >
-          <Link href="/" aria-label="Krim — home">
+          {/* pointer events live on the LOGO, never on the row. The row is a
+              full-width fixed bar at z-45: with `auto` on it, it swallowed every
+              click along the top of the page, including the region switcher's
+              menu in the header beneath it. */}
+          <Link
+            href="/"
+            aria-label="Krim — home"
+            style={{ pointerEvents: logoVisible ? 'auto' : 'none' }}
+          >
             <KrimLogoAnimated className="h-[26px] w-auto" />
           </Link>
         </motion.div>
@@ -143,7 +194,7 @@ export default function HomeHero() {
                 the ring's dark hollow, white lines on the thread belts. */}
             <h1 className="font-serif text-[clamp(2.15rem,6.2vw,5.25rem)] leading-[1.03] tracking-[-0.025em] text-ink">
               <motion.span
-                className="hero-failsafe block [text-shadow:0_2px_40px_rgba(2,6,10,0.55),0_1px_3px_rgba(2,6,10,0.6)]"
+                className="hero-failsafe block hero-lift"
                 {...fH(5.6)}
               >
                 Sovereign
@@ -151,8 +202,15 @@ export default function HomeHero() {
               <motion.span className="hero-failsafe block text-grad-carved" {...fH(6.05)}>
                 Superintelligence
               </motion.span>
+              {/* Reverted to three lines 2026-12-07 at the owner's request.
+                  A fourth line, "in Lending", ran here from 2026-12-01; it
+                  shared this line's 6.5 delay rather than taking its own, so
+                  removing it changes the copy and nothing in the choreography.
+                  If it ever comes back, give it {...fH(6.5)} again — a fourth
+                  beat would lengthen the sequence and split the clause
+                  mid-reveal. */}
               <motion.span
-                className="hero-failsafe block [text-shadow:0_2px_40px_rgba(2,6,10,0.55),0_1px_3px_rgba(2,6,10,0.6)]"
+                className="hero-failsafe block hero-lift"
                 {...fH(6.5)}
               >
                 for Safe Autonomy
@@ -166,14 +224,29 @@ export default function HomeHero() {
             <motion.div className="hero-failsafe mt-9 flex flex-col items-center" {...f(7.1, 1.5, 10)}>
               <span
                 aria-hidden
-                className="block h-px w-12 bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_12px_0_rgba(0,255,178,0.45)]"
+                className="block h-px w-12 bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_12px_0_rgb(var(--c-mint)_/_0.45)]"
               />
               <p className="mt-6 font-serif text-[clamp(1.7rem,3vw,2.3rem)] leading-none tracking-[0.01em] text-grad-carved-green">
                 KrimOS
               </p>
-              <p className="mx-auto mt-3 max-w-[46ch] font-serif italic text-[clamp(1.15rem,2.1vw,1.5rem)] leading-[1.5] text-ink-2 [text-shadow:0_1px_18px_rgba(2,6,10,0.9)]">
-                All-in-one agent solutions for lending services
+              <p className="mx-auto mt-3 max-w-[46ch] font-serif italic text-[clamp(1.15rem,2.1vw,1.5rem)] leading-[1.5] text-ink-2 hero-lift-sub">
+                {subline}
               </p>
+              {sublineDetail && (
+                // text-balance: this optional line is unused on the homepage
+                // since the 2026-12-07 hero revert, but any caller that passes
+                // one gets a sane wrap. Measured on the line that used to sit
+                // here: unbalanced it broke at <=375 as "... co-workers, under /
+                // your control.", orphaning a preposition from its own phrase.
+                // Balanced it breaks at the comma, and it is a no-op at every
+                // width where the line fits.
+                // Safe here despite the usual balance trap (the box keeps its
+                // max-content measure while the lines render shorter) because
+                // text-align: center is inherited, so the short lines centre.
+                <p className="mx-auto mt-4 max-w-[54ch] text-balance font-sans text-body leading-relaxed text-ink-2 hero-lift-sub">
+                  {sublineDetail}
+                </p>
+              )}
             </motion.div>
 
             {/* CTAs — one action unit (tight gap binds primary + ghost) */}

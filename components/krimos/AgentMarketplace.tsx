@@ -121,11 +121,11 @@ function AgentCard({ agent }: { agent: Agent }) {
         {/* ready dot — seated on the avatar's rim */}
         <span
           aria-hidden
-          className="absolute bottom-[2px] right-[2px] h-3 w-3 rounded-full border-2 border-[rgba(9,11,16,0.95)] bg-mint shadow-[0_0_8px_rgba(0,255,178,0.7)]"
+          className="absolute bottom-[2px] right-[2px] h-3 w-3 rounded-full border-2 border-[rgb(var(--pane-rgb)_/_0.95)] bg-mint shadow-[0_0_8px_rgb(var(--c-mint)_/_0.7)]"
         />
       </span>
       <div className="mt-3.5 flex min-h-[2.75rem] w-full items-start justify-center">
-        <h4 className="font-serif text-[1.1rem] leading-snug text-ink">{agent.name}</h4>
+        <h4 className="font-serif text-display-4 text-ink">{agent.name}</h4>
       </div>
       <p className="mt-1 min-h-[2.5em] font-sans text-[13px] leading-relaxed text-ink-2">
         {agent.blurb}
@@ -140,7 +140,7 @@ function SurfaceGroup({ surface, agents }: { surface: Surface; agents: Agent[] }
   return (
     <div>
       <p
-        className={`flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.24em] ${
+        className={`flex items-center gap-2.5 font-mono text-label-micro uppercase tracking-[0.24em] ${
           cc ? 'text-cyan' : 'text-mint'
         }`}
       >
@@ -172,10 +172,10 @@ export default function AgentMarketplace() {
               role="tab"
               aria-selected={active}
               onClick={() => setSeg(s.key)}
-              className={`min-h-[44px] rounded-full border px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.16em] outline-none transition-all duration-fast focus-visible:!outline-none focus-visible:ring-2 focus-visible:ring-mint/70 ${
+              className={`min-h-[44px] rounded-full border px-4 py-2 font-mono text-label-micro uppercase tracking-[0.16em] outline-none transition-all duration-fast focus-visible:!outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus)] ${
                 active
-                  ? 'border-mint/60 bg-mint/[0.10] text-mint shadow-[0_0_20px_-6px_rgba(0,255,178,0.5)]'
-                  : 'border-white/12 bg-white/[0.02] text-ink-2 hover:border-mint/35 hover:text-ink'
+                  ? 'border-mint/60 bg-mint/[0.10] text-mint shadow-[0_0_20px_-6px_rgb(var(--c-mint)_/_0.5)]'
+                  : 'border-ink/12 bg-ink/[0.02] text-ink-2 hover:border-mint/35 hover:text-ink'
               }`}
             >
               {s.chip}
@@ -192,9 +192,9 @@ export default function AgentMarketplace() {
           return (
             <section key={stage.key} aria-label={stage.label}>
               {/* stage header — a directory band: hairline, name left, its one-liner right */}
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-ink/10 pt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="font-serif text-[1.5rem] leading-tight text-ink">{stage.label}</h3>
+                  <h3 className="font-serif text-display-4 text-ink">{stage.label}</h3>
                   <p className="font-sans text-[14px] text-ink-2">{stage.desc}</p>
                 </div>
               </div>
@@ -210,8 +210,8 @@ export default function AgentMarketplace() {
       {/* compose your own — the floor is open-ended by design */}
       <a
         href="#agent-studio"
-        className="glass lume group mt-16 flex flex-col items-center gap-5 p-7 outline-none focus-visible:border-mint sm:flex-row sm:gap-7 md:px-9"
-        style={{ borderColor: 'rgba(0,255,178,0.35)' }}
+        className="glass lume group mt-16 flex flex-col items-center gap-5 p-7 outline-none focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-[color:var(--focus)] sm:flex-row sm:gap-7 md:px-9"
+        style={{ borderColor: 'rgb(var(--c-mint) / 0.35)' }}
       >
         <span
           aria-hidden
@@ -220,7 +220,7 @@ export default function AgentMarketplace() {
           +
         </span>
         <span className="text-center sm:text-left">
-          <span className="block font-serif text-[1.35rem] leading-tight text-ink">
+          <span className="block font-serif text-display-4 text-ink">
             The specialist you need isn&rsquo;t here? <span className="text-mint">Compose it.</span>
           </span>
           <span className="mt-1.5 block font-sans text-body text-ink-2">
@@ -229,7 +229,7 @@ export default function AgentMarketplace() {
         </span>
         <span
           aria-hidden
-          className="ml-auto hidden font-serif text-[1.4rem] text-mint transition-transform duration-fast group-hover:translate-x-1 sm:block"
+          className="ml-auto hidden font-serif text-display-4 text-mint transition-transform duration-fast group-hover:translate-x-1 sm:block"
         >
           →
         </span>

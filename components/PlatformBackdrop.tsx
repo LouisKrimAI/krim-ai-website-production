@@ -344,7 +344,7 @@ export default function PlatformBackdrop() {
       {/* edge feather — fades the artwork's rectangle into the page black on every side */}
       <div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(70% 72% at 50% 47%, transparent 40%, #09090C 90%)' }}
+        style={{ background: 'radial-gradient(70% 72% at 50% 47%, transparent 40%, rgb(var(--c-bg)) 90%)' }}
       />
 
       {/* vertical scrim — keeps the nav, hero and footer legible over the artwork */}
@@ -352,7 +352,7 @@ export default function PlatformBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(9,9,12,0.74) 0%, rgba(9,9,12,0.3) 22%, rgba(9,9,12,0.3) 60%, rgba(9,9,12,0.8) 100%)',
+            'linear-gradient(180deg, rgb(var(--c-bg) / 0.74) 0%, rgb(var(--c-bg) / 0.3) 22%, rgb(var(--c-bg) / 0.3) 60%, rgb(var(--c-bg) / 0.8) 100%)',
         }}
       />
     </div>

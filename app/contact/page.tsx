@@ -46,13 +46,13 @@ export default function ContactPage() {
         {/* ---- 1 · Hero ---- */}
         <Section className="!pt-24 !pb-24 min-h-[85vh] flex items-center [&>div]:w-full">
           <div className="mx-auto max-w-[820px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow>Contact</Eyebrow>
               <h1 className="mt-5 font-serif text-display-hero text-ink">
                 See it <span className="text-grad-carved">run</span>.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[44ch] font-sans text-body-lg text-ink-2">
                 Tell us where you are. We&rsquo;ll <span className="text-mint">come prepared</span>.
               </p>
@@ -64,7 +64,7 @@ export default function ContactPage() {
         <Section hairline>
           <div className="mx-auto max-w-[760px]">
             <ContactFormSection />
-            <Reveal delay={0.16}>
+            <Reveal delay={0.16} ground>
               <p className="mt-8 text-center font-sans text-[15px] text-ink-3">Prefer email or phone?</p>
               <p className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center font-sans text-[clamp(17px,2vw,20px)] text-ink">
                 <a href="mailto:sales@krim.ai" className="underline-offset-4 transition-colors hover:text-mint hover:underline">

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Krim — RBI Model Risk Rules, LinkedIn Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 1080px 1080px; margin: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #000; }
+
+  :root {
+    --bg: #0B0D12;
+    --ink: #F4F5F7;
+    --ink2: #B9BEC9;
+    --ink3: #7E8492;
+    --mint: #00FFB2;
+    --cyan: #39D6FF;
+    --gold: #C8A14A;
+    --hair: rgba(255,255,255,0.10);
+  }
+
+  .slide {
+    width: 1080px; height: 1080px;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    page-break-after: always;
+    display: flex; flex-direction: column;
+    padding: 84px 92px 74px;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ambient glow */
+  .glow { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(90% 60% at 18% 0%, rgba(57,214,255,0.07) 0%, transparent 55%),
+                radial-gradient(80% 55% at 85% 100%, rgba(0,255,178,0.05) 0%, transparent 55%); }
+
+  /* image slides */
+  .bgimg { position: absolute; inset: 0; }
+  .bgimg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  .bgimg .scrim { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,13,18,0.55) 0%, rgba(11,13,18,0.35) 40%, rgba(11,13,18,0.96) 82%); }
+
+  .content { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
+
+  /* chrome */
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .topbar img { height: 30px; width: auto; display: block; opacity: 0.95; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink3); }
+  .kicker b { color: var(--mint); font-weight: 500; }
+
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+  .dots { display: flex; gap: 10px; }
+  .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+  .dots span.on { background: var(--mint); }
+  .swipe { font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.18em;
+    color: var(--ink3); text-transform: uppercase; }
+  .swipe b { color: var(--ink); font-weight: 500; }
+
+  /* type */
+  h1 { font-family: 'Playfair Display', serif; font-weight: 600; letter-spacing: -0.01em; }
+  .h-hero  { font-size: 96px; line-height: 1.06; max-width: 850px; }
+  .h-big   { font-size: 84px; line-height: 1.08; max-width: 850px; }
+  .h-med   { font-size: 72px; line-height: 1.1;  max-width: 860px; }
+  .accent-mint { color: var(--mint); }
+  .accent-cyan { color: var(--cyan); }
+
+  .sub  { font-size: 33px; line-height: 1.5; color: var(--ink2); max-width: 800px; }
+  .body { font-size: 34px; line-height: 1.52; color: var(--ink2); max-width: 820px; }
+  .body strong, .sub strong { color: var(--ink); font-weight: 600; }
+
+  .verdict { display: flex; align-items: flex-start; gap: 22px; }
+  .verdict .bar { width: 5px; border-radius: 3px; background: var(--mint); align-self: stretch; flex: none; }
+  .verdict p { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.28; color: var(--ink); max-width: 780px; }
+
+  .bignum { font-family: 'Playfair Display', serif; font-size: 150px; line-height: 1; color: var(--ink);
+    letter-spacing: -0.02em; }
+  .bignum .accent { color: var(--cyan); }
+
+  /* list slides */
+  .rows { display: flex; flex-direction: column; }
+  .row { display: flex; align-items: baseline; gap: 30px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+  .row:last-child { border-bottom: none; }
+  .row .n { font-family: 'JetBrains Mono', monospace; font-size: 24px; color: var(--mint); flex: none; width: 44px; }
+  .row .t { font-size: 33px; line-height: 1.35; color: var(--ink); font-weight: 500; }
+
+  .chiprow { display: flex; align-items: baseline; gap: 28px; padding: 25px 0; border-bottom: 1px solid var(--hair); }
+  .chiprow:last-child { border-bottom: none; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 21px; letter-spacing: 0.14em; flex: none;
+    width: 128px; color: var(--ink2); }
+  .chip.in { color: var(--mint); }
+  .chiprow .t { font-size: 31px; line-height: 1.4; color: var(--ink2); }
+  .chiprow .t strong { color: var(--ink); font-weight: 600; }
+
+  svg text { font-family: 'Inter', sans-serif; }
+  svg .mono { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────────── 1 · HOOK ───────────────────────── -->
+<div class="slide">
+  <div class="bgimg"><img src="../../public/images/cinematic/regulatory-clock.webp" alt=""><div class="scrim"></div></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">2-minute brief</div>
+    </div>
+    <div style="margin-top:auto;">
+      <h1 class="h-hero">India is writing the <span class="accent-mint">rulebook</span> for AI in lending.</h1>
+      <p class="sub" style="margin-top:38px;">RBI&rsquo;s draft model-risk rules: what they say, what we suggested, and how the world compares.</p>
+    </div>
+    <div class="foot" style="margin-top:64px;">
+      <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">swipe <b>&rarr;</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 2 · WHAT HAPPENED ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">what happened</div>
+    </div>
+    <div style="margin-top:150px;">
+      <div class="bignum">24 June <span class="accent">2026</span></div>
+      <p class="body" style="margin-top:52px;">RBI published draft rules for how lenders manage the models they rely on &mdash; <strong>including AI</strong>. Banks, NBFCs, co-operatives, even the credit bureaus. Nearly everyone who touches lending.</p>
+      <p class="sub" style="margin-top:40px; color:var(--ink3);">Public comments closed 24 July. We filed ours.</p>
+    </div>
+    <div class="foot">
+      <div class="dots"><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 3 · THE BEST IDEA ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">the draft&rsquo;s best idea</div>
+    </div>
+    <div style="margin-top:130px;">
+      <h1 class="h-big">You own the risk of <span class="accent-mint">every model</span> you use.</h1>
+      <p class="body" style="margin-top:48px;">Built it, bought it, rented it &mdash; doesn&rsquo;t matter. If a model harms a customer, <strong>&ldquo;the vendor said it was fine&rdquo; is not a defence.</strong></p>
+    </div>
+    <div class="verdict" style="margin-top:70px;">
+      <div class="bar"></div>
+      <p>We told RBI: keep this exactly as it is.</p>
+    </div>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 4 · THE CATCH ───────────────────────── -->
+<div class="slide">
+  <div class="bgimg"><img src="../../public/images/harness/harness-core.png" alt="" style="object-position:50% 30%;"><div class="scrim"></div></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker" style="color:var(--gold);">the catch</div>
+    </div>
+    <div style="margin-top:auto;">
+      <h1 class="h-big">The most-used model in lending <span class="accent-cyan">can&rsquo;t be opened</span>.</h1>
+      <p class="body" style="margin-top:44px;">Every lender relies on the credit bureau score. Its inner workings aren&rsquo;t disclosable to any of them. <strong>No contract changes that.</strong></p>
+    </div>
+    <div class="foot" style="margin-top:56px;">
+      <div class="dots"><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 5 · DAY ONE ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">read strictly&hellip;</div>
+    </div>
+    <div style="margin-top:150px;">
+      <h1 class="h-big">On day one, nearly every lender in India would be <span style="color:var(--gold);">in breach</span>.</h1>
+      <p class="body" style="margin-top:44px;">Not because anyone did anything wrong. Because the rule, as written, cannot be followed.</p>
+    </div>
+    <div class="verdict" style="margin-top:70px;">
+      <div class="bar"></div>
+      <p>A rule nobody can follow teaches everyone the rules are decorative.</p>
+    </div>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 6 · OUR FIX (diagram) ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker"><b>our fix</b></div>
+    </div>
+    <h1 class="h-med" style="margin-top:64px;">Test the <span class="accent-mint">outcomes</span>, not the internals.</h1>
+
+    <svg viewBox="0 0 900 400" style="width:900px; height:400px; margin:36px 0 0;">
+      <!-- sealed model -->
+      <circle cx="450" cy="200" r="108" fill="rgba(57,214,255,0.05)" stroke="rgba(57,214,255,0.5)" stroke-width="2"/>
+      <circle cx="450" cy="200" r="70" fill="rgba(11,13,18,0.9)" stroke="rgba(57,214,255,0.25)" stroke-width="1.5"/>
+      <text x="450" y="193" text-anchor="middle" fill="#B9BEC9" font-size="24" font-weight="500">the</text>
+      <text x="450" y="222" text-anchor="middle" fill="#B9BEC9" font-size="24" font-weight="500">score</text>
+
+      <!-- blocked attempt to open -->
+      <line x1="105" y1="200" x2="315" y2="200" stroke="#C8A14A" stroke-width="2.5" stroke-dasharray="7 8"/>
+      <line x1="322" y1="182" x2="346" y2="218" stroke="#C8A14A" stroke-width="3" stroke-linecap="round"/>
+      <line x1="346" y1="182" x2="322" y2="218" stroke="#C8A14A" stroke-width="3" stroke-linecap="round"/>
+      <text x="105" y="156" fill="#C8A14A" font-size="23" class="mono" letter-spacing="2">OPEN IT</text>
+      <text x="105" y="245" fill="#7E8492" font-size="21">not possible &mdash; for anyone</text>
+
+      <!-- outcome test arc -->
+      <path d="M 240 330 Q 450 415 660 330" fill="none" stroke="#00FFB2" stroke-width="2.5"/>
+      <path d="M 646 322 L 664 329 L 652 344" fill="none" stroke="#00FFB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="450" y="392" text-anchor="middle" fill="#00FFB2" font-size="23" class="mono" letter-spacing="2">RUN YOUR OWN LOAN BOOK THROUGH IT</text>
+
+      <!-- results -->
+      <line x1="585" y1="200" x2="795" y2="200" stroke="#00FFB2" stroke-width="2.5"/>
+      <path d="M 782 191 L 798 200 L 782 209" fill="none" stroke="#00FFB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="795" y="156" text-anchor="end" fill="#00FFB2" font-size="23" class="mono" letter-spacing="2">MEASURE RESULTS</text>
+      <text x="795" y="245" text-anchor="end" fill="#7E8492" font-size="21">possible today</text>
+    </svg>
+
+    <p class="body" style="margin-top:34px; font-size:31px;">RBI regulates the bureaus too &mdash; so it can make this happen <strong>inside the same rulebook</strong>. No secrets revealed.</p>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 7 · THE LADDER (diagram) ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">a shared vocabulary</div>
+    </div>
+    <h1 class="h-med" style="margin-top:56px;">How much can the AI do <span class="accent-cyan">on its own?</span></h1>
+
+    <svg viewBox="0 0 900 470" style="width:900px; height:470px; margin:40px 0 0;">
+      <!-- rungs: x steps up left→right -->
+      <g font-size="24">
+        <!-- A0 -->
+        <rect x="0"   y="380" width="150" height="66" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)"/>
+        <text x="20" y="408" fill="#7E8492" class="mono" font-size="20">A0</text>
+        <text x="20" y="434" fill="#F4F5F7" font-weight="600">It shows</text>
+        <!-- A1 -->
+        <rect x="180" y="300" width="150" height="66" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+        <text x="200" y="328" fill="#7E8492" class="mono" font-size="20">A1</text>
+        <text x="200" y="354" fill="#F4F5F7" font-weight="600">It advises</text>
+        <!-- A2 -->
+        <rect x="360" y="220" width="180" height="66" rx="10" fill="rgba(57,214,255,0.06)" stroke="rgba(57,214,255,0.35)"/>
+        <text x="380" y="248" fill="#39D6FF" class="mono" font-size="20">A2</text>
+        <text x="380" y="274" fill="#F4F5F7" font-weight="600">It proposes</text>
+        <!-- A3 -->
+        <rect x="570" y="140" width="200" height="66" rx="10" fill="rgba(57,214,255,0.08)" stroke="rgba(57,214,255,0.5)"/>
+        <text x="590" y="168" fill="#39D6FF" class="mono" font-size="20">A3</text>
+        <text x="590" y="194" fill="#F4F5F7" font-weight="600">It acts &mdash; you can veto</text>
+        <!-- A4 -->
+        <rect x="700" y="40" width="200" height="66" rx="10" fill="rgba(0,255,178,0.07)" stroke="rgba(0,255,178,0.55)"/>
+        <text x="720" y="68" fill="#00FFB2" class="mono" font-size="20">A4</text>
+        <text x="720" y="94" fill="#F4F5F7" font-weight="600">It acts alone</text>
+      </g>
+      <!-- sub labels -->
+      <g font-size="20" fill="#7E8492">
+        <text x="20"  y="470">a human decides</text>
+        <text x="200" y="390">a human decides</text>
+        <text x="380" y="310">a human approves each step</text>
+        <text x="590" y="230">review within a window</text>
+        <text x="720" y="130">review afterwards</text>
+      </g>
+      <!-- rising line -->
+      <path d="M 75 372 L 255 292 L 450 212 L 670 132 L 800 112" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-dasharray="2 7"/>
+    </svg>
+
+    <p class="body" style="margin-top:36px; font-size:31px;">The draft prices autonomy as risk. We offered this ladder &mdash; <strong>stricter duties as you climb.</strong></p>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 8 · FIVE ASKS ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">what we asked for</div>
+    </div>
+    <h1 class="h-med" style="margin-top:40px;">Five asks. <span class="accent-mint">One aim:</span> rules that work in practice.</h1>
+    <div class="rows" style="margin-top:48px;">
+      <div class="row"><div class="n">01</div><div class="t">Make validation possible for every lender, not just the largest</div></div>
+      <div class="row"><div class="n">02</div><div class="t">Say exactly what the record of a decision must keep</div></div>
+      <div class="row"><div class="n">03</div><div class="t">Check irreversible actions before they happen, not after</div></div>
+      <div class="row"><div class="n">04</div><div class="t">A lighter lane for tools that can&rsquo;t cause real harm</div></div>
+      <div class="row"><div class="n">05</div><div class="t">Publish the full timetable, so boards can fund the work once</div></div>
+    </div>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 9 · THE WORLD ───────────────────────── -->
+<div class="slide">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">how the world compares</div>
+    </div>
+    <div class="rows" style="margin-top:52px;">
+      <div class="chiprow"><div class="chip">US</div><div class="t">Rewrote its rules in April &mdash; and put <strong>AI agents outside them</strong>.</div></div>
+      <div class="chiprow"><div class="chip">UK</div><div class="t">One rulebook for every model. <strong>Nothing AI-specific.</strong></div></div>
+      <div class="chiprow"><div class="chip">EU</div><div class="t">High-risk AI duties for credit <strong>delayed to December 2027</strong>.</div></div>
+      <div class="chiprow"><div class="chip in">INDIA</div><div class="t"><strong>Pricing AI autonomy as risk.</strong> First major framework to do it.</div></div>
+    </div>
+    <div class="verdict" style="margin-top:44px;">
+      <div class="bar"></div>
+      <p style="font-size:38px; max-width:860px;">India isn&rsquo;t catching up with the world. On this, the world will be catching up with India.</p>
+    </div>
+    <div class="foot">
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span></div>
+      <div class="swipe">&rarr;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── 10 · CLOSE ───────────────────────── -->
+<div class="slide">
+  <div class="bgimg"><img src="../../public/images/harness/harness-gate.png" alt="" style="opacity:0.4;"><div class="scrim"></div></div>
+  <div class="content">
+    <div class="topbar">
+      <img src="../../public/brand/logo/KRIM-horizontal-white.svg" alt="Krim">
+      <div class="kicker">why we care</div>
+    </div>
+    <div style="margin-top:auto;">
+      <p class="body" style="font-size:37px; max-width:860px;">Krim builds AI co-workers for lending. Every action they propose is <strong>checked against policy before it executes</strong>.</p>
+      <p class="sub" style="margin-top:36px; color:var(--ink3);">One of our five asks touches what we sell. We said so in the filing &mdash; on the page where we made it.</p>
+      <div class="verdict" style="margin-top:56px;">
+        <div class="bar"></div>
+        <p>Our full response is public.<br><span style="color:var(--mint);">krim.ai</span></p>
+      </div>
+    </div>
+    <div class="foot" style="margin-top:60px;">
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span></div>
+      <div class="swipe" style="color:var(--ink2);">thanks for reading</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

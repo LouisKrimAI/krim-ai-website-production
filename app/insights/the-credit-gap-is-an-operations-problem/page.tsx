@@ -14,7 +14,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-credit-gap-is-an-operations-problem')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Billions stay underserved partly because operating lending compliantly costs so much, not only because risk is hard to price. Lower that cost and the market grows.",
+})
 
 export default function Page() {
   return (
@@ -30,7 +33,7 @@ export default function Page() {
         { label: 'CFPB: Who are the credit invisibles? (2015)', href: 'https://www.consumerfinance.gov/data-research/research-reports/who-are-credit-invisibles/' },
       ]}
       cta={{
-        heading: 'Make safe operations the affordable ones.',
+        heading: 'Make compliant operations the affordable ones.',
         body: 'KrimOS runs the operations around lending (communications, servicing, collections), validated before they act, so more borrowers can be reached without bending the rules or the budget.',
         href: '/lending',
         label: 'See it in lending',
@@ -56,7 +59,7 @@ export default function Page() {
           knowable. Something else is in the way.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The cost that never makes the headline
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -66,12 +69,12 @@ export default function Page() {
           that differ by product, channel and jurisdiction. For small-ticket and thin-file
           lending, that operational load barely shrinks while the revenue per account does. The
           economics break not because the borrower is too risky to price, but because the
-          borrower is too <span className="text-ink">expensive to serve safely</span>.
+          borrower is too <span className="text-ink">expensive to serve compliantly</span>.
         </p>
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               A borrower can be creditworthy and still go unserved, because the cost of running
               the loan compliantly is larger than the loan.
             </p>
@@ -79,27 +82,26 @@ export default function Page() {
         </Reveal>
 
         <p className="mt-5 font-sans text-body text-ink-2">
-          And the cost is not only labour. It is risk. As covered elsewhere in this series, a
-          single mishandled communication carries real statutory exposure. Every cheap way
-          to operate at scale tends to be the unsafe way, and every safe way tends to be the
-          expensive, manual one. That trade-off is the quiet reason the frontier of who gets
+          And the cost is not only labour. It is risk. A single mishandled communication
+          carries real statutory exposure, and every cheap way to operate at scale tends to cut
+          a corner, while every compliant way tends to be the expensive, manual one. That trade-off is the quiet reason the frontier of who gets
           served sits where it does.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
-          Lower the cost of safe, and the frontier moves
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
+          Lower the cost of compliance, and the frontier moves
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
           This reframes the problem in a useful way. If the binding constraint on inclusion is
           the cost and risk of <span className="text-ink">operating</span> a loan, not pricing
-          it, then the highest-leverage move is to make safe operations cheap. Drive down the
+          it, then the move that matters most is to make compliant operations cheap. Drive down the
           marginal cost of a compliant communication, a serviced account, a hardship
           conversation, and the math on the underserved shifts.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          That is the leverage: when compliant operation stops being the expensive option,
+          That is the shift: when compliant operation stops being the expensive option,
           accounts that never penciled out start to, not by taking on risk the institution
-          wouldn’t, but by <span className="text-mint">making the safe way the affordable
+          wouldn’t, but by <span className="text-mint">making the compliant way the affordable
           way</span>. It is the same reason we are building toward the whole stack, origination
           and a safe AI underwriter included, so the system that makes operations cheap can also
           widen who is reachable in the first place. The credit gap was never only about who

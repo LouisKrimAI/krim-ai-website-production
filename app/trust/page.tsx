@@ -6,6 +6,7 @@
  */
 
 import type { Metadata } from 'next'
+import { regionAlternates } from '@/lib/regions'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import TrustBody from '@/components/trust/TrustBody'
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
   title: 'Trust',
   description:
     'Sovereign by construction: KrimOS runs inside your perimeter, with customer-held keys and a sealed audit trail. US, UK, India, Nigeria and Brazil rules encoded.',
-  alternates: { canonical: 'https://www.krim.ai/trust' },
+  alternates: { canonical: 'https://www.krim.ai/trust', languages: regionAlternates('/trust') },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Trust — sovereignty, security & deployment',
     description:
-      'KrimOS is sovereign by construction: the full stack runs inside your perimeter, on-prem by default, with end-to-end encryption, granular RBAC, customer-held keys and an immutable, cryptographically sealed audit trail. US, UK, India, Nigeria and Brazil frameworks are encoded in the runtime and validated before every action.',
+      'KrimOS is sovereign by construction: the full stack runs inside your perimeter, on-prem by default, with end-to-end encryption, role-based access across 57 permission modules, quorum approval on privileged change, customer-held keys and an immutable, cryptographically sealed audit trail. US, UK, India, Nigeria and Brazil frameworks are encoded in the runtime and validated before every action.',
     url: 'https://www.krim.ai/trust',
   },
 }

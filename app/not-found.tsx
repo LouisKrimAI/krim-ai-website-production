@@ -22,13 +22,13 @@ export default function NotFound() {
       <main className="relative z-10">
         <Section className="flex min-h-[60vh] items-center">
           <div className="mx-auto max-w-[640px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow tone="dim">404</Eyebrow>
               <h1 className="mt-5 font-serif text-display-1 text-ink">
                 Nothing here cleared the gate.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-6 max-w-[48ch] font-sans text-body-lg text-ink-2">
                 This page moved, retired, or never existed. Everything that does run on KrimOS
                 leaves a trail. This just isn&rsquo;t one of them.

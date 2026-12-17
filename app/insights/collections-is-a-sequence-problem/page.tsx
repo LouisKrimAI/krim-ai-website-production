@@ -16,7 +16,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('collections-is-a-sequence-problem')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Cure comes from a sequence: which contact, when, on which channel, whether to restructure. Every step is bounded by law, which is why validation pays here.",
+})
 
 export default function Page() {
   return (
@@ -35,7 +38,7 @@ export default function Page() {
         { label: 'Manatt: Capital One $75.5M TCPA settlement', href: 'https://www.manatt.com/insights/newsletters/tcpa-connect/capital-one-sets-record-with-$75m-tcpa-deal' },
       ]}
       cta={{
-        heading: 'The safe way to run the sequence.',
+        heading: 'Run the sequence, touch by touch.',
         body: 'KrimOS composes collections work from validated primitives, checks every contact against law, policy and consent before it goes out, and records what happened next.',
         href: '/lending',
         label: 'See it in lending',
@@ -58,7 +61,7 @@ export default function Page() {
           path.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Every step in the path is bounded by law
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -82,15 +85,15 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               In collections, the unit of automation is the sequence. The unit of liability is the
               individual touch.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
-          Why this is where safe automation pays first
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
+          Why this is where validated automation pays first
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
           Collections has a property that most of the lending lifecycle lacks, and it is enormously
@@ -106,7 +109,7 @@ export default function Page() {
           2029.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           What the system has to be able to do
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">

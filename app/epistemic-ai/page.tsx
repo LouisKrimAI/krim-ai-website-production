@@ -23,13 +23,13 @@ import { Section, Eyebrow, GlassCard, CTA } from '@/components/ui'
 export const metadata: Metadata = {
   title: 'Epistemic AI',
   description:
-    'Epistemic AI is the category Krim defines: AI whose every action is validated before it fires, and whose reasoning an auditor can read end to end. Distinct from autonomous AI (which implies no human) and safe AI (which is defensive and does not run the operation).',
+    'Epistemic AI is the category Krim defines: AI whose every action is validated before it fires, and whose reasoning an auditor can read end to end.',
   alternates: { canonical: 'https://www.krim.ai/epistemic-ai' },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Epistemic AI',
     description:
-      'Epistemic AI is the category Krim defines: AI whose every action is validated before it fires, and whose reasoning an auditor can read end to end. Distinct from autonomous AI (which implies no human) and safe AI (which is defensive and does not run the operation).',
+      'Epistemic AI is the category Krim defines: AI whose every action is validated before it fires, and whose reasoning an auditor can read end to end.',
     url: 'https://www.krim.ai/epistemic-ai',
   },
 }
@@ -53,15 +53,15 @@ const FAQ = [
   },
   {
     q: 'How is it different from autonomous AI and safe AI?',
-    a: 'Autonomous AI implies no human in the loop, which regulators reject. Safe AI is defensive: it constrains a model but does not run the operation. Epistemic AI does the work and stays accountable for every action it takes.',
+    a: 'Autonomous AI implies no human in the loop, which regulators reject. Safe AI is defensive: it constrains a model but does not run the operation. Epistemic AI does the work and stays accountable for every action, with the reasoning attached.',
   },
   {
-    q: 'How does Epistemic AI stay compliant in regulated work?',
+    q: 'How does KrimOS stay compliant in lending?',
     a: 'Validation is pre-execution, not post-audit. Every proposed action passes the Krim-Nyāya gate of 33 validators (pass, amber or fail) before it executes, so an action the gate rejects never fires. Violations are prevented at the gate rather than caught afterward.',
   },
   {
     q: 'What is Krim-Nyāya?',
-    a: 'Krim-Nyāya is the KrimOS validation runtime: 33 validators derived from Mithila’s Navya-Nyāya formal logic, across three families. Pramāṇa asks whether the premise is verifiable, Doṣa whether it matches a known failure mode, and Yogyatā whether it is fit for action (right time, place, agent, recipient, instrument, manner and purpose).',
+    a: 'Krim-Nyāya is the KrimOS validation runtime: 33 validators derived from Mithila’s Navya-Nyāya formal logic, across three families. Pramāṇa asks whether the premise is verifiable, Doṣa whether it matches a known failure mode, and Yogyatā whether it is fit to act on.',
   },
 ]
 
@@ -170,17 +170,16 @@ export default function EpistemicAIPage() {
         {/* ---- 1 · Hero — the answer, quotable and self-contained ---- */}
         <Section className="!pt-24">
           <div className="mx-auto max-w-[860px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow>Epistemic AI</Eyebrow>
               <h1 className="mt-5 font-serif text-display-hero text-ink">
                 The AI your regulator can <span className="text-grad-carved">read</span>.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[52ch] font-sans text-body-lg text-ink-2">
                 <span className="text-ink">AI that can justify every action before it takes it, and
-                read its own reasoning back to you.</span> Not a model that talks; a system that can
-                answer for what it did.
+                read its own reasoning back to you.</span>
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -196,10 +195,10 @@ export default function EpistemicAIPage() {
 
         {/* ---- 2 · The two neighbours it is defined against ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>Why a new name</Eyebrow>
             <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
-              The two AIs everyone already named miss the regulated case.
+              Regulated lending needs a third kind of AI.
             </h2>
             <p className="mt-6 max-w-[62ch] font-sans text-body-lg text-ink-2">
               The market sells two postures, and regulated work can use neither as it stands.
@@ -211,7 +210,7 @@ export default function EpistemicAIPage() {
               <Reveal key={n.name} delay={i * 0.1}>
                 <div className="glass lume h-full p-7 md:p-8">
                   <span aria-hidden className="block h-[3px] w-12 rounded-full bg-cyan/70" />
-                  <h3 className="mt-6 font-serif text-[1.4rem] leading-tight text-ink">{n.name}</h3>
+                  <h3 className="mt-6 font-serif text-display-4 text-ink">{n.name}</h3>
                   <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-ink-3">
                     {n.claim}
                   </p>
@@ -220,10 +219,10 @@ export default function EpistemicAIPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.15}>
-            <p className="mx-auto mt-12 max-w-[44ch] text-center font-serif text-display-2 italic leading-snug text-ink [text-shadow:0_2px_28px_rgba(4,6,12,0.9),0_1px_3px_rgba(4,6,12,0.7)]">
-              The AI that wins regulated work isn’t the one that acts alone, or the one that only
-              defends. It’s the one that can <span className="not-italic text-mint">show its work</span>.
+          <Reveal delay={0.15} ground>
+            <p className="mx-auto mt-12 max-w-[44ch] text-center font-serif text-display-2 italic leading-snug text-ink [text-shadow:0_2px_28px_rgb(var(--pane-rgb)_/_0.9),0_1px_3px_rgb(var(--pane-rgb)_/_0.7)]">
+              Regulated work goes to the AI that can{' '}
+              <span className="not-italic text-mint">show its work</span>.
             </p>
           </Reveal>
         </Section>
@@ -231,7 +230,7 @@ export default function EpistemicAIPage() {
         {/* ---- 3 · The ceiling post-hoc AI hits ---- */}
         <Section hairline>
           <div className="grid items-center gap-12 md:grid-cols-[1fr_1fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow tone="gold">The ceiling</Eyebrow>
                 <h2 className="mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
@@ -252,7 +251,7 @@ export default function EpistemicAIPage() {
                   An explanation after the fact is a confession. Epistemic AI is built to clear the
                   action <span className="text-mint">before</span> it fires.
                 </p>
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mint">
+                <p className="mt-6 font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
                   Pre-execution, not post-audit
                 </p>
               </GlassCard>
@@ -262,7 +261,7 @@ export default function EpistemicAIPage() {
 
         {/* ---- 4 · The two tests / one epistemology ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>What makes it epistemic</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
               To know, a system must justify what it believes, and change it when it’s wrong.
@@ -282,21 +281,21 @@ export default function EpistemicAIPage() {
                     className={`block h-[3px] w-12 rounded-full ${t.tint === 'mint' ? 'bg-mint/70' : 'bg-cyan/70'}`}
                   />
                   <p
-                    className={`mt-6 font-mono text-[11px] uppercase tracking-[0.18em] ${t.tint === 'mint' ? 'text-mint' : 'text-cyan'}`}
+                    className={`mt-6 font-mono text-label-micro uppercase tracking-[0.18em] ${t.tint === 'mint' ? 'text-mint' : 'text-cyan'}`}
                   >
                     {t.eyebrow}
                   </p>
-                  <h3 className="mt-3 font-serif text-[1.45rem] leading-tight text-ink">{t.title}</h3>
+                  <h3 className="mt-3 font-serif text-display-4 text-ink">{t.title}</h3>
                   <p className="mt-4 font-sans text-body text-ink-2">{t.body}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.18}>
+          <Reveal delay={0.18} ground>
             {/* the section's closing chord — a pull-quote must carry display
                 weight and hold against the imagery behind it, never float as
                 body-size dim italic */}
-            <p className="mx-auto mt-12 max-w-[40ch] text-center font-serif text-display-2 italic leading-snug text-ink [text-shadow:0_2px_28px_rgba(4,6,12,0.9),0_1px_3px_rgba(4,6,12,0.7)]">
+            <p className="mx-auto mt-12 max-w-[40ch] text-center font-serif text-display-2 italic leading-snug text-ink [text-shadow:0_2px_28px_rgb(var(--pane-rgb)_/_0.9),0_1px_3px_rgb(var(--pane-rgb)_/_0.7)]">
               Validation is how it <span className="text-mint">justifies</span>. Learning is how it{' '}
               <span className="text-cyan">revises</span>. Together, they are one epistemology.
             </p>
@@ -305,7 +304,7 @@ export default function EpistemicAIPage() {
 
         {/* ---- 5 · The lineage — alternating story: history → words → questions → relevance ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>The lineage</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
               The logic of valid knowledge, refined over centuries.
@@ -324,7 +323,7 @@ export default function EpistemicAIPage() {
               const flip = i % 2 === 1
               return (
                 <div key={row.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-                  <Reveal>
+                  <Reveal ground>
                     <div className={flip ? 'md:order-2' : ''}>
                       <Eyebrow tone={row.tint}>{row.kicker}</Eyebrow>
                       <h3 className="mt-4 max-w-[20ch] font-serif text-display-3 leading-tight text-ink">
@@ -341,7 +340,7 @@ export default function EpistemicAIPage() {
                             {row.terms.map(([name, say, mean]) => (
                               <li key={name} className="py-4 first:pt-0 last:pb-0">
                                 <div className="flex items-baseline justify-between gap-4">
-                                  <span className="font-serif text-[1.35rem] leading-none text-ink">{name}</span>
+                                  <span className="font-serif text-display-4 leading-none text-ink">{name}</span>
                                   <span className="font-mono text-[11px] tracking-[0.04em] text-ink-3">{say}</span>
                                 </div>
                                 <p className="mt-2 font-sans text-[14px] leading-relaxed text-ink-2">{mean}</p>
@@ -352,7 +351,7 @@ export default function EpistemicAIPage() {
                       ) : (
                         <GlassCard accent className="p-8 md:p-10">
                           <p
-                            className={`font-mono text-[11px] uppercase tracking-[0.18em] ${row.tint === 'mint' ? 'text-mint' : 'text-cyan'}`}
+                            className={`font-mono text-label-micro uppercase tracking-[0.18em] ${row.tint === 'mint' ? 'text-mint' : 'text-cyan'}`}
                           >
                             {row.aside!.label}
                           </p>
@@ -372,7 +371,7 @@ export default function EpistemicAIPage() {
         {/* ---- 6 · In practice ---- */}
         <Section hairline>
           <div className="grid items-center gap-12 md:grid-cols-[1fr_1fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow>In practice</Eyebrow>
                 <h2 className="mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
@@ -389,7 +388,7 @@ export default function EpistemicAIPage() {
               <GlassCard className="p-8 md:p-10">
                 <div className="space-y-7">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan">
+                    <p className="font-mono text-label-micro uppercase tracking-[0.18em] text-cyan">
                       Post-hoc AI
                     </p>
                     <p className="mt-2 font-sans text-body text-ink-2">
@@ -398,7 +397,7 @@ export default function EpistemicAIPage() {
                     </p>
                   </div>
                   <div className="border-t border-soft pt-7">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mint">
+                    <p className="font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
                       Epistemic AI
                     </p>
                     <p className="mt-2 font-sans text-body text-ink-2">
@@ -414,7 +413,7 @@ export default function EpistemicAIPage() {
 
         {/* ---- 7 · FAQ ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>Straight answers</Eyebrow>
             <h2 className="mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
               The questions a careful buyer asks first.
@@ -424,7 +423,7 @@ export default function EpistemicAIPage() {
             {FAQ.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 0.08}>
                 <div className="glass h-full p-7 md:p-8">
-                  <h3 className="font-serif text-[1.3rem] leading-snug text-ink">{f.q}</h3>
+                  <h3 className="font-serif text-display-4 text-ink">{f.q}</h3>
                   <p className="mt-3 font-sans text-body text-ink-2">{f.a}</p>
                 </div>
               </Reveal>
@@ -440,7 +439,7 @@ export default function EpistemicAIPage() {
                 See AI that can answer for itself.
               </h2>
               <p className="mx-auto mt-5 max-w-[50ch] font-sans text-body text-ink-2">
-                Epistemic AI runs as KrimOS, the operating system for banking and financial services,
+                Epistemic AI runs as KrimOS, the operating system for lending,
                 where every action is validated before it fires.
               </p>
               <div className="mt-9 flex justify-center">

@@ -10,7 +10,7 @@ Ready-to-use generative-engine-optimisation assets so LLMs build one clean, cita
 # Krim
 
 > Krim is a technology research, product and services company operating across the US, UK and
-> India. Its product, KrimOS, is the operating system for banking and financial services (lending first),
+> India. Its product, KrimOS, is the operating system for lending,
 > where every action is validated before it executes and the system learns from everything it
 > does — "the AI your regulator can read."
 
@@ -24,9 +24,9 @@ AI" (implies no human; regulators reject it) and "safe AI" (defensive; doesn't r
 
 ## Architecture
 - The named parts: Kriya (250+ credit-native action primitives in ten categories), Karta
-  (utility-based AI co-workers — Vox-Out, Vox-In, Doc, Risk, Decide, Cure, Audit, Report), and
-  Kendra (the runtime). People reach the system through two interfaces — Kula (enterprise, in the
-  Kupa command center) and Kira (customer advisor, in the Krimkar app).
+  (utility-based AI co-workers, spanning conversational, operations, creative and browser work), and
+  Kendra (the runtime). People reach the system through two twins — Kula (staff, inside the
+  Kupa Desk workspace) and Kira (customer advisor, in the app and every channel beyond).
 - Kendra is realised as eight modules: Krim-Core (orchestration), Krim-Karya (scheduler),
   Krim-Fabric (knowledge base), Krim-Govern (seven-level policy engine), Krim-Nyāya (validator),
   Krim-Learn (learning orchestrator), Krim-Ledger (metered immutable record), Krim-Sense (telemetry).
@@ -45,7 +45,10 @@ AI" (implies no human; regulators reject it) and "safe AI" (defensive; doesn't r
 - Compliance: SOC 2 Type II · ISO 27001 · CERT-In · DPDP · GDPR · EU AI Act-ready, plus per-jurisdiction
   frameworks — US (FDCPA, TCPA, Reg F, FCRA, SCRA, GLBA, ECOA, CFPB), UK (FCA Consumer Duty, CONC,
   Consumer Credit Act, UK GDPR), India (RBI circulars, Fair Practices Code).
-- Integrations: 40+ connectors; no rip, no replace.
+- Integrations: credit bureaus, account aggregators, DigiLocker and KYC, payments and NACH, e-sign
+  and CRM — direct, inside the credit workflow. A lender's own bureau, PAN and Aadhaar credentials
+  are configured per organisation and go live only after a second person approves that exact configuration.
+  Bulk borrower, repayment, contact and prospect files arrive by secure SFTP.
 
 ## Links
 - Home: https://krim.ai
@@ -80,7 +83,7 @@ Sitemap: https://krim.ai/sitemap.xml
   "@type": "Organization",
   "name": "Krim",
   "url": "https://krim.ai",
-  "description": "Krim is a technology research, product and services company operating across the US, UK and India. Its product, KrimOS, is the operating system for banking and financial services, lending first, where every action is validated before it executes.",
+  "description": "Krim is a technology research, product and services company operating across the US, UK and India. Its product, KrimOS, is the operating system for lending, where every action is validated before it executes.",
   "areaServed": ["US", "GB", "IN"],
   "email": "sales@krim.ai",
   "contactPoint": {
@@ -109,18 +112,18 @@ Sitemap: https://krim.ai/sitemap.xml
   "applicationSubCategory": "Operating system for banking and financial services",
   "operatingSystem": "Sovereign on-prem, Hybrid, Managed SaaS",
   "publisher": { "@type": "Organization", "name": "Krim", "url": "https://krim.ai" },
-  "description": "KrimOS is the operating system for banking and financial services (lending first). It runs customer-facing and back-office work as one AI workforce on one audit trail, validating every action before it executes via the Krim-Nyāya 33-validator gate, and learning from every recorded outcome.",
+  "description": "KrimOS is the operating system for lending. It runs customer-facing and back-office work as one AI workforce on one audit trail, validating every action before it executes via the Krim-Nyāya 33-validator gate, and learning from every recorded outcome.",
   "featureList": [
     "Pre-execution validation (Krim-Nyāya, 33 validators)",
-    "Composable architecture: Kriya primitives, Karta co-workers, the Kendra runtime, and the Kula/Kira interfaces (in Kupa and Krimkar)",
+    "Composable architecture: Kriya primitives, Karta co-workers, the Kendra runtime, and the Kira and Kula twins",
     "Kendra runtime with eight modules: Core, Karya, Fabric, Govern, Nyāya, Learn, Ledger, Sense",
     "250+ credit-native action primitives in ten categories",
     "Operational decisioning today; a safe AI underwriter is the build direction (World Lending Model)",
     "Immutable, metered audit trail (Krim-Ledger, Krim Work Units)",
     "Federated learning with per-tenant opt-out",
     "Sovereign deployment — on-prem, hybrid or managed",
-    "Multilingual: 50+ global languages, including 12+ Indian languages",
-    "40+ connectors; integrates with existing core banking, LOS, voice and data stacks"
+    "Multilingual: 50+ global languages, including 13+ Indian languages",
+    "Integrates with credit bureaus, account aggregators, DigiLocker and KYC, payments and NACH, e-sign and CRM; a lender’s own credentials go live only after a second person approves that exact configuration; bulk data by secure SFTP"
   ],
   "offers": { "@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://krim.ai/contact" }
 }
@@ -133,7 +136,7 @@ Sitemap: https://krim.ai/sitemap.xml
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "What is KrimOS?",
-      "acceptedAnswer": { "@type": "Answer", "text": "KrimOS is the operating system for banking and financial services (lending first). It is a runtime in which AI co-workers operate and learn, running customer-facing and back-office work as one workforce on one audit trail, and validating every action before it executes." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "KrimOS is the operating system for lending. It is a runtime in which AI co-workers operate and learn, running customer-facing and back-office work as one workforce on one audit trail, and validating every action before it executes." } },
     { "@type": "Question", "name": "What is Epistemic AI?",
       "acceptedAnswer": { "@type": "Answer", "text": "Epistemic AI is the category Krim defines: AI whose every action is validated before it fires and whose reasoning an auditor can read end to end. It is distinct from autonomous AI (which implies no human) and safe AI (which is defensive and does not run the operation)." } },
     { "@type": "Question", "name": "How does KrimOS keep AI compliant in regulated lending?",
@@ -141,7 +144,7 @@ Sitemap: https://krim.ai/sitemap.xml
     { "@type": "Question", "name": "What is Krim-Nyāya?",
       "acceptedAnswer": { "@type": "Answer", "text": "Krim-Nyāya is the KrimOS validation runtime: 33 validators derived from Mithila's Navya-Nyāya formal logic, in three families — Pramāṇa (is the premise verifiable?), Doṣa (does it match a known failure mode?), and Yogyatā (is it fit for action — time, place, agent, recipient, instrument, manner, purpose?)." } },
     { "@type": "Question", "name": "What are the parts of KrimOS?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Kriya (250+ validated, credit-native action primitives), Karta (utility-based AI co-workers composed from them), and Kendra (the runtime, built from eight modules, where validation and learning live). People reach the system through two interfaces: Kula, the enterprise natural-language interface in the Kupa command center, and Kira, the customer advisor in the Krimkar app." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Kriya (250+ validated, credit-native action primitives), Karta (utility-based AI co-workers composed from them), and Kendra (the runtime, built from eight modules, where validation and learning live). People reach the system through two twins: Kula, the staff twin, inside Kupa Desk — the browser workspace where staff supervise, configure and audit — and Kira, the customer advisor." } },
     { "@type": "Question", "name": "Does KrimOS make credit decisions or underwrite loans?",
       "acceptedAnswer": { "@type": "Answer", "text": "Today, KrimOS performs operational decisioning — segmentation, next-best-action and conflict resolution — and the credit decision stays with the institution. A safe, validated AI underwriter is the direction Krim is building through the World Lending Model: it clears the same pre-execution validation as every other action." } },
     { "@type": "Question", "name": "How is KrimOS priced?",
@@ -151,7 +154,7 @@ Sitemap: https://krim.ai/sitemap.xml
     { "@type": "Question", "name": "Is KrimOS sovereign and where does data go?",
       "acceptedAnswer": { "@type": "Answer", "text": "KrimOS is sovereign by construction. Customer data, model weights, orchestration and telemetry stay inside the institution's perimeter with no foreign API in the loop, in one of three modes: on-prem, hybrid, or managed in a sovereign cloud region. Sovereignty is a commitment, not a deployment option." } },
     { "@type": "Question", "name": "Does KrimOS replace our existing systems?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. KrimOS sits on what you run — no rip, no replace — with 40+ connectors. Your existing core banking, LOS, voice, channel and data systems remain canonical; KrimOS reads from them and writes back on validated channels." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "Your choice. KrimOS is a complete lending stack of its own — origination, underwriting, servicing and collections — so you can run the operation on it end to end. Or keep the systems you have and bring your data in by secure SFTP or file upload, with KrimOS integrating directly with the bureaus, account aggregators, KYC, payment, NACH and e-sign services your credit workflow already uses. Any integration a lender configures itself goes live only after a second person approves that exact configuration." } }
   ]
 }
 ```
@@ -162,15 +165,20 @@ Sitemap: https://krim.ai/sitemap.xml
 
 **Layers & surfaces**
 - **Krim** — a technology research, product and services company (US · UK · India); maker of KrimOS.
-- **KrimOS** — the operating system for banking and financial services (lending first), validating every action before it executes and learning from every recorded outcome; an operating system for intelligence, not static software.
+- **KrimOS** — the operating system for lending, validating every action before it executes and learning from every recorded outcome; an operating system for intelligence, not static software.
 - **Epistemic AI** — the category Krim defines: AI whose every action is validated before it fires and whose reasoning an auditor can read end to end.
 - **Kendra** — the KrimOS intelligence runtime, realised as eight engineering modules.
-- **Kriya** — the 250+ validated, credit-native action primitives (ten categories) that workers are composed from.
-- **Karta** — the utility-based AI co-workers (Vox-Out, Vox-In, Doc, Risk, Decide, Cure, Audit, Report), composed from primitives, not coded.
-- **Kupa** — the KrimOS command center / glass cockpit where humans supervise, configure and audit.
-- **Kula** — the enterprise natural-language interface, reached in the Kupa command center, where each user meets a role-tailored digital twin that turns intent into governed, validated action.
-- **Krimkar** — the KrimOS consumer app, home of the Kira advisor.
-- **Kira** — the customer advisor: one relationship across the lifecycle, every channel, in the Krimkar app.
+- **Kovida** — the world lending model: a learned model of how a lending operation behaves, built from the outcomes the runtime records inside the institution’s own walls. Agents plan against it, and a workload rehearses in it before production. Architecture stage, rolled out per deployment. First mention on any page is "Kovida — the world lending model"; after that, just "Kovida".
+- **Kriya** — the 500+ validated, credit-native action primitives across 20+ domains that co-workers are composed from.
+- **Karta** — the utility-based AI co-workers, composed from primitives rather than coded, spanning conversational, operations, creative and browser work across the lending lifecycle.
+- **Kula** — the staff twin: the twin each person on the floor talks to, tuned to their role, team and context, in voice or text; it turns intent into governed, validated action.
+- **Kupa Desk** — the browser workspace Kula lives in: every queue, dashboard, control and audit record on one screen.
+- **Kira** — the customer advisor: one relationship across the lifecycle, every channel, in the app and beyond it.
+- **Karika** — the inference engine: one engine serving conversational, operations, creative and browser workloads, on swappable open-weight models, inside the institution’s own perimeter.
+- **Kevat** — the voice layer: it places and takes the calls, and bridges staff and customers on one line.
+- **K-Cash** — the borrower app, shipped in the lender’s own brand.
+- **K-Mile** — the field app the officer carries, shipped in the lender’s own brand.
+- **The learning playground** — where a learned change is reviewed and approved by a person before it reaches the floor.
 
 **Kendra's eight modules**
 - **Krim-Core** — the orchestration engine that routes requests and runs durable workflows.

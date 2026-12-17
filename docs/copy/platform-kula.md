@@ -20,9 +20,9 @@ COPY: A risk lead, a collections head and a service manager each meet a differen
 PRESENTATION: the same interface lightly re-skinning per role.
 
 ## 4 · The command centre
-EYEBROW: KUPA
+EYEBROW: KULA
 H2: Where humans stay in control.
-COPY: Kula lives in Kupa — the cockpit where teams watch the operation, approve the high-stakes calls, and pause anything with a click.
+COPY: Kula is the cockpit too — where teams watch the operation, approve the high-stakes calls, and pause anything with a click.
 PRESENTATION: one real cockpit surface in glass — calm, instrument-like.
 
 ## 5 · Close

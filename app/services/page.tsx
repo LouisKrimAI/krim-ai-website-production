@@ -18,13 +18,13 @@ import { Section, Eyebrow, GlassCard, CTA } from '@/components/ui'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'From technical deep-dive to production go-live: a scoped pilot, proof of value on ring-fenced data measured against your own baseline, then a contracted go-live, one stage at a time.',
+    'From technical deep-dive to production go-live: a scoped pilot, proof of value on your own baseline, then a contracted go-live, one stage at a time.',
   alternates: { canonical: 'https://www.krim.ai/services' },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Services — pilot to go-live',
     description:
-      'From technical deep-dive to production go-live: a scoped pilot, proof of value on ring-fenced data measured against your own baseline, then a contracted go-live, one stage at a time.',
+      'From technical deep-dive to production go-live: a scoped pilot, proof of value on your own baseline, then a contracted go-live, one stage at a time.',
     url: 'https://www.krim.ai/services',
   },
 }
@@ -41,6 +41,43 @@ const breadcrumbLd = {
 }
 
 // The three stages — verbatim facts from docs/krim-content.md (Engagement).
+/**
+ * Where to start. From the Sep'26 enterprise deck p14: a first workflow should
+ * clear four tests — enough volume to matter in ninety days, policy already
+ * written down, a recoverable consequence if an action is wrong, and a number
+ * you already track. These four clear them for different reasons, which is the
+ * point: a buyer picks by the pressure they are already under.
+ *
+ * The deck's India-shaped file volumes are deliberately left out — this site
+ * serves four regions.
+ */
+const ENTRY = [
+  {
+    title: 'Recovery & collections conduct',
+    why: 'Regulatory pressure',
+    body: 'Recovery conduct is where conduct rules are tightest, and where wrongful contact turns into a quantified liability. Governing a contact before it happens is the direct answer to that.',
+    tone: 'gold' as const,
+  },
+  {
+    title: 'Underwriting & approval speed',
+    why: 'Growth pressure',
+    body: 'The copilot assembles the file, checks it against your policy and drafts the recommendation. The officer still decides. Measured in turnaround and throughput rather than cost taken out.',
+    tone: 'mint' as const,
+  },
+  {
+    title: 'Video KYC',
+    why: 'Bounded and measurable',
+    body: 'Self-contained, high volume, and an unambiguous pass or fail with the evidence pack assembled as it runs. The cleanest proof that governed autonomy works before you widen it.',
+    tone: 'cyan' as const,
+  },
+  {
+    title: 'Income & employment verification',
+    why: 'Lowest risk',
+    body: 'The rules are already deterministic, and a wrong call is caught at the next step rather than reaching a customer. The least exposed way to put a co-worker into live work.',
+    tone: 'mint' as const,
+  },
+]
+
 const STAGES = [
   {
     no: '01',
@@ -70,15 +107,15 @@ const STAGES = [
 const BRINGS = [
   {
     title: 'Built to fit your stack',
-    body: 'KrimOS reads from the systems you already run and writes back on validated channels. Its 40+ connectors mean the deep-dive scopes how it fits onto your stack.',
+    body: 'KrimOS integrates directly with the bureaus, account aggregators, KYC, payment and e-sign services your credit workflow already uses, and no credential you configure goes live on one person’s say-so. Your borrower, repayment, contact and prospect files arrive by secure SFTP, typed on the way in, so week one is a mapping exercise rather than a migration.',
   },
   {
     title: 'Proof on your own data',
     body: 'The proof of value runs on ring-fenced data and is measured against your own baseline, in your numbers rather than a generic case study.',
   },
   {
-    title: 'A clear deliverable at each stage',
-    body: 'Each stage ends in something concrete you sign off before the next begins, so you decide what comes next.',
+    title: 'You sign off before we move',
+    body: 'Each stage ends in a named deliverable: a scoped pilot, a measured result, a contracted go-live. You decide whether there is a next one.',
   },
   {
     title: 'Audit and governance from day one',
@@ -95,13 +132,13 @@ export default function ServicesPage() {
         {/* ---- 1 · Hero — the promise: proof on your own data before you commit ---- */}
         <Section className="!pt-24 !pb-24 min-h-[85vh] flex items-center [&>div]:w-full">
           <div className="mx-auto max-w-[860px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow>From pilot to scale</Eyebrow>
               <h1 className="mt-5 font-serif text-display-hero text-ink">
                 <span className="text-grad-carved">Prove it</span> on your own data first.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[52ch] font-sans text-body-lg text-ink-2">
                 See it work on <span className="text-ink">your own data</span>, measured against your
                 own baseline, and go live only once the proof is in.
@@ -119,32 +156,66 @@ export default function ServicesPage() {
         </Section>
 
         {/* ---- 2 · The path — three stages as glass cards, each with an exit ---- */}
+        {/* ---- Where to start ----
+                Before the path, the choice. A buyer does not pick a pilot from a
+                menu of our capabilities; they pick the pressure they are already
+                under. Four candidates, each clearing the same four tests for a
+                different reason. */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
+            <div className="mx-auto max-w-[760px] text-center">
+              <Eyebrow>Where to start</Eyebrow>
+              <h2 className="mt-4 font-serif text-display-1 text-ink">
+                Pick the one your board is already asking about.
+              </h2>
+              <p className="mx-auto mt-6 max-w-[58ch] font-sans text-body-lg text-ink-2">
+                A first workflow wants enough volume to matter in ninety days, policy that is
+                already written down, a recoverable consequence if an action is wrong, and{' '}
+                <span className="text-ink">a number you already track</span>.
+              </p>
+            </div>
+          </Reveal>
+          <ul className="mt-12 grid auto-rows-fr gap-5 md:grid-cols-2">
+            {ENTRY.map((e, i) => (
+              <Reveal key={e.title} delay={(i % 2) * 0.08}>
+                <li className="h-full">
+                  <div className="glass lume flex h-full flex-col p-8">
+                    <Eyebrow tone={e.tone}>{e.why}</Eyebrow>
+                    <h3 className="mt-4 font-serif text-display-2 text-ink">{e.title}</h3>
+                    <p className="mt-4 font-sans text-body text-ink-2">{e.body}</p>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </Section>
+
+        <Section hairline>
+          <Reveal ground>
             <Eyebrow>The path</Eyebrow>
             <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
-              Three stages, each one earned before the next.
+              Each stage has to earn the next one.
             </h2>
             <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
-              No big-bang rollout, no leap of faith. Prove the architecture, then the value, then run
+              No big-bang rollout. Prove the architecture, then the value, then run
               it in production, one stage at a time.
             </p>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {STAGES.map((s, i) => (
               <Reveal key={s.no} delay={i * 0.1}>
                 <div className="glass lume flex h-full flex-col p-7 md:p-8">
                   <div className="flex items-baseline justify-between">
                     <span className="font-mono text-[13px] tracking-[0.16em] text-mint">{s.no}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">
+                    <span className="font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">
                       {s.span}
                     </span>
                   </div>
                   <span aria-hidden className="mt-5 block h-[3px] w-12 rounded-full bg-mint/70" />
-                  <h3 className="mt-6 font-serif text-[1.4rem] leading-tight text-ink">{s.title}</h3>
+                  <h3 className="mt-6 font-serif text-display-4 text-ink">{s.title}</h3>
                   <p className="mt-3 flex-1 font-sans text-body text-ink-2">{s.body}</p>
                   <div className="mt-7 border-t border-soft pt-5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">Exit</p>
+                    <p className="font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3">Exit</p>
                     <p className="mt-2 font-sans text-[14px] leading-relaxed text-ink">{s.exit}</p>
                   </div>
                 </div>
@@ -155,14 +226,14 @@ export default function ServicesPage() {
 
         {/* ---- 3 · What Krim brings — proof at every stage ---- */}
         <Section hairline>
-          <Reveal>
-            <Eyebrow>What Krim brings</Eyebrow>
+          <Reveal ground>
+            <Eyebrow>Before you commit</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
-              Proof before you commit, at every stage.
+              Nothing here is a leap of faith.
             </h2>
             <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
-              The hard parts — fitting your stack, governing every action, proving the numbers on your
-              own baseline — are how we work from the start, so you see the evidence before you scale.
+              Fitting your stack, governing every action and proving the numbers against your own
+              baseline are not phase two. They are how the first two weeks are spent.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -170,7 +241,7 @@ export default function ServicesPage() {
               <Reveal key={b.title} delay={(i % 2) * 0.1}>
                 <div className="glass lume h-full p-7 md:p-8">
                   <span aria-hidden className="block h-[3px] w-12 rounded-full bg-mint/70" />
-                  <h3 className="mt-6 font-serif text-[1.4rem] leading-tight text-ink">{b.title}</h3>
+                  <h3 className="mt-6 font-serif text-display-4 text-ink">{b.title}</h3>
                   <p className="mt-3 font-sans text-body text-ink-2">{b.body}</p>
                 </div>
               </Reveal>
@@ -181,11 +252,11 @@ export default function ServicesPage() {
         {/* ---- 4 · Expansion — after go-live, the system compounds ---- */}
         <Section hairline>
           <div className="grid items-center gap-12 md:grid-cols-[1fr_1fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow>After go-live</Eyebrow>
                 <h2 className="mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
-                  Go-live is the first workflow, not the last.
+                  The hard part only happens once.
                 </h2>
                 <p className="mt-7 max-w-[52ch] font-sans text-body-lg text-ink-2">
                   Expansion goes domain by domain, workflow by workflow, the{' '}
@@ -201,8 +272,8 @@ export default function ServicesPage() {
                   More co-workers, more of the lifecycle, and a system that is materially better than
                   go-live by year two.
                 </p>
-                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mint">
-                  The longer it runs, the better it gets
+                <p className="mt-6 font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
+                  Measured against your own go-live
                 </p>
               </GlassCard>
             </Reveal>

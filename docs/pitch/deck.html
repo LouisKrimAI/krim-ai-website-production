@@ -14,6 +14,9 @@ html, body {
   print-color-adjust: exact;
 }
 .page {
+  /* Sized in the same units as the @page rule; rendered with --css-page-size so
+     Chrome takes the paper from @page. Any mismatch between the two leaves a
+     hairline of unpainted paper or body colour down an edge. */
   width: 210mm;
   height: 297mm;
   position: relative;
@@ -134,7 +137,6 @@ html, body {
   height: 100%;
   object-fit: cover;
   object-position: 62% 50%;
-  filter: brightness(0.60) saturate(0.85);
 }
 .cover-art::after {
   content: '';
@@ -260,6 +262,7 @@ html, body {
 
 /* ── S4: WHAT KRIMOS IS ── */
 .plain-statement {
+  text-wrap: balance;
   font-family: 'Playfair Display', serif;
   font-weight: 700;
   font-size: 30px;
@@ -267,7 +270,7 @@ html, body {
   color: #F2F3F9;
   letter-spacing: -0.005em;
   max-width: 640px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 .plain-statement span { color: #00FF87; }
 
@@ -277,7 +280,7 @@ html, body {
 }
 .flow-card {
   flex: 1;
-  padding: 38px 28px 46px;
+  padding: 30px 26px 32px;
   display: flex;
   flex-direction: column;
 }
@@ -409,12 +412,12 @@ html, body {
 .cat-statement span { color: #00FF87; }
 
 /* ── S6: ARCHITECTURE ── */
-.arch-stack { display: flex; flex-direction: column; gap: 9px; }
+.arch-stack { display: flex; flex-direction: column; gap: 7px; }
 .arch-layer {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 15px 22px;
+  padding: 9px 22px;
 }
 .arch-layer.hl {
   background: #242B60;
@@ -441,10 +444,10 @@ html, body {
   margin-bottom: 5px;
 }
 .al-desc {
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 11.5px;
+  line-height: 1.5;
   color: #C6CBE2;
-  max-width: 500px;
+  max-width: 520px;
 }
 .al-right {
   font-size: 8px;
@@ -530,29 +533,53 @@ html, body {
   color: #00FF87;
 }
 
-.verdict-row {
-  display: flex;
-  gap: 10px;
+/* the gate panel — one object, owned by the KrimOS card via the mint stem */
+.gate-stem {
+  width: 2px;
+  height: 24px;
+  background: #00FF87;
+  margin-left: 83.3%;
 }
-.verdict-chip {
-  flex: 1;
-  padding: 16px 18px;
-  border-radius: 6px;
-  text-align: center;
+.gate-panel {
   background: #202557;
   border: 1px solid #2B3266;
+  border-top: 2px solid #00FF87;
+  border-radius: 6px;
+  padding: 20px 30px 22px;
 }
-.verdict-name {
-  font-size: 9.5px;
+.gate-kicker {
+  font-size: 8.5px;
+  font-weight: 700;
   letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #00FF87;
+  margin-bottom: 9px;
+}
+.gate-head {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 17.5px;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+.gate-verdicts {
+  display: grid;
+  grid-template-columns: 30fr 40fr 30fr;
+}
+.gv { padding: 0 26px; border-left: 1px solid #2E3563; }
+.gv:first-child { padding-left: 0; border-left: none; }
+.gv:last-child { padding-right: 0; }
+.gv-name {
+  font-size: 11px;
+  letter-spacing: 0.22em;
   font-weight: 700;
   text-transform: uppercase;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
-.v-pass .verdict-name { color: #00FF87; }
-.v-amber .verdict-name { color: #C8973B; }
-.v-fail .verdict-name { color: #C87878; }
-.verdict-desc { font-size: 11.5px; color: #8A94A9; line-height: 1.5; }
+.gv-pass { color: #00FF87; }
+.gv-amber { color: #C8973B; }
+.gv-fail { color: #C87878; }
+.gv-desc { font-size: 11.5px; color: #C6CBE2; line-height: 1.55; }
 
 /* ── S8: LIFECYCLE ── */
 .lc-tbl { width: 100%; border-collapse: collapse; margin-bottom: 26px; }
@@ -722,6 +749,8 @@ html, body {
   letter-spacing: 0.24em;
   color: #8A94A9;
   text-transform: uppercase;
+  line-height: 1.4;
+  min-height: 24px;
   margin-bottom: 10px;
 }
 .deploy-label.mint { color: #00FF87; }
@@ -846,6 +875,253 @@ html, body {
   color: #C6CBE2;
 }
 
+/* ── RBI ALIGNMENT ── */
+.rbi-row {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 26px;
+  padding: 17px 26px 19px;
+  margin-bottom: 11px;
+  align-items: start;
+}
+.rbi-ask {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.3;
+  color: #C8973B;
+}
+.rbi-ask span {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7C86A2;
+  margin-bottom: 6px;
+}
+.rbi-ans {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #E4E5E9;
+}
+.rbi-ans em { font-style: normal; color: #00FF87; font-weight: 600; }
+
+/* FAQ page: four questions instead of the RBI page's five. Slightly more generous
+   cards and a wider question column so no question wraps to a second line. */
+.faq-set .rbi-row { grid-template-columns: 280px 1fr; padding: 24px 28px 26px; margin-bottom: 13px; }
+.faq-set .rbi-ask { font-size: 17.5px; }
+.faq-set .rbi-ans { font-size: 13.5px; }
+
+/* ── S4: SAARTHI STAT BAND ── */
+.stat-band { margin-top: 30px; text-align: center; }
+.stat-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #7C86A2;
+  margin-bottom: 16px;
+}
+.stat-cells { display: flex; justify-content: center; gap: 72px; }
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: #00FF87;
+  line-height: 1;
+}
+.stat-l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C6CBE2;
+  margin-top: 8px;
+}
+
+/* ── S4C: OUTCOMES ── */
+.outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 28px 16px; }
+.outcome-card { padding: 30px 26px; min-height: 168px; display: flex; flex-direction: column; }
+.oc-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #C8973B; margin-bottom: 16px;
+}
+.oc-fig {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 54px; line-height: 1; color: #00FF87; margin-bottom: 14px; white-space: nowrap;
+}
+.oc-unit { font-size: 0.56em; letter-spacing: 0.01em; }
+.oc-note { font-size: 13.5px; line-height: 1.45; color: #E4E5E9; }
+.oc-band {
+  background: #26306B; border: 1.5px solid #00FF87; border-radius: 6px;
+  padding: 34px 26px; margin-top: 34px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: center;
+}
+.oc-band-num {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 42px; line-height: 1.1; color: #FFFFFF; white-space: nowrap;
+}
+.oc-band-num span { color: #00FF87; }
+.oc-band-note { font-size: 12.5px; color: #C6CBE2; margin-top: 5px; }
+.oc-band-sub { font-size: 13px; line-height: 1.5; color: #C6CBE2; text-align: right; }
+
+/* ── S7B: REGULATION ALIGNMENT ── */
+.reg-panel {
+  background: #202557; border: 1px solid #2B3266; border-radius: 6px;
+  padding: 16px 26px 17px; margin-bottom: 12px;
+}
+.reg-group {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  color: #D2A44E; margin: 0 0 4px; padding-bottom: 11px; border-bottom: 1px solid #2E3563;
+}
+.reg-r {
+  display: grid; grid-template-columns: 286px 1fr; gap: 28px;
+  padding: 10px 0; align-items: baseline; border-bottom: 1px solid #262C5C;
+}
+.reg-panel .reg-r:last-child { border-bottom: none; padding-bottom: 2px; }
+.reg-r.hl {
+  background: #26306B; border-left: 1.5px solid #00FF87;
+  margin: 0 -26px; padding-left: 24.5px; padding-right: 26px;
+}
+.reg-foot { font-size: 11px; line-height: 1.5; color: #98A2C0; margin-top: 14px; padding-top: 12px; border-top: 1px solid #2E3563; }
+.reg-q { font-size: 12px; line-height: 1.45; color: #98A2C0; }
+.reg-a { font-size: 12.5px; line-height: 1.45; color: #FFFFFF; }
+.reg-a em { font-style: normal; color: #00FF87; font-weight: 600; }
+
+/* ── S8: LIFECYCLE FLOW ── */
+.rail-flow { display: flex; flex-direction: column; margin: 8px 0 28px; }
+.rail-row {
+  display: grid;
+  grid-template-columns: 26px 46px 1fr;
+  column-gap: 20px;
+  align-items: start;
+  padding: 13px 18px;
+  margin: 0 -18px;
+}
+.rail-row + .rail-row { border-top: 1px solid #2E3563; }
+.rail-row:nth-child(even) { background: rgba(200,151,59,0.07); }
+.rail-spine { grid-column: 1; display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+.rail-seg { width: 1.5px; flex: 1; background: #C8973B; opacity: 0.45; }
+.rail-row:first-child .rail-seg-top { visibility: hidden; }
+.rail-row:last-child .rail-seg-bot { visibility: hidden; }
+.rail-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 1.75px solid #C8973B; background: #1A1E47;
+  flex-shrink: 0; margin: 3px 0; position: relative;
+}
+.rail-dot::after {
+  content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: #C8973B;
+}
+.rail-num {
+  grid-column: 2;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 27px;
+  color: rgba(255,255,255,0.14);
+  line-height: 1.1;
+  padding-top: 1px;
+}
+.rail-content { grid-column: 3; }
+.rail-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 19.5px;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+.rail-desc { font-size: 12.5px; line-height: 1.5; color: #C6CBE2; max-width: 480px; }
+.rail-gate {
+  background: #202557;
+  border: 1px solid #2B3266;
+  border-radius: 8px;
+  padding: 15px 24px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #E8FFF6;
+}
+.rail-gate span { color: #00FF87; font-weight: 600; }
+.rail-info {
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #8A94A9;
+  margin-top: 16px;
+}
+
+/* ── compact offer rows ── */
+.offer-line {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 22px;
+  align-items: center;
+  min-height: 70px;
+  padding: 16px 24px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+.ol-t {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #00FF87;
+}
+.ol-n {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 11px;
+  color: #5A6083;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.ol-b { font-size: 12.5px; line-height: 1.5; color: #C6CBE2; }
+
+/* ── S11B: WHERE YOU START ── */
+.offer-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.offer-item { padding: 20px 26px 22px; }
+.offer-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 19.5px;
+  color: #00FF87;
+  margin-bottom: 6px;
+}
+.offer-body {
+  font-size: 13px;
+  line-height: 1.58;
+  color: #C6CBE2;
+  max-width: 560px;
+}
+.offer-body em { font-style: normal; color: #FFFFFF; }
+
+/* ── path timing chip ── */
+.p-when {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9BA5BD;
+  border: 1px solid #343B6E;
+  border-radius: 999px;
+  padding: 3px 9px 2px;
+}
+
+/* ── close QR ── */
+.qr-box {
+  display: inline-block;
+  background: #FFFFFF;
+  padding: 7px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.qr-box img { display: block; width: 74px; height: 74px; }
+
 /* ── S14: CLOSE ── */
 .p14-art {
   position: absolute;
@@ -857,14 +1133,13 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 88% 68%;
-  filter: brightness(0.48) saturate(0.85);
+  object-position: 62% 50%;
 }
 .p14-art::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(21, 24, 62, 0.60);
+  background: rgba(21, 24, 62, 0.68);
 }
 .close-inner {
   position: relative;
@@ -975,6 +1250,92 @@ html, body {
 }
 .close-inner .foot-d { color: #EDEFF8; }
 
+
+/* ── CEO-THREAD PAGES (Sep 2026) ── */
+.split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.split-card { padding: 20px 24px 22px; border-left: 2px solid #00FF87; }
+.split-card.gold { border-left-color: #C8973B; }
+.split-k { font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #00FF87; margin-bottom: 8px; }
+.split-card.gold .split-k { color: #C8973B; }
+.split-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px; color: #FFFFFF; line-height: 1.25; margin-bottom: 8px; }
+.split-b { font-size: 12.5px; line-height: 1.58; color: #C6CBE2; }
+.needs-lead { font-family: 'Lora', serif; font-size: 15.5px; line-height: 1.5; color: #E4E5E9; margin-bottom: 12px; }
+.needs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.need { padding: 18px 22px 20px; }
+.need .fail-n { font-size: 22px; margin: 0 0 10px; }
+.need-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px; color: #FFFFFF; margin-bottom: 6px; }
+.need-b { font-size: 12.5px; line-height: 1.55; color: #C6CBE2; }
+
+.ladder { display: flex; flex-direction: column; margin-bottom: 20px; }
+.lad-row { display: grid; grid-template-columns: 48px 1fr 200px; gap: 14px; align-items: baseline; padding: 13px 18px; border-bottom: 1px solid #2E3563; }
+.lad-l { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #7C86A2; }
+.lad-d { font-size: 13.5px; color: #C6CBE2; line-height: 1.4; }
+.lad-w { font-family: 'Lora', serif; font-size: 12.5px; color: #8A94A9; text-align: right; }
+.lad-w b { font-family: 'Inter', sans-serif; font-weight: 600; color: #C8973B; }
+.lad-row.stop .lad-l { color: #C8973B; }
+.lad-row.krim { background: #242B60; border: 1.5px solid #00FF87; border-radius: 6px; padding: 17px 18px; margin: 4px 0; }
+.lad-row.krim .lad-l { color: #00FF87; font-size: 16px; }
+.lad-row.krim .lad-d { color: #FFFFFF; font-weight: 600; font-size: 14.5px; }
+.lad-row.krim .lad-w { font-family: 'Inter', sans-serif; font-weight: 700; color: #00FF87; font-size: 12.5px; }
+.evid { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; padding: 22px 26px; background: #202557; border: 1px solid #2B3266; border-top: 2px solid #C8973B; border-radius: 6px; }
+.evid-fig { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 58px; line-height: 1; color: #C8973B; white-space: nowrap; }
+.evid-fig span { font-size: 0.45em; }
+.evid-t { font-size: 13.5px; line-height: 1.5; color: #FFFFFF; margin-bottom: 6px; }
+.evid-b { font-size: 13px; line-height: 1.5; color: #C6CBE2; margin-bottom: 8px; }
+.evid-b em { font-style: normal; color: #00FF87; font-weight: 600; }
+.evid-src { font-size: 9.5px; line-height: 1.45; color: #7C86A2; }
+
+.gq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.gq { padding: 20px 22px 22px; }
+.gq-k { font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #00FF87; margin-bottom: 8px; }
+.gq-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: #FFFFFF; min-height: 50px; }
+.gq-note { font-size: 12px; line-height: 1.5; color: #98A2C0; text-align: center; margin: 12px 0 0; }
+
+.reg-cols .g { }
+.reg-panel.tight { padding-top: 13px; padding-bottom: 13px; margin-bottom: 10px; }
+.reg-panel.tight .reg-r { padding: 8px 0; }
+.reg-cols { display: grid; grid-template-columns: 286px 1fr; gap: 28px; }
+.reg-cols .g { color: #00FF87; }
+
+/* ── review pass (Sep 17) ── */
+p, .split-b, .need-b, .gv-desc, .reg-a, .reg-q, .kp-desc, .oc-note, .rbi-ans, .rail-desc, .al-desc { text-wrap: pretty; }
+.display-md, .sub-d, .pquote-d, .rbi-ask { text-wrap: balance; }
+.split-row { margin-bottom: 28px; }
+.split-card { padding: 24px 26px 26px; border-radius: 0 6px 6px 0; }
+.need { padding: 24px 24px 26px; }
+.need .fail-n { font-size: 26px; }
+.need-t { font-size: 19px; }
+.needs-lead { font-size: 17px; margin-bottom: 16px; }
+.needs-grid { margin-bottom: 22px; }
+.ladder { margin-bottom: 28px; border-top: 1px solid #2E3563; }
+.lad-row { padding: 17px 18px; }
+.lad-row.krim { padding: 21px 18px; margin: 6px 0; }
+.lad-d { font-size: 14.5px; }
+.lad-row.krim .lad-d { font-size: 15.5px; }
+.lad-w { font-family: 'Inter', sans-serif; font-size: 12px; }
+.evid { padding: 30px 32px; align-items: start; }
+.evid-fig { font-size: 68px; margin-top: 2px; padding-right: 30px; border-right: 1px solid #2E3563; }
+.evid-t { font-size: 15px; }
+.evid-src { color: #98A2C0; font-size: 10px; }
+.gq { padding: 22px 18px 24px; }
+.gq-t { font-size: 18px; min-height: 46px; }
+.gq-b { font-size: 12.5px; line-height: 1.55; color: #C6CBE2; margin-top: 10px; }
+.gate-stem { height: 30px; }
+.gate-panel { padding: 24px 0; }
+.gate-kicker, .gate-head { padding: 0 22px; }
+.gate-kicker { font-size: 9px; }
+.gate-verdicts { grid-template-columns: 1fr 1fr 1fr; column-gap: 12px; }
+.gv, .gv:first-child, .gv:last-child { padding: 0 22px; border-left: none; }
+.gv + .gv { border-left: 1px solid #2E3563; }
+.gv-desc { font-size: 12.5px; }
+.gq-note { text-align: left; margin: 18px 22px 0; padding-top: 14px; border-top: 1px solid #2E3563; font-size: 11.5px; color: #98A2C0; }
+.fail-close.ex p { font-size: 16px; }
+.fail-close.ex span.red { color: #E08A8A; }
+.fail-close.ex .ex-k { font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #C8973B; margin-bottom: 8px; }
+.fail-close.ex .ex-foot { font-family: 'Lora', serif; font-weight: 600; font-style: normal; font-size: 14px; color: #00FF87; margin-top: 10px; }
+.kovida-pillar { padding: 34px 32px 36px !important; margin-bottom: 18px; }
+.faq-set .rbi-row { padding: 32px 32px 34px; margin-bottom: 16px; }
+.faq-set .rbi-ask { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -984,27 +1345,27 @@ html, body {
      SLIDE 1  ·  COVER
      ════════════════════════════════════════ -->
 <div class="page dark">
-  <div class="cover-art"><img src="../../public/images/krimos/layers.png" alt=""></div>
+  <div class="cover-art"><img src="../../public/images/krimos/layers-deck60.jpg" alt=""></div>
   <div class="cover-inner">
 
     <img class="logo-w cover-logo" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
 
-    <div class="cover-eyebrow">KrimOS</div>
+    <div style="flex: 1.15;"></div>
 
-    <div class="display-hero" style="max-width: 560px;">
-      Validated<br>before it acts.<br><span class="os">Smarter<br>after it acts.</span>
+    <div class="cover-eyebrow">Product introduction</div>
+
+    <div class="display-hero">
+      Krim<span class="os">OS.</span>
     </div>
 
-    <div class="cover-sub">
-      The intelligence runtime for lending. Built for institutions that need to move fast and prove it.
+    <div class="cover-sub" style="max-width: 400px;">
+      Agent Operating System for Safe Automation of Lending Operations.
     </div>
 
     <div style="flex: 1;"></div>
 
-
-    <div style="font-size:10px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:#5A6083; margin-bottom:16px;">Sovereign superintelligence for safe autonomous operations</div>
     <div class="cover-foot">
-      <span class="cover-cities">Patna · Bangalore · New York</span>
+      <span class="cover-cities">Bangalore · Patna · New York</span>
       <span class="cover-mail">sales@krim.ai</span>
     </div>
 
@@ -1013,44 +1374,59 @@ html, body {
 
 
 <!-- ════════════════════════════════════════
-     SLIDE 2  ·  THE MARKET MOMENT
+     SLIDE 3  ·  THE WORK STAYED
      ════════════════════════════════════════ -->
 <div class="page dark">
   <div class="dark-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">The market moment</div>
+    <div class="eyebrow eb-green">The problem</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
-      The pressure on lending is structural.
+    <div class="display-md" style="margin-bottom: 12px; max-width: 600px;">
+      You bought better decisions.<br>The work stayed.
     </div>
-    <p class="sub-d" style="margin-bottom: 26px; max-width: 540px;">Each of these pressures is manageable alone. Together, they define a challenge no current AI architecture solves.</p>
+    <p class="sub-d" style="margin-bottom: 24px; max-width: 580px;">Scorecards, fraud engines and smart IVR each sharpened a judgment. None of them took away the work of acting on it.</p>
 
-    <div class="market-stat gcard">
-      <div class="tbar"></div>
-      <div class="stat-claim">Cost-to-income pressure has reached operational limits.</div>
-      <p class="stat-body">Retail lending margins are compressing. More analysts, more collectors, more reviewers: <em>the headcount model cannot deliver efficiency at scale.</em></p>
-    </div>
-
-    <div class="market-stat gcard">
-      <div class="tbar"></div>
-      <div class="stat-claim">AI investment isn't converting to operational performance.</div>
-      <p class="stat-body">Across global banking, most AI pilots never reach production. Point solutions fragment the lifecycle: a document tool here, a scoring model there, and every handoff breaks. <em>Proof-of-concept is not the problem. Architecture is.</em></p>
-    </div>
-
-    <div class="market-stat gcard">
-      <div class="tbar"></div>
-      <div class="stat-claim">Regulators are catching up to AI faster than institutions are.</div>
-      <p class="stat-body">RBI's AI governance guidance is evolving. <em>The expectation of explainable, auditable AI decisions is now the emerging standard.</em> Institutions without a documentation architecture are already behind.</p>
+    <div class="split-row">
+      <div class="split-card gcard">
+        <div class="split-k">What you bought</div>
+        <div class="split-t">Sharper judgment</div>
+        <p class="split-b">Sharper approvals, earlier fraud signals, smarter prioritisation.</p>
+      </div>
+      <div class="split-card gcard gold">
+        <div class="split-k">What stayed</div>
+        <div class="split-t">The people who carry them out</div>
+        <p class="split-b">Someone still calls the borrower, posts the payment, checks the document, chases the file, and proves it was allowed.</p>
+      </div>
     </div>
 
-    <div class="market-close" style="margin-top: 8px;">
-      <p>These pressures converge on one requirement: <span>AI that acts at scale, validates before it acts, and documents everything.</span></p>
+    <p class="needs-lead">For AI to take that work on, it needs three things a model doesn&rsquo;t bring.</p>
+
+    <div class="needs-grid">
+      <div class="need gcard">
+        <div class="fail-n">01</div>
+        <div class="need-t">Permission</div>
+        <p class="need-b">Clear limits on what it may do, for which borrower, and when.</p>
+      </div>
+      <div class="need gcard">
+        <div class="fail-n">02</div>
+        <div class="need-t">Your policy</div>
+        <p class="need-b">Your rules applied to every action, the way your best officer would.</p>
+      </div>
+      <div class="need gcard">
+        <div class="fail-n">03</div>
+        <div class="need-t">Proof</div>
+        <p class="need-b">A record of what it did, what it refused, and why.</p>
+      </div>
+    </div>
+
+    <div class="fail-close">
+      <p>KrimOS brings <span>all three,</span><br>on top of the LOS and LMS you already run.</p>
     </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">The institutions that solve this first set the pace for everyone else.</div>
+    <div class="pquote-d">The cost line moves<br><span class="g">when the work itself gets done, safely.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1061,50 +1437,240 @@ html, body {
 
 
 <!-- ════════════════════════════════════════
-     SLIDE 3  ·  WHY AI STALLS IN LENDING
+     SLIDE 3B  ·  WHY AUTONOMY STALLS
      ════════════════════════════════════════ -->
 <div class="page dark">
   <div class="dark-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">The problem</div>
+    <div class="eyebrow eb-green">Why AI stalls</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 540px;">
-      Why AI stalls in lending.
+    <div class="display-md" style="margin-bottom: 12px; max-width: 660px;">
+      Most AI stops one step short.
     </div>
-    <p class="sub-d" style="margin-bottom: 26px; max-width: 540px;">You are told to adopt AI, and you answer for every outcome it produces. Three gaps stand in the way.</p>
+    <p class="sub-d" style="margin-bottom: 24px; max-width: 580px;">Your costs only fall when AI can act inside your limits. That is only safe when every action is checked before it goes through.</p>
 
-    <div class="failure-card gcard">
-      <div class="fail-n">01</div>
+    <div class="ladder">
+      <div class="lad-row"><div class="lad-l">L0</div><div class="lad-d">People do the work and decide</div><div class="lad-w">your operations floor</div></div>
+      <div class="lad-row"><div class="lad-l">L1</div><div class="lad-d">AI watches and reports</div><div class="lad-w">dashboards and reports</div></div>
+      <div class="lad-row"><div class="lad-l">L2</div><div class="lad-d">AI suggests, a person decides</div><div class="lad-w">scorecards, next best action</div></div>
+      <div class="lad-row stop"><div class="lad-l">L3</div><div class="lad-d">AI prepares, a person approves every case</div><div class="lad-w">copilots &middot; <b>most tools stop here</b></div></div>
+      <div class="lad-row krim"><div class="lad-l">L4</div><div class="lad-d">AI acts within your policy and authority limits</div><div class="lad-w">where KrimOS works</div></div>
+      <div class="lad-row"><div class="lad-l">L5</div><div class="lad-d">AI acts with no oversight</div><div class="lad-w">not for a regulated lender</div></div>
+    </div>
+
+    <div class="evid">
+      <div class="evid-fig">3 <span>in</span> 5</div>
       <div>
-        <div class="fail-title">The data is fragmented</div>
-        <p class="fail-body">A borrower lives in five systems: origination, core banking, bureau, collections, servicing. None of them talk. <em>AI bolted onto one silo sees a slice of the truth and acts on it.</em></p>
+        <p class="evid-t">multi-step banking tasks failed, even for the strongest AI model in NPCI&rsquo;s FiMI Banking study.</p>
+        <p class="evid-b">A bigger model won&rsquo;t close that gap. <em>A check before every action keeps those failures away from your borrowers.</em></p>
+        <p class="evid-src">NPCI AI Research Team, &lsquo;FiMI Banking: A Sovereign Model for Indian Retail Banking&rsquo;, arXiv 2609.03960, September 2026.</p>
       </div>
-    </div>
-
-    <div class="failure-card gcard">
-      <div class="fail-n">02</div>
-      <div>
-        <div class="fail-title">The work is manual glue</div>
-        <p class="fail-body">Behind every credit decision sits re-keying, document chasing and reconciliation. A point tool automates one step, hands its output back to a human queue, and <em>the bottleneck simply moves.</em></p>
-      </div>
-    </div>
-
-    <div class="failure-card gcard">
-      <div class="fail-n">03</div>
-      <div>
-        <div class="fail-title">The AI cannot be trusted to act</div>
-        <p class="fail-body">It can be confidently wrong, it cannot show its reasoning, and nothing checks it before it acts. So it stays in pilot: <em>useful as a suggestion, never allowed to touch the work.</em></p>
-      </div>
-    </div>
-
-    <div class="fail-close" style="margin-top: 10px;">
-      <p>KrimOS was built to close <span>all three gaps.</span></p>
     </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">Credit is the wrong place to discover your AI's limits.</div>
+    <div class="pquote-d">Agents don&rsquo;t need your trust.<br><span class="g">They need your permission.</span></div>
+    <div class="foot foot-d">
+      <span>KrimOS — Introduction</span>
+      <span>krim.ai</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 5  ·  THE GATE
+     ════════════════════════════════════════ -->
+<div class="page dark">
+  <div class="dark-inner">
+
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">How it works</div>
+
+    <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
+      Your policy decides what happens.
+    </div>
+    <p class="sub-d" style="margin-bottom: 24px; max-width: 560px;">Every action an agent proposes is checked against your rules before it reaches a borrower or a system.</p>
+
+    <div class="gq-grid">
+      <div class="gq gcard"><div class="gq-k">Grounding</div><div class="gq-t">Is it true?</div><p class="gq-b">Every fact matches the borrower&rsquo;s record.</p></div>
+      <div class="gq gcard"><div class="gq-k">Authority</div><div class="gq-t">May this officer act?</div><p class="gq-b">The action sits inside their authority limits.</p></div>
+      <div class="gq gcard"><div class="gq-k">Fitness</div><div class="gq-t">Within limits, right now?</div><p class="gq-b">Amounts, timing and conduct rules all hold.</p></div>
+      <div class="gq gcard"><div class="gq-k">Alignment</div><div class="gq-t">Still on intent?</div><p class="gq-b">The agent is still doing what was asked.</p></div>
+    </div>
+
+    <div class="gate-stem" style="margin-left: 50%;" aria-hidden="true"></div>
+    <div class="gate-panel">
+      <div class="gate-kicker">Krim-Nyāya &middot; The validation gate</div>
+      <p class="gate-head">Every action gets one of three answers.</p>
+      <div class="gate-verdicts">
+        <div class="gv">
+          <div class="gv-name gv-pass">Pass</div>
+          <p class="gv-desc">Every check is satisfied. The action goes ahead.</p>
+        </div>
+        <div class="gv">
+          <div class="gv-name gv-amber">Amber</div>
+          <p class="gv-desc">A borderline case, or one no rule covers. One of your people decides.</p>
+        </div>
+        <div class="gv">
+          <div class="gv-name gv-fail">Fail</div>
+          <p class="gv-desc">A check is not met. The action never runs, and your team sees why.</p>
+        </div>
+      </div>
+      <p class="gq-note">The gate is deterministic code: it can&rsquo;t be argued with or prompt-injected. Agents hold no credentials to your systems, so every call passes through it.</p>
+    </div>
+
+    <div class="fail-close ex" style="margin-top: 14px;">
+      <p class="ex-k">Example</p><p>A collections call is proposed at 8:40 pm, outside permitted hours. <span class="red">Fail.</span> The call is never placed, and the rule and policy version are recorded.</p><p class="ex-foot">Both paths write evidence. A refusal is as easy to audit as an action.</p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+    <div class="pquote-d">Nothing reaches <span class="g">a borrower unchecked.</span></div>
+    <div class="foot foot-d">
+      <span>KrimOS — Introduction</span>
+      <span>krim.ai</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 4C  ·  THE BIG OUTCOMES
+     ════════════════════════════════════════ -->
+<div class="page dark">
+  <div class="dark-inner">
+
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Why adopt this</div>
+
+    <div class="display-md" style="margin-bottom: 34px; max-width: 560px;">
+      The book grows. The cost line doesn't.
+    </div>
+
+    <div class="outcome-grid">
+      <div class="outcome-card gcard">
+        <div class="oc-label">Loans booked</div>
+        <div class="oc-fig">+46<span class="oc-unit">%</span></div>
+        <p class="oc-note">more loans from the leads you already buy</p>
+      </div>
+      <div class="outcome-card gcard">
+        <div class="oc-label">First contact</div>
+        <div class="oc-fig">3<span class="oc-unit"> min</span></div>
+        <p class="oc-note">to answer an enquiry, down from 6&ndash;14 hours</p>
+      </div>
+      <div class="outcome-card gcard">
+        <div class="oc-label">Decisions</div>
+        <div class="oc-fig">60<span class="oc-unit">%</span></div>
+        <p class="oc-note">decided with no manual review, up from 5&ndash;10%</p>
+      </div>
+      <div class="outcome-card gcard">
+        <div class="oc-label">Credit losses</div>
+        <div class="oc-fig">&minus;17<span class="oc-unit">%</span></div>
+        <p class="oc-note">&#8377;19 crore a year you don&rsquo;t lose</p>
+      </div>
+      <div class="outcome-card gcard">
+        <div class="oc-label">Cost to serve</div>
+        <div class="oc-fig">&minus;45<span class="oc-unit">%</span></div>
+        <p class="oc-note">&#8377;20.6 crore a year you don&rsquo;t spend</p>
+      </div>
+      <div class="outcome-card gcard">
+        <div class="oc-label">Same team</div>
+        <div class="oc-fig">1.8<span class="oc-unit">&times;</span></div>
+        <p class="oc-note">the volume, with no new hires</p>
+      </div>
+    </div>
+
+    <div class="oc-band">
+      <div style="grid-column: 1 / 3;">
+        <div class="oc-band-num"><span>&#8377;40 crore</span> a year</div>
+        <div class="oc-band-note">in cost saved and losses avoided</div>
+      </div>
+      <div class="oc-band-sub">Modelled on a &#8377;3,000 crore<br>NBFC book, 100,000 loans.</div>
+    </div>
+
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+    <div class="pquote-d">The whole operation moves faster, costs less, <span class="g">and holds up under review.</span></div>
+    <div class="foot foot-d">
+      <span>KrimOS — Introduction</span>
+      <span>krim.ai</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 7B  ·  ACCOUNTABILITY AND REGULATION
+     ════════════════════════════════════════ -->
+<div class="page dark">
+  <div class="dark-inner">
+
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Accountability</div>
+
+    <div class="display-md" style="margin-bottom: 10px; max-width: 640px; font-size: 38px;">
+      The responsibility stays yours.<br>The proof is already there.
+    </div>
+    <p class="sub-d" style="margin-bottom: 16px; max-width: 690px;">No vendor can take on your accountability. KrimOS changes what you can show.</p>
+
+    <div class="reg-panel tight">
+    <div class="reg-group reg-cols"><span>When an action is questioned</span><span class="g">With KrimOS</span></div>
+    <div class="reg-r">
+      <div class="reg-q">Evidence rebuilt from four systems, under deadline</div>
+      <div class="reg-a">The record <em>already exists,</em> with the reason and policy version</div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">A call recording shows what was said</div>
+      <div class="reg-a">The record shows <em>what the agent was permitted</em> to say</div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">Nobody can say why it happened</div>
+      <div class="reg-a">Every action traces to <em>the rule that allowed it</em></div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">Override depends on who is reachable</div>
+      <div class="reg-a">Override and kill-switch <em>are yours,</em> independent of the agent</div>
+    </div>
+    </div>
+
+    <div class="reg-panel tight">
+    <div class="reg-group">RBI &middot; Model risk management &middot; draft guidance</div>
+    <div class="reg-r">
+      <div class="reg-q">Register every model you rely on</div>
+      <div class="reg-a">Every agent, policy and action <em>versioned,</em> with the version behind each action</div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">Explain decisions that affect customers</div>
+      <div class="reg-a">Every action carries <em>its reason,</em> recorded as it executes</div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">Keep humans in command</div>
+      <div class="reg-a">Review queues with <em>role-based approval.</em> A missing rule sends the action to a person</div>
+    </div>
+    </div>
+
+    <div class="reg-panel tight">
+    <div class="reg-group">Digital Personal Data Protection Act</div>
+    <div class="reg-r">
+      <div class="reg-q">Contact only where the borrower has opted in</div>
+      <div class="reg-a"><em>Channel opt-in is checked</em> before a message goes out</div>
+    </div>
+    <div class="reg-r">
+      <div class="reg-q">Account for where borrower data goes</div>
+      <div class="reg-a">Stays <em>inside your perimeter,</em> with each use recorded</div>
+    </div>
+    <p class="reg-foot">You remain the Data Fiduciary. KrimOS enforces your contact rules at the point of contact.</p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+    <div class="pquote-d">The AI <span class="g">your regulator can read.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1134,15 +1700,15 @@ html, body {
       <div class="flow-card gcard">
         <div class="flow-step">01</div>
         <div class="flow-title">Runs the work</div>
-        <p class="flow-body">AI co-workers execute your credit workflows end to end: reading documents, deciding within your policy, talking to borrowers, chasing payments, building reports.</p>
+        <p class="flow-body">AI co-workers execute your credit workflows end to end: reading documents, deciding within your policy, talking to borrowers, chasing payments.</p>
       </div>
 
       <div class="flow-arrow"></div>
 
       <div class="flow-card gcard hl">
         <div class="flow-step">02</div>
-        <div class="flow-title">Checks before it acts</div>
-        <p class="flow-body">Every action passes a validation gate first: pass, amber or fail, with the reason recorded. Nothing reaches a borrower unchecked.</p>
+        <div class="flow-title">Checks every action</div>
+        <p class="flow-body">Every action is checked against your rules before it happens: pass, amber or fail, with the reason recorded.</p>
       </div>
 
       <div class="flow-arrow"></div>
@@ -1150,16 +1716,23 @@ html, body {
       <div class="flow-card gcard">
         <div class="flow-step">03</div>
         <div class="flow-title">Learns your book</div>
-        <p class="flow-body">The model underneath gets sharper with every transaction it processes. The longer it runs on your book, the better it fits your lending.</p>
+        <p class="flow-body">The model underneath learns from every outcome the system records. The longer it runs, the better it fits your book.</p>
       </div>
 
     </div>
 
-    <p class="integration-line">It connects to the systems you already run: <em>core banking, bureaus, collections platforms.</em></p>
+    <p class="integration-line" style="margin-top: 20px;">It sits on top of <em>your LOS, LMS, core banking and bureaus.</em> Nothing gets ripped out.</p>
+
+    <p class="needs-lead" style="margin-top: 18px;">And the policy stays yours.</p>
+    <div class="needs-grid">
+      <div class="need gcard"><div class="need-t">You hold the pen</div><p class="need-b">Your policy owners write it, through your own change control.</p></div>
+      <div class="need gcard"><div class="need-t">Reversible</div><p class="need-b">Every rule is dated. Roll back, and the gate rolls back with it.</p></div>
+      <div class="need gcard"><div class="need-t">Change it once</div><p class="need-b">One edit applies to every channel and agent. Drift is watched over time.</p></div>
+    </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">Everything else in this document is detail.</div>
+    <div class="pquote-d">Your team gets the speed of automation<br><span class="g">without giving up control.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1170,69 +1743,93 @@ html, body {
 
 
 <!-- ════════════════════════════════════════
-     SLIDE 5  ·  THE CATEGORY
+     SLIDE 8  ·  THE LIFECYCLE
      ════════════════════════════════════════ -->
 <div class="page dark">
   <div class="dark-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">What KrimOS creates</div>
+    <div class="eyebrow eb-green">Coverage</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
-      A new category: Provable AI for Credit.
+    <div class="display-md" style="margin-bottom: 12px; max-width: 600px;">
+      Every stage of the loan, one system.
     </div>
-    <p class="sub-d" style="margin-bottom: 26px; max-width: 540px;">Speed and intelligence are table stakes. The deepest gap is trust, and KrimOS closes it by validating every decision before it acts.</p>
+    <p class="sub-d" style="margin-bottom: 4px; max-width: 580px;">From first contact to final settlement, with one borrower record and one set of rules.</p>
 
-    <div class="category-cols">
+    <div class="rail-flow">
 
-      <div class="cat-card gcard">
-        <div class="tbar"></div>
-        <div class="cat-label">Agentic AI</div>
-        <div class="cat-type">Fast.<br>Autonomous.</div>
-        <p class="cat-desc">Fast, autonomous and opaque: built for low-stakes, high-volume tasks.</p>
-        <ul class="cat-attr">
-          <li>Decides without a trace</li>
-          <li>Optimises for speed</li>
-          <li>Opaque to regulators</li>
-          <li>Unsuited to credit</li>
-        </ul>
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">01</div>
+        <div class="rail-content">
+          <div class="rail-name">Acquisition</div>
+          <p class="rail-desc">Pre-qualified offers in the borrower's own language, validated before send.</p>
+        </div>
       </div>
 
-      <div class="cat-card gcard">
-        <div class="tbar"></div>
-        <div class="cat-label">Explainable AI</div>
-        <div class="cat-type">Documents.<br>After.</div>
-        <p class="cat-desc">Explains a decision after it is made. Useful to auditors; powerless to intervene.</p>
-        <ul class="cat-attr">
-          <li>Post-hoc explanation</li>
-          <li>Audit trail created retroactively</li>
-          <li>Cannot stop a bad decision</li>
-          <li>A regulatory floor at best</li>
-        </ul>
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">02</div>
+        <div class="rail-content">
+          <div class="rail-name">Origination</div>
+          <p class="rail-desc">Files arrive complete, so the intake queue shrinks.</p>
+        </div>
       </div>
 
-      <div class="cat-card gcard featured">
-        <div class="tbar"></div>
-        <div class="cat-label mint">Provable AI · KrimOS</div>
-        <div class="cat-type">Validates.<br>Before.</div>
-        <p class="cat-desc">Every decision passes through Krim-Nyāya before it executes: a pass, amber, or fail verdict with a traceable reason, documented before it acts.</p>
-        <ul class="cat-attr hl">
-          <li>Pre-execution validation</li>
-          <li>Decision trace at execution time</li>
-          <li>Regulator-ready by architecture</li>
-          <li>Built for lending end to end</li>
-        </ul>
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">03</div>
+        <div class="rail-content">
+          <div class="rail-name">Underwriting</div>
+          <p class="rail-desc">An AI underwriter decides in minutes, inside your credit policy, with the trail attached.</p>
+        </div>
+      </div>
+
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">04</div>
+        <div class="rail-content">
+          <div class="rail-name">Disbursement</div>
+          <p class="rail-desc">Sanction, sign and release funds in one continuous flow.</p>
+        </div>
+      </div>
+
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">05</div>
+        <div class="rail-content">
+          <div class="rail-name">Servicing</div>
+          <p class="rail-desc">Self-serve statements and hardship requests, answered on first contact.</p>
+        </div>
+      </div>
+
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">06</div>
+        <div class="rail-content">
+          <div class="rail-name">Collections</div>
+          <p class="rail-desc">The right person, at the right moment, inside your contact rules.</p>
+        </div>
+      </div>
+
+      <div class="rail-row">
+        <div class="rail-spine"><span class="rail-seg rail-seg-top"></span><span class="rail-dot"></span><span class="rail-seg rail-seg-bot"></span></div>
+        <div class="rail-num">07</div>
+        <div class="rail-content">
+          <div class="rail-name">Closure</div>
+          <p class="rail-desc">Clean settlement, NOC on time, and a customer ready for the next loan.</p>
+        </div>
       </div>
 
     </div>
 
-    <div class="cat-statement gcard">
-      <p>Explaining a decision is the floor. <span>KrimOS validates it before it acts: the explanation exists the moment it executes.</span> Compliance is built into the architecture rather than bolted on as a project, making KrimOS the agent-native stack for lending.</p>
-    </div>
+    <div class="rail-gate">Every action, at every stage, clears <span>the validation gate</span> before it happens.</div>
+
+    <p class="rail-info">Voice, digital and API &middot; 50+ global languages, including 13+ Indian &middot; 40+ connectors into your core, LOS and LMS.</p>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">An explanation after the fact tells you what went wrong. <span class="g">Validation stops it.</span></div>
+    <div class="pquote-d">Your borrower explains themselves once.<br><span class="g">The system carries the context for the life of the loan.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1251,230 +1848,67 @@ html, body {
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
     <div class="eyebrow eb-green">Architecture</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 580px;">
-      From model foundation to customer surface.
+    <div class="display-md" style="margin-bottom: 10px; max-width: 580px; font-size: 38px;">
+      What's inside KrimOS.
     </div>
-    <p class="sub-d" style="margin-bottom: 24px; max-width: 540px;">Each layer deploys independently. Together they form one operating system for credit.</p>
+    <p class="sub-d" style="margin-bottom: 16px; max-width: 560px;">One stack, from the lending model at the foundation to the apps your teams and customers use every day.</p>
 
     <div class="arch-stack">
 
       <div class="arch-layer gcard">
         <div>
-          <div class="al-label">SURFACES</div>
-          <div class="al-title">Krimkar, Kupa &amp; Kula</div>
-          <div class="al-desc">Customer-facing channels (Krimkar), the command interface (Kupa), and Kula, the copilot your staff query in plain English.</div>
+          <div class="al-label">KUPA &amp; KULA &middot; FOR YOUR TEAMS</div>
+          <div class="al-title">The command centre for your teams</div>
+          <div class="al-desc">Kupa, the command centre where every decision sits on one pane. Kula keeps a live picture of every borrower, and answers your team in plain English, tailored to their role.</div>
         </div>
-        <div class="al-right">API · web · mobile · voice<br>Kupa command centre</div>
       </div>
 
       <div class="arch-layer gcard">
         <div>
-          <div class="al-label">AUTONOMOUS CO-WORKERS</div>
-          <div class="al-title">Karta</div>
-          <div class="al-desc">Eight specialist agents across document, risk, decisioning, collections, servicing, audit, and voice.</div>
+          <div class="al-label">KRIMKAR &amp; KIRA &middot; FOR YOUR CUSTOMERS</div>
+          <div class="al-title">The app and advisor for your customers</div>
+          <div class="al-desc">Krimkar is the customer app. Kira is the advisor inside it, on voice, WhatsApp, IVR and chat. One relationship for the life of the loan.</div>
         </div>
-        <div class="al-right">eight agents<br>configurable autonomy</div>
+      </div>
+
+      <div class="arch-layer gcard">
+        <div>
+          <div class="al-label">KARTA</div>
+          <div class="al-title">The AI co-workers</div>
+          <div class="al-desc">Specialist agents, each owning one part of the lending lifecycle, from first application to final payoff. Your team builds the next one in Agent Studio: no code, no engineering ticket.</div>
+        </div>
       </div>
 
       <div class="arch-layer gcard hl">
         <div>
-          <div class="al-label mint">INTELLIGENCE RUNTIME + VALIDATION GATE</div>
-          <div class="al-title">Kendra &amp; Krim-Nyāya</div>
-          <div class="al-desc">The orchestration engine and pre-execution validation gate. Every agent decision passes through Krim-Nyāya before it acts, returning a verdict and a reason at execution time.</div>
+          <div class="al-label mint">KENDRA &amp; KRIM-NYĀYA</div>
+          <div class="al-title">The engine, and the validation gate</div>
+          <div class="al-desc">The engine that runs every agent, and the gate every decision must clear first. Kendra orchestrates. Krim-Nyāya validates, before anything acts.</div>
         </div>
-        <div class="al-right mint">pass · amber · fail<br>traceable reason</div>
       </div>
 
       <div class="arch-layer gcard">
         <div>
-          <div class="al-label">INTELLIGENCE PRIMITIVES</div>
-          <div class="al-title">Kriya</div>
+          <div class="al-label">KRIYA</div>
+          <div class="al-title">The library of compliance-encoded actions</div>
           <div class="al-desc">500+ compliance-encoded actions built for credit: place a collections call within permitted hours, pull a bureau report, generate a sanction letter. Every workflow is composed from them.</div>
         </div>
-        <div class="al-right">500+ actions<br>20+ domains</div>
       </div>
 
-      <div class="arch-layer gcard gold-l">
+      <div class="arch-layer gcard">
         <div>
-          <div class="al-label gold">WORLD LENDING MODEL</div>
-          <div class="al-title">Kovida</div>
-          <div class="al-desc">The model foundation that learns continuously from your institution's lending data. Every validated decision makes the next one sharper.</div>
+          <div class="al-label">KOVIDA &middot; WORLD LENDING MODEL</div>
+          <div class="al-title">The lending model that learns your book</div>
+          <div class="al-desc">The model foundation, tuned on your institution's recorded lending outcomes. Every cycle makes the next decision sharper.</div>
         </div>
-        <div class="al-right gold">learns · adapts · improves</div>
       </div>
 
     </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
+    <div class="pquote-d">Add a channel or an agent, <span class="g">and your policy already covers it.</span></div>
     <div class="foot foot-d">
-      <span>KrimOS — Introduction</span>
-      <span>krim.ai</span>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- ════════════════════════════════════════
-     SLIDE 7  ·  KRIM-NYĀYA
-     ════════════════════════════════════════ -->
-<div class="page dark">
-  <div class="dark-inner">
-
-    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">Krim-Nyāya</div>
-
-    <div class="display-md" style="margin-bottom: 12px; max-width: 580px;">
-      The validation gate that makes AI provable.
-    </div>
-    <p class="sub-d" style="margin-bottom: 22px; max-width: 540px;">Krim-Nyāya is a pre-execution logic gate drawn from classical Navya-Nyāya epistemology, the Indian tradition of rigorous inference. Every agent decision passes through it before acting.</p>
-
-    <div class="nyaya-intro" style="margin-bottom: 18px;">
-      <p class="nyaya-intro-text">The gate asks: <strong>Is the evidence valid? Is the reasoning sound? Is the action proportionate?</strong> 33 validators across three families answer before the system acts.</p>
-    </div>
-
-    <div class="nyaya-cols">
-      <div class="nyaya-col gcard">
-        <div class="tbar"></div>
-        <div class="nyaya-family">Pramāṇa</div>
-        <div class="nyaya-name">Evidence validity</div>
-        <p class="nyaya-desc">Checks whether the knowledge the agent is acting on is well-founded: data quality, source reliability, consistency of inputs.</p>
-        <ul class="nyaya-checks">
-          <li>Data completeness and integrity</li>
-          <li>Source attribution and reliability</li>
-          <li>Input consistency across channels</li>
-        </ul>
-      </div>
-      <div class="nyaya-col gcard">
-        <div class="tbar"></div>
-        <div class="nyaya-family">Doṣa</div>
-        <div class="nyaya-name">Error detection</div>
-        <p class="nyaya-desc">Checks whether the reasoning contains known failure modes: contradictions, hallucinations, out-of-distribution predictions.</p>
-        <ul class="nyaya-checks">
-          <li>Logical contradiction detection</li>
-          <li>Confidence threshold enforcement</li>
-          <li>Distribution boundary checks</li>
-        </ul>
-      </div>
-      <div class="nyaya-col gcard">
-        <div class="tbar"></div>
-        <div class="nyaya-family">Yogyatā</div>
-        <div class="nyaya-name">Fitness &amp; proportion</div>
-        <p class="nyaya-desc">Checks whether the proposed action is appropriate given the context: policy alignment, regulatory scope, proportionality to the decision stakes.</p>
-        <ul class="nyaya-checks">
-          <li>Policy and regulatory alignment</li>
-          <li>Action proportionality</li>
-          <li>Contextual appropriateness</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="verdict-row">
-      <div class="verdict-chip v-pass">
-        <div class="verdict-name">Pass</div>
-        <div class="verdict-desc">All checks satisfied. System acts. Full audit log written at execution.</div>
-      </div>
-      <div class="verdict-chip v-amber">
-        <div class="verdict-name">Amber</div>
-        <div class="verdict-desc">Partial confidence. System flags for human review before proceeding.</div>
-      </div>
-      <div class="verdict-chip v-fail">
-        <div class="verdict-name">Fail</div>
-        <div class="verdict-desc">Check not satisfied. Action blocked. Reason documented. Human notified.</div>
-      </div>
-    </div>
-
-    <div style="flex: 1;"></div>
-    <div class="foot-rule-d"></div>
-    <div class="pquote-d">A hallucinated action never reaches your borrower.</div>
-    <div class="foot foot-d">
-      <span>KrimOS — Introduction</span>
-      <span>krim.ai</span>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- ════════════════════════════════════════
-     SLIDE 8  ·  THE LIFECYCLE
-     ════════════════════════════════════════ -->
-<div class="page light">
-  <div class="light-inner">
-
-    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
-    <div class="eyebrow eb-gold">Coverage</div>
-
-    <div class="display-md-l" style="margin-bottom: 12px; max-width: 600px;">
-      Across every stage. Every role. Every channel.
-    </div>
-    <p class="sub-l" style="margin-bottom: 28px; max-width: 560px;">KrimOS was designed around the credit lifecycle as a whole, and it integrates across your stack at every stage of it.</p>
-
-    <table class="lc-tbl">
-      <thead>
-        <tr>
-          <th style="width: 18%;">Stage</th>
-          <th>What the customer experiences</th>
-          <th>What operations gains</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="stage-cell">Origination</span></td>
-          <td>Digital application, document upload, instant acknowledgement</td>
-          <td class="krimcell">Automated KYC, bureau pull, and pre-screen; no manual intake queue</td>
-        </tr>
-        <tr>
-          <td><span class="stage-cell">Underwriting</span></td>
-          <td>Same-session decision; no back-and-forth</td>
-          <td class="krimcell">Validated credit decision with full Krim-Nyāya audit trail</td>
-        </tr>
-        <tr>
-          <td><span class="stage-cell">Disbursement</span></td>
-          <td>Agreement generated, signed, and released in one flow</td>
-          <td class="krimcell">Sanction automation; compliance checked before release</td>
-        </tr>
-        <tr>
-          <td><span class="stage-cell">Servicing</span></td>
-          <td>Self-serve EMI queries, statements, hardship requests</td>
-          <td class="krimcell">Reconciliation automated; exceptions surfaced early</td>
-        </tr>
-        <tr>
-          <td><span class="stage-cell">Collections</span></td>
-          <td>Relevant contact at the right moment; resolution options offered</td>
-          <td class="krimcell">AI-prioritised outreach; dynamic strategy by risk segment</td>
-        </tr>
-        <tr>
-          <td><span class="stage-cell">Closure</span></td>
-          <td>NOC issued, account settled, re-engagement surfaced</td>
-          <td class="krimcell">Automated closure; portfolio analytics updated in real time</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="lc-info-row">
-      <div class="lc-info-card gcard-l">
-        <div class="tbar"></div>
-        <div class="lc-info-label">Channels</div>
-        <p class="lc-info-text">Voice, digital, branch, and API: KrimOS surfaces across every channel your borrowers use, through Kira, the borrower-facing advisor.</p>
-      </div>
-      <div class="lc-info-card gcard-l">
-        <div class="tbar"></div>
-        <div class="lc-info-label">Languages</div>
-        <p class="lc-info-text">Multilingual across India's major languages. Borrowers interact in the language they are most comfortable with.</p>
-      </div>
-      <div class="lc-info-card gcard-l">
-        <div class="tbar"></div>
-        <div class="lc-info-label">Integration</div>
-        <p class="lc-info-text">Connects to your core banking system, bureau APIs, and collection platforms, working alongside the stack you already run.</p>
-      </div>
-    </div>
-
-    <div style="flex: 1;"></div>
-    <div class="foot-rule-l"></div>
-    <div class="pquote-l">Your borrower sees one institution. <span class="g">Your team sees one system.</span></div>
-    <div class="foot foot-l">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
     </div>
@@ -1492,11 +1926,11 @@ html, body {
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
     <div class="eyebrow eb-gold">Kovida</div>
 
-    <h2 class="kovida-statement">
-      The world<br>lending model.<br><span>For your book.</span>
+    <h2 class="kovida-statement" style="font-size: 42px; max-width: 620px;">
+      The world lending model.<br><span>For your book.</span>
     </h2>
     <p class="kovida-sub">
-      Kovida is the model foundation that learns from lending, and specifically from your institution's lending, compounding with every transaction it processes.
+      Kovida starts with lending encoded: policies, products and regulations. Then it tunes on your institution's own outcomes.
     </p>
 
     <div class="kovida-pillars">
@@ -1504,8 +1938,8 @@ html, body {
       <div class="kovida-pillar gcard">
         <div class="kp-num">01</div>
         <div>
-          <div class="kp-title">It learns from three streams no competitor has</div>
-          <p class="kp-desc">Krim-Nyāya's pre-execution verdicts, human-expert resolutions at the point of doubt, and policy-gap signals. <em>The more your institution runs on KrimOS, the more accurately Kovida models your borrower base.</em> Generic training data cannot do that.</p>
+          <div class="kp-title">Signals no one else has.</div>
+          <p class="kp-desc">The pass, amber and fail verdicts from the validation gate, the judgment calls your experts make when the model is unsure, and the policy gaps it surfaces along the way. <em>No generic dataset contains any of that.</em></p>
         </div>
       </div>
 
@@ -1513,15 +1947,15 @@ html, body {
         <div class="kp-num">02</div>
         <div>
           <div class="kp-title">Shared signal. Sovereign data.</div>
-          <p class="kp-desc">Kovida is federated by design: patterns that prove effective are anonymised and aggregated before anything is shared, and <em>no institution's raw data ever leaves its own environment.</em> Every tenant can opt out entirely. Your data stays in your jurisdiction.</p>
+          <p class="kp-desc">Kovida is built to learn across lenders without pooling their data. Only anonymised, aggregated patterns move, and <em>no institution's raw data ever leaves its own environment.</em></p>
         </div>
       </div>
 
       <div class="kovida-pillar gcard gold-hl">
         <div class="kp-num">03</div>
         <div>
-          <div class="kp-title">Compounds over time</div>
-          <p class="kp-desc">Every validated decision makes the next one sharper: <em>continuously, with every transaction,</em> never waiting for a quarterly refresh.</p>
+          <div class="kp-title">Gets sharper the longer it runs.</div>
+          <p class="kp-desc">Every repayment, default and recovery feeds back in. <em>As your borrowers change, the model changes with them.</em></p>
         </div>
       </div>
 
@@ -1529,65 +1963,8 @@ html, body {
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">Your book becomes the one dataset no competitor can ever buy.</div>
+    <div class="pquote-d">A model of your book <span class="g">that nobody else can build.</span></div>
     <div class="foot foot-d">
-      <span>KrimOS — Introduction</span>
-      <span>krim.ai</span>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- ════════════════════════════════════════
-     SLIDE 10  ·  IMPACT
-     ════════════════════════════════════════ -->
-<div class="page light">
-  <div class="light-inner">
-
-    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
-    <div class="eyebrow eb-gold">What changes</div>
-
-    <div class="display-md-l" style="margin-bottom: 12px; max-width: 540px;">
-      The gains move together.
-    </div>
-    <p class="sub-l" style="margin-bottom: 30px; max-width: 560px;">KrimOS changes how the institution operates: the speed of decisions, the capacity of teams, and the precision of risk.</p>
-
-    <div class="impact-grid">
-      <div class="impact-card gcard-l">
-        <div class="tbar"></div>
-        <div class="imp-label">Decision speed</div>
-        <div class="imp-claim">Decisions in the session</div>
-        <p class="imp-detail">Credit decisions that once waited in analyst queues are validated and returned while the customer is still in the session. The same credit policy, applied in a fraction of the time.</p>
-      </div>
-      <div class="impact-card gcard-l">
-        <div class="tbar"></div>
-        <div class="imp-label">Customer self-serve</div>
-        <div class="imp-claim">Branches do less routine work</div>
-        <p class="imp-detail">Servicing queries, hardship applications, and statement requests are handled digitally without branch intervention. Branch capacity is freed for relationship-driven work that creates value.</p>
-      </div>
-      <div class="impact-card gcard-l">
-        <div class="tbar"></div>
-        <div class="imp-label">Portfolio risk</div>
-        <div class="imp-claim">Earlier signals, fewer surprises</div>
-        <p class="imp-detail">Kovida surfaces behavioural signals across the performing book before they become arrears. Collections teams get earlier, more targeted intervention points.</p>
-      </div>
-      <div class="impact-card gcard-l">
-        <div class="tbar"></div>
-        <div class="imp-label">Operational cost</div>
-        <div class="imp-claim">Volume scales without headcount&nbsp;growth</div>
-        <p class="imp-detail">Repetitive credit operations such as document processing, reconciliation, and reporting are automated at scale. Teams focus on exceptions, strategy, and relationships.</p>
-      </div>
-    </div>
-
-    <div class="impact-note">
-      <strong>Each improvement feeds the others:</strong> faster decisioning lifts origination, earlier warning improves collections, automated reporting frees compliance. The gains compound, and so does Kovida.
-    </div>
-
-    <div style="flex: 1;"></div>
-    <div class="foot-rule-l"></div>
-    <div class="pquote-l">Speed and safety stop being a trade-off.</div>
-    <div class="foot foot-l">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
     </div>
@@ -1608,7 +1985,7 @@ html, body {
     <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
       Your data stays where it belongs.
     </div>
-    <p class="sub-d" style="margin-bottom: 26px; max-width: 540px;">In KrimOS, data sovereignty is the architecture itself. It runs in your environment from day one, with no data crossing your boundaries without your explicit decision.</p>
+    <p class="sub-d" style="margin-bottom: 26px; max-width: 540px;">Self-hosted or in your approved cloud. No inference leaves your perimeter, and no data goes back to any model provider.</p>
 
     <div class="deploy-cols">
 
@@ -1616,50 +1993,44 @@ html, body {
         <div class="tbar"></div>
         <div class="deploy-label mint">Sovereign On-Premise</div>
         <div class="deploy-title">Fully within your data centre</div>
-        <p class="deploy-desc">KrimOS runs entirely on your infrastructure. No data leaves your environment. Full control over model, data, and access.</p>
+        <p class="deploy-desc">Runs entirely on your infrastructure. No data leaves your environment.</p>
         <ul class="deploy-attr">
           <li>Complete data sovereignty</li>
-          <li>No external dependencies for inference</li>
           <li>Ideal for systemically important institutions</li>
-          <li>Connectors to your existing CBS and bureau stack</li>
         </ul>
       </div>
 
       <div class="deploy-card gcard">
         <div class="tbar"></div>
-        <div class="deploy-label">Private Sovereign Cloud</div>
-        <div class="deploy-title">Dedicated infrastructure, India jurisdiction</div>
-        <p class="deploy-desc">A dedicated cloud environment operated within India's regulatory boundary. Your institution's data and model remain logically and physically isolated.</p>
+        <div class="deploy-label">Hybrid</div>
+        <div class="deploy-title">Data on-premise, managed by Krim</div>
+        <p class="deploy-desc">Data and inference stay in your environment. Orchestration and updates come from Krim.</p>
         <ul class="deploy-attr">
-          <li>India-resident infrastructure</li>
-          <li>Dedicated tenant, no shared compute</li>
-          <li>Faster deployment than on-premise</li>
-          <li>Full audit trail of data access</li>
+          <li>Nothing sensitive leaves your walls</li>
+          <li>Lighter to run than full on-premise</li>
         </ul>
       </div>
 
       <div class="deploy-card gcard">
         <div class="tbar"></div>
-        <div class="deploy-label">Managed Infrastructure</div>
-        <div class="deploy-title">Operated by Krim, within agreed boundaries</div>
-        <p class="deploy-desc">Krim manages the infrastructure and model operations within contractually agreed data boundaries and governance controls.</p>
+        <div class="deploy-label">Managed SaaS</div>
+        <div class="deploy-title">Managed within your boundaries</div>
+        <p class="deploy-desc">Krim runs the platform in a sovereign cloud region inside India's regulatory boundary.</p>
         <ul class="deploy-attr">
           <li>Lowest operational overhead</li>
-          <li>Krim SLA-backed model operations</li>
-          <li>Data processing agreement in place</li>
-          <li>Complete audit logging of model operations</li>
+          <li>PII isolated by tenancy, no shared pool</li>
         </ul>
       </div>
 
     </div>
 
     <div class="sovereignty-note gcard">
-      <strong>Security posture:</strong> end-to-end encryption in transit and at rest, role-based access control, PII isolation by tenancy, customer-held keys, and an immutable, cryptographically sealed audit trail. Compliance documentation available under NDA.
+      <strong>Security posture:</strong> end-to-end encryption &middot; role-based access control &middot; PII isolation by tenancy &middot; customer-held keys &middot; sealed audit trail &middot; air-gappable. Swap the underlying model and the gate, policy and record stay untouched. Compliance documentation available under NDA.
     </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">Your environment. Your keys. <span class="g">Your jurisdiction.</span></div>
+    <div class="pquote-d">Choose the deployment your risk committee prefers.<br><span class="g">The guarantees don't change.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1670,54 +2041,55 @@ html, body {
 
 
 <!-- ════════════════════════════════════════
-     SLIDE 12  ·  PATH TO PRODUCTION
+     SLIDE 11B  ·  WHERE YOU START
      ════════════════════════════════════════ -->
 <div class="page dark">
   <div class="dark-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">Implementation</div>
+    <div class="eyebrow eb-green">Where you start</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 520px;">
-      A path to production.<br>No rip. No replace.
+    <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
+      One workflow. Ninety days.
     </div>
-    <p class="sub-d" style="margin-bottom: 24px; max-width: 540px;">KrimOS is designed to fit alongside your existing infrastructure. Each stage earned before the next. You set the pace.</p>
+    <p class="sub-d" style="margin-bottom: 24px; max-width: 580px;">Pick the workflow that hurts most, at any stage of the loan. Your systems stay as they are, and the pilot stays inside that one workflow.</p>
 
     <div class="path-steps">
       <div class="path-step gcard hl">
-        <div class="p-phase">See.</div>
+        <div class="p-phase" style="min-width: 128px;">See.</div>
         <div>
-          <div class="p-title">A working session</div>
-          <p class="p-detail">Bring one real lending workflow. We walk it through the pre-execution gate live: <em>every verdict, every reason,</em> and the audit trail each decision leaves behind.</p>
+          <div class="p-title">A working session <span class="p-when">A morning</span></div>
+          <p class="p-detail">Bring one real workflow. We run it through the gate live, on sample data: <em>every verdict, every reason.</em></p>
         </div>
       </div>
       <div class="path-step gcard">
-        <div class="p-phase">Shape.</div>
+        <div class="p-phase" style="min-width: 128px;">Encode.</div>
         <div>
-          <div class="p-title">A proof on your terms</div>
-          <p class="p-detail">Designed with your risk and compliance teams: which workflow, what data, and what counts as success. It runs in your environment on ring-fenced data, <em>with Krim-Nyāya active at every decision point.</em></p>
+          <div class="p-title">Your policy, made executable <span class="p-when">Weeks 1&ndash;3</span></div>
+          <p class="p-detail">Authority limits, product rules and conduct policy <em>become the gate.</em> Read-only integration with your LOS and LMS.</p>
         </div>
       </div>
       <div class="path-step gcard">
-        <div class="p-phase">Scale.</div>
+        <div class="p-phase" style="min-width: 128px;">Shadow.</div>
         <div>
-          <div class="p-title">Across the lifecycle</div>
-          <p class="p-detail">One workflow earns its place in production, and the runtime extends as the evidence builds. Kovida learns from your portfolio data: <em>every validated decision makes the next one sharper</em> for your specific lending context.</p>
+          <div class="p-title">Agents propose, nothing commits <span class="p-when">Weeks 4&ndash;8</span></div>
+          <p class="p-detail">The gate rules on live work. You see <em>exactly what would have happened,</em> and what would have been refused.</p>
+        </div>
+      </div>
+      <div class="path-step gcard">
+        <div class="p-phase" style="min-width: 128px;">Go live.</div>
+        <div>
+          <div class="p-title">Real actions, inside your policy <span class="p-when">Weeks 9&ndash;12</span></div>
+          <p class="p-detail">A defined set of actions commits for real, within limits you set, <em>with your supervisors holding override throughout.</em></p>
         </div>
       </div>
     </div>
 
-    <div class="path-reg">
-      <strong>Regulatory posture from day one.</strong> KrimOS produces a complete, time-stamped audit trail for every credit decision it validates: documentation aligned with the direction of RBI's AI governance guidance. Deployment can be fully on-premise or within India's sovereign cloud infrastructure.
-    </div>
-
-    <div class="path-reg" style="margin-top: 12px;">
-      Outcomes are measured against <strong>your own baseline</strong> during the proof of value; that measurement is the exit criterion.
-    </div>
+    <div class="path-reg" style="margin-top: 10px;"><strong>Judge it on:</strong> actions completed with no rework &middot; refusals caught and explained &middot; cost per action against today &middot; time to trace any decision your audit team picks.</div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">A path you control, to a decision you can defend to the board.</div>
+    <div class="pquote-d">One workflow proves it. <span class="g">The next one goes live the same way.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1728,61 +2100,40 @@ html, body {
 
 
 <!-- ════════════════════════════════════════
-     SLIDE 13  ·  WHY KRIMOS SHIPS
+     SLIDE 13B  ·  STRAIGHT ANSWERS
      ════════════════════════════════════════ -->
 <div class="page dark">
   <div class="dark-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
-    <div class="eyebrow eb-green">The difference</div>
+    <div class="eyebrow eb-green">Straight answers</div>
 
-    <div class="display-md" style="margin-bottom: 12px; max-width: 560px;">
-      Built to survive the risk committee.
-    </div>
-    <p class="sub-d" style="margin-bottom: 24px; max-width: 560px;">There are many AI tools in credit. Most remain in proof-of-concept. Four structural reasons KrimOS is designed to reach production.</p>
-
-    <div class="ships-list">
-      <div class="ships-item gcard">
-        <div class="ships-num">01</div>
-        <div>
-          <div class="ships-title">Built around the whole lifecycle</div>
-          <p class="ships-body">Most AI credit tools serve one workflow: a document tool, a scoring model, a dialler. KrimOS was designed around credit as it actually runs, across every stage.</p>
-        </div>
-      </div>
-      <div class="ships-item gcard">
-        <div class="ships-num">02</div>
-        <div>
-          <div class="ships-title">The audit trail exists at the moment of decision</div>
-          <p class="ships-body">The record of why a decision was allowed to run is written at the moment it runs, before execution. That is the distinction boards and regulators care about.</p>
-        </div>
-      </div>
-      <div class="ships-item gcard">
-        <div class="ships-num">03</div>
-        <div>
-          <div class="ships-title">Sovereignty is the architecture</div>
-          <p class="ships-body">KrimOS runs in your environment from day one, under your controls and your keys. No data leaves without your explicit decision. Cloud, sovereign cloud, or on-premise.</p>
-        </div>
-      </div>
-      <div class="ships-item gcard">
-        <div class="ships-num">04</div>
-        <div>
-          <div class="ships-title">It learns your borrowers</div>
-          <p class="ships-body">Every decision validated in your institution sharpens Kovida for your lending context. The gains compound on your own book, an advantage generic AI has no path to.</p>
-        </div>
-      </div>
+    <div class="display-md" style="margin-bottom: 26px; max-width: 560px;">
+      The questions we hear first.
     </div>
 
-    <div class="path-reg" style="margin-bottom: 10px;">
-      <strong>Provenance.</strong> The founding team built Saarthi.ai (2017–2025): 250M+ voice-AI calls across 50+ banks and NBFCs, 48M users, 0 compliance violations.
+    <div class="faq-set">
+    <div class="rbi-row gcard">
+      <div class="rbi-ask">Do we replace our LOS or LMS?</div>
+      <div class="rbi-ans">No. KrimOS sits on top of them, through their existing APIs and <em>40+ connectors.</em> Nothing to tear out.</div>
     </div>
-
-    <div class="fail-close" style="padding: 18px 28px;">
-      <p>You stay accountable. <span>We make it defensible.</span></p>
+    <div class="rbi-row gcard">
+      <div class="rbi-ask">Can an agent go around the gate?</div>
+      <div class="rbi-ans">No. Agents hold <em>no credentials</em> to your LOS, LMS or payment rails. Every call passes through the gate.</div>
+    </div>
+    <div class="rbi-row gcard">
+      <div class="rbi-ask">Where does our data go?</div>
+      <div class="rbi-ans">Your raw data stays in <em>your chosen deployment, under your keys.</em> Only anonymised patterns reach Kovida, and nothing goes back to any model provider.</div>
+    </div>
+    <div class="rbi-row gcard">
+      <div class="rbi-ask">Who makes the credit decisions?</div>
+      <div class="rbi-ans">Your credit team. KrimOS acts <em>only inside the policy they approve,</em> and everything else goes to them.</div>
+    </div>
     </div>
 
     <div style="flex: 1;"></div>
     <div class="foot-rule-d"></div>
-    <div class="pquote-d">Architecture decides whether a pilot ever reaches production.</div>
+    <div class="pquote-d">The questions get harder in diligence.<br><span class="g">Bring them.</span></div>
     <div class="foot foot-d">
       <span>KrimOS — Introduction</span>
       <span>krim.ai</span>
@@ -1796,20 +2147,20 @@ html, body {
      SLIDE 14  ·  CLOSE
      ════════════════════════════════════════ -->
 <div class="page dark">
-  <div class="p14-art"><img src="../../public/images/harness/harness-gate.png" alt=""></div>
+  <div class="p14-art"><img src="../../public/images/krimos/layers-deck48.jpg" alt=""></div>
   <div class="close-inner">
 
     <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
 
-    <h2 class="close-headline">One runtime.<br>Every stage.<br><span class="os">Proven before it acts.</span></h2>
-    <p class="close-sub">KrimOS is the intelligence runtime for lending institutions that cannot afford to be wrong, and cannot afford to be slow.</p>
+    <h2 class="close-headline">One system.<br>Every stage.<br><span class="os">Validated before it acts.</span></h2>
+    <p class="close-sub">KrimOS is the operating system for lending institutions that cannot afford to be wrong, and cannot afford to be slow.</p>
 
     <div class="close-trio">
       <div class="close-card gcard">
         <div class="tbar"></div>
         <div class="cc-label">Built for India</div>
-        <div class="cc-title">RBI AI governance, from architecture</div>
-        <p class="cc-body">Krim-Nyāya produces a decision trail built for inspection: time-stamped, complete, readable end to end. Designed in from day one.</p>
+        <div class="cc-title">RBI AI governance, built into the architecture</div>
+        <p class="cc-body">Krim-Nyāya records every action and refusal, time-stamped and readable end to end, so an inspector can trace any decision in minutes.</p>
       </div>
       <div class="close-card gcard">
         <div class="tbar"></div>
@@ -1817,28 +2168,23 @@ html, body {
         <div class="cc-title">NVIDIA Inception · DPIIT · STPI</div>
         <p class="cc-body">Member of NVIDIA Inception, recognised under DPIIT's Startup India programme, and incubated by STPI.</p>
       </div>
-      <div class="close-card gcard">
-        <div class="tbar"></div>
-        <div class="cc-label">First step</div>
-        <div class="cc-title">Start with a working session</div>
-        <p class="cc-body">We map your stack and find the first workflow worth automating. No commitment beyond this.</p>
-      </div>
     </div>
 
     <div style="flex: 1;"></div>
 
-    <div class="interlude">Safe Sovereign Superintelligence</div>
+    <div class="interlude">Sovereign Superintelligence, for Safe Automation.</div>
 
     <div style="height: 26px;"></div>
 
     <div class="cta-band">
       <div>
         <div class="cta-line1">Book a working session.</div>
-        <div class="cta-line2">Bring one real lending workflow. We will run it through the validation gate in front of you: every verdict, every reason.</div>
+        <div class="cta-line2">Bring one real workflow. We will run it through the validation gate in front of you, on sample data: every verdict, every reason.</div>
       </div>
       <div style="text-align: right;">
+        <div class="qr-box"><img src="qr-contact.png" alt="Scan to book a working session"></div>
         <div class="cta-email">sales@krim.ai</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #8A94A9; margin-top: 4px; letter-spacing: 0.06em;">krim.ai</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #8A94A9; margin-top: 4px; letter-spacing: 0.06em;">krim.ai/contact</div>
       </div>
     </div>
 
@@ -1846,8 +2192,8 @@ html, body {
 
     <div class="foot-rule-d"></div>
     <div class="foot foot-d">
-      <span>Patna · Bangalore · New York</span>
-      <span>Confidential — for discussion only</span>
+      <span>Bangalore · Patna · New York</span>
+      <span>krim.ai</span>
     </div>
 
   </div>

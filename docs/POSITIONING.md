@@ -22,7 +22,7 @@ We are not abandoning the generality. We are choosing the **front door**.
 
 - **Lead with banking & financial services.** It is the largest, most regulated, most legacy-bound, most AI-anxious market on earth — and the one where Krim's core idea (proof before action) is not a nice-to-have but the unlock.
 - **Lending front-and-center** as the flagship and proving ground — origination → underwriting → servicing → collections → disputes/complaints → compliance reporting. This is where Krim is deepest and where the *World Lending Model* lives.
-- **"Regulated operations" demoted to secondary, then the non-lending domains retired outright (2026-09-16).** The Government and Large Enterprise pages are gone — the site is now entirely lending, deepened by a Loan Products catalogue and a Solutions page (Krimkar & Kira, Video KYC, Voice) rather than widened into adjacent industries.
+- **"Regulated operations" demoted to secondary, then the non-lending domains retired outright (2026-09-16).** The Government and Large Enterprise pages are gone — the site is now entirely lending, deepened by a Loan Products catalogue and a Solutions page (Kira, Video KYC, Voice) rather than widened into adjacent industries.
 - **The hero and tab title evolve** (user-approved: "evolve them"). Locked candidate below; final wording is signed off at the site phase, not unilaterally rewritten.
 
 This is a return to focus, not a pivot in substance. The product was always sharpest aimed at lending; the "regulated operations" generalisation made the homepage abstract. Banking-led makes the first ten seconds concrete: *a CRO reads the homepage and sees their own problem.*
@@ -80,7 +80,7 @@ Frame **Krim-Nyāya** precisely: a **control aligned with the combined regulator
 
 ## 4. The four strategic wedges (how every page should argue)
 
-1. **Own *validated-before-it-acts*, not *agentic*.** Concede the agentic future, then win on the only version of it a bank can ship. Lead with proof, not autonomy.
+1. **Own *validated-before-it-acts*, not *agentic*.** Concede the agentic future, then win on the only version of it a bank can ship. Lead with proof, not autonomy. *(Exception, owner-decided 2026-12-01: the homepage hero and KrimOS lockup use "Safe Autonomy" and "Agent Operating System". See the dated note in §11. This wedge still governs all body copy.)*
 2. **Sovereignty as the closing argument.** Provider concentration (73/44/33), RBI localisation, EU jurisdiction — the system runs inside the bank's perimeter, no foreign API in the loop. Don't open with it; close with it. *Sovereign by construction.*
 3. **Attack the deployment chasm incumbents can't close.** 95% of pilots don't ship; Krim ships because validation makes deployment *safe*, and "no rip, no replace" makes it *fast*. We don't compete on model benchmarks; we compete on *what survives the risk committee.*
 4. **Anchor ROI in cost-defence + control.** What actually excites an executive is defending the eroding status quo and running the operation with confidence (~$170B / 9% profit-pool erosion; 51% cost-to-income; 12-touch loans) — *that* gets the meeting. **Widening access is a true, positive by-product — keep it SUPER soft and secondary** (user steer): mention it once, lightly, as a good outcome of safer, lower-cost lending; it is **not** the reason buyers adopt Krim, and it must never be a headline "mission." **Verify the $5.7T / MSME-gap figures before any external use.**
@@ -94,9 +94,9 @@ KrimOS is unchanged in architecture; what changes is that **every layer is now d
 - **Kendra — the brain of the bank's AI.** The governed runtime where the institution's lending intelligence lives. Two modules carry the USPs: **Krim-Nyāya** (pre-execution validation — every credit decision, customer message, disbursement or collection action cleared against policy, fair-lending and model-risk rules *before* it happens) and **Krim-Learn** (the institution's outcomes — every approval, cure, default, dispute — compounding into the **World Lending Model**). The other Kendra modules (Core, Karya, Fabric, Govern, Ledger, Sense) make it run, schedule, carry the per-jurisdiction ruleset, govern access, meter every action, and perceive the operation's state.
 - **Kriya — the vocabulary of lending actions.** 250+ validated, credit-native primitives (pull a bureau report, price a facility, send a Reg-B adverse-action notice, schedule a collections call within FDCPA hours…). Each is the smallest unit that can be validated and attributed. A bank's processes are *composed* from these, not hand-coded.
 - **Karta — the lending co-workers.** The named AI workers built from Kriya and held to measured outcomes — origination, underwriting support, servicing, collections (cure), disputes, audit, reporting. The "agentic workforce," but every one of them acts only through validated primitives.
-- **Kupa — the command center for lending operations.** Where the bank's teams supervise, configure, intervene and audit the AI workforce — *See · Set · Step in · Prove.* The human-in-command surface that satisfies the supervisor and the examiner.
+- **Kula — the command center for lending operations.** Where the bank's teams supervise, configure, intervene and audit the AI workforce — *See · Set · Step in · Prove.* The human-in-command surface that satisfies the supervisor and the examiner.
 - **Kula — the enterprise interface.** Plain-language access for the bank's own people; each user meets a role-tailored digital twin. (An interface, not a mind.)
-- **Kira + Krimkar — the customer interface.** The AI advisor a borrower meets across channels, in the Krimkar app. Safe to put in front of customers *because* every action it takes is validated. (An interface, not a mind.)
+- **Kira — the customer interface.** The AI advisor a borrower meets across channels, in the app. Safe to put in front of customers *because* every action it takes is validated. (An interface, not a mind.)
 
 **The USP stack, in banking terms (be clever about these — they are the differentiation):**
 *(Ordered by how defensible each is today — strongest/real-now first, per thesis §7. Lead the site with the top rows; treat the World Lending Model as the dividend, not the opener.)*
@@ -125,7 +125,7 @@ KrimOS is unchanged in architecture; what changes is that **every layer is now d
 
 - **Lending — the only domain.** Deeply documented; the homepage's centre of gravity; home of the World Lending Model.
 - **Loan Products** — the catalogue: the major loan products KrimOS runs, and how the same validated lifecycle engine treats each differently (underwriting signals, compliance framework, servicing cadence, collections path).
-- **Solutions** — tangible, demoable capabilities: Krimkar & Kira (the customer app + advisor), Video KYC, Voice (Vox-In/Vox-Out servicing & collections calls).
+- **Solutions** — tangible, demoable capabilities — the borrower app, Kira (the customer advisor), Video KYC, Voice, the operator console, the studios, supply-chain finance, and access/audit. Only what can be shown on a screen (expanded 2026-10-15; see docs/copy/solutions.md §6). Video KYC, Voice (Vox-In/Vox-Out servicing & collections calls).
 - **Government · Large Enterprise · MSME are retired as pages.** The owner's call: a site this focused should not spend nav weight or homepage real-estate on adjacent industries. MSME survives only as a loan-product category (business loan) and a buyer-type option in the contact form — not a domain.
 
 ---
@@ -200,9 +200,9 @@ A brutal review found the imported critic rules confused "don't fabricate" with 
 ### Approved product scope & capabilities (2026-06, user-confirmed — the site MAY claim these)
 *Reasoned independently from how lending operations work + the platform's real architecture, then user-approved. Encode as the claim scope; krim-content stays the hard-number ceiling.*
 - **Full lending lifecycle, as real.** AI co-workers (Karta) run **origination/onboarding** (intake, KYC + document collection, chasing stalled applications), **underwriting support**, **servicing** (balances, payments, hardship/restructure, renewals), **collections/cure**, and **disputes/complaints** — across **voice, SMS, email, WhatsApp, in-app**, **multilingual (incl. Indian languages)**. **The credit decision stays with the institution** (frame as control the buyer keeps); a fully **autonomous AI underwriter** is the World-Lending-Model **direction**.
-- **Management-intelligence layer, as real.** Kupa + Kula give leadership a portfolio window — **early-warning on deteriorating segments, roll-rate / cure-rate / cost-to-collect dashboards, cohort/vintage analysis, and champion/challenger strategy testing.** Management is a **user**, not just the buyer.
+- **Management-intelligence layer, as real.** Kula gives leadership a portfolio window — **early-warning on deteriorating segments, roll-rate / cure-rate / cost-to-collect dashboards, cohort/vintage analysis, and champion/challenger strategy testing.** Management is a **user**, not just the buyer.
 - **World Lending Model as a forward tool** — simulate-before-you-act / strategy optimisation may be mentioned **broadly, as part of the model's evolving capabilities — not headlined** (user steer).
-- **Operational depth (real; feature where useful):** consent/DNC/contact-window management, segmentation + behavioural profiling, payment orchestration + plans, knowledge-base grounding, BI/reporting, role-based access, sovereign / hybrid / managed deployment, 40+ connectors (core · LOS · LMS · dialer · CRM · data).
+- **Operational depth (real; feature where useful):** consent/DNC/contact-window management, segmentation + behavioural profiling, payment orchestration + plans, knowledge-base grounding, BI/reporting, role-based access, sovereign / hybrid / managed deployment, and direct integrations across credit bureaus, account aggregators, KYC, payments, NACH, e-sign and CRM, with bulk data by secure SFTP. **Not real, never claim:** core / LOS / LMS connectors, a link to the lender’s own telephony, a connector count, or write-back to a lender system of record (verified against origin/GTM, 2026-12-16).
 
 ---
 
@@ -214,9 +214,50 @@ The site has three words for the market and they are **not** interchangeable. Di
 
 | Word | What it's for | Where it goes |
 |---|---|---|
-| **Banking** | the market & the ambition, in one punchy word | heroes, big statements (e.g. *"Safe Superintelligence for Autonomous Banking"*) |
+| **Banking** | the market & the ambition, in one punchy word | big statements, company/vision/investor-facing copy. **Not the homepage H1 while the site is lending-only** — see the 2026-12-01 note below. The old worked example *"Safe Superintelligence for Autonomous Banking"* is **retired**: it contradicts §3 (we concede *agentic*/autonomy and win on *provable*) |
 | **Banking & financial services** | the formal category descriptor | **once per page max** — meta/OG descriptions, JSON-LD, the "who we serve" line. Too long for headlines |
-| **Lending** | the flagship & proving ground — where we go concrete and deep | capabilities, the lifecycle, the World Lending Model, proof, domain depth. When a CRO must see *their actual operation* |
+| **Lending** | the flagship & proving ground — where we go concrete and deep | capabilities, the lifecycle, the World Lending Model, proof, domain depth. When a CRO must see *their actual operation* — **and the homepage H1** (2026-12-01) |
 | **Regulated operations** | the horizon / generalisation (no dedicated pages since 2026-09-16 — Government and Large Enterprise retired) | secondary, sparingly, **never the lead** |
+
+> **`[OWNER DECISION 2026-12-07 — SUPERSEDES THE 2026-12-01 NOTE BELOW]`
+> Reverted to the original hero copy.** Live H1: **"Sovereign
+> Superintelligence for Safe Autonomy"** (three lines, no "in Lending").
+> Lockup beneath it: **"KrimOS — All-in-one agent solutions for lending
+> services."** The closing tagline tracks it: "Sovereign superintelligence,
+> for safe autonomy." The owner asked for the revert directly; it is not an
+> oversight, so do not restore the lending H1 without being asked. The
+> reasoning that produced the 2026-12-01 version is kept below because it
+> still describes the site accurately — only the H1 decision changed.
+>
+> ---
+>
+> **`[OWNER DECISION 2026-12-01 — SUPERSEDED 2026-12-07]` The homepage H1
+> names LENDING, not Banking.**
+> H1 as it then stood: **"Sovereign Superintelligence for Safe Autonomy in Lending."**
+> Lockup beneath it: **"KrimOS — The Agent Operating System for Lending."**
+>
+> Why this does not contradict §11 so much as update it: §11 was written in
+> 2026-06, when the site still carried Government, Large Enterprise and a
+> banking-&-FS umbrella. §7 (2026-09-16) made the site **lending-only**. On a
+> lending-only site a "Banking" H1 writes a promissory note every page below it
+> fails to pay, and §1's own diagnosis — that abstraction makes the first ten
+> seconds vague — now applies to *banking* itself. `krim-content.md` already
+> describes the product as "lending **front-and-center**"; this is that, applied
+> to the H1.
+>
+> **Two live tensions, recorded deliberately rather than quietly resolved:**
+> the H1 says *Autonomy* and the lockup says *Agent*, and §3/§4.1 say Krim
+> concedes both words and wins on *provable*. The owner was shown §3 verbatim
+> and chose these anyway. The strategy below is unchanged and still governs body
+> copy; the hero is a deliberate exception. **Do not "fix" the hero to match §3
+> without checking with the owner** — that round trip has already been made.
+>
+> Phrasings rejected on the way here, so they are not retried: *"for Safe
+> Lending"* and *"Safe Lending Automation"* (the rendered line reads "for Safe
+> Lending"; "safe lending" is prudential language the docs bar in three places,
+> incl. WORLD-LENDING-MODEL-THESIS §155 "never 'safe'"); *"for Autonomous
+> Lending"* and *"Lending Autonomy"* (claim autonomous underwriting, which is
+> DIRECTION-only); *"Safe Autonomy **of** Lending"* (the preposition matters —
+> "of" makes the lending autonomous, "in" scopes where the system operates).
 
 **Rule of thumb:** naming the *market or ambition* → **Banking**. Being *concrete about the product* → **Lending**. The formal SEO/identity line → **banking & financial services**. The broader reach beyond banking → **regulated operations** (secondary). "Regulated operations" as a *lead* descriptor is retired (POSITIONING §1) — purge it from page metadata/H1s when found.

@@ -42,7 +42,7 @@ export default function Error({
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
               <button
                 onClick={reset}
-                className="inline-block rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:bg-mint-bright hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim motion-reduce:hover:translate-y-0"
+                className="inline-block rounded bg-cta px-7 py-3.5 font-sans text-[15px] font-medium text-on-cta transition-all duration-fast ease-standard hover:bg-cta-hover hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim motion-reduce:hover:translate-y-0"
               >
                 Try again
               </button>

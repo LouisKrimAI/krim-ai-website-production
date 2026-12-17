@@ -18,7 +18,7 @@ export default function SiteFooter() {
       {/* the one allowed divider — a luminous mint hairline marking the footer */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_8%,rgba(0,255,178,0.55)_50%,transparent_92%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_8%,rgb(var(--c-mint)_/_0.55)_50%,transparent_92%)]"
       />
 
       <div className="relative mx-auto max-w-site px-6 py-16 md:px-10 md:py-20">
@@ -29,7 +29,7 @@ export default function SiteFooter() {
           </h2>
           <Link
             href={DEMO_HREF}
-            className="inline-block shrink-0 self-start rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:bg-mint-bright motion-reduce:hover:translate-y-0 md:self-end"
+            className="inline-block shrink-0 self-start rounded bg-cta px-7 py-3.5 font-sans text-[15px] font-medium text-on-cta transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:bg-cta-hover motion-reduce:hover:translate-y-0 md:self-end"
           >
             Book a demo
           </Link>
@@ -44,7 +44,7 @@ export default function SiteFooter() {
                   padding so the rhythm holds while each row's hit box grows */}
               <Link
                 href={col.href}
-                className="inline-block py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3 transition-colors hover:text-mint"
+                className="inline-flex min-h-11 items-center font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3 transition-colors hover:text-mint"
               >
                 {col.title}
               </Link>
@@ -53,7 +53,7 @@ export default function SiteFooter() {
                   <li key={r.href}>
                     <Link
                       href={r.href}
-                      className="inline-block py-[7px] font-sans text-[14.5px] text-ink-2 transition-colors hover:text-ink"
+                      className="inline-flex min-h-11 items-center font-sans text-body-sm text-ink-2 transition-colors hover:text-ink"
                     >
                       {r.label}
                     </Link>
@@ -79,7 +79,7 @@ export default function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Krim on LinkedIn"
-              className="-m-1 p-3 text-ink-2 transition-colors hover:text-mint"
+              className="-m-1 inline-flex h-11 w-11 items-center justify-center text-ink-2 transition-colors hover:text-mint"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
@@ -90,7 +90,7 @@ export default function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Krim on X"
-              className="-m-1 p-3 text-ink-2 transition-colors hover:text-mint"
+              className="-m-1 inline-flex h-11 w-11 items-center justify-center text-ink-2 transition-colors hover:text-mint"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -103,14 +103,14 @@ export default function SiteFooter() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-3">
             <span>© {new Date().getFullYear()} Krim</span>
-            <a href="/privacy" className="inline-block py-2 transition-colors hover:text-ink-2">
+            <a href="/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-ink-2">
               Privacy
             </a>
-            <a href="/terms" className="inline-block py-2 transition-colors hover:text-ink-2">
+            <a href="/terms" className="inline-flex min-h-11 items-center transition-colors hover:text-ink-2">
               Terms
             </a>
           </div>
-          <RegionSwitcher />
+          <RegionSwitcher placement="up" />
         </div>
       </div>
     </footer>

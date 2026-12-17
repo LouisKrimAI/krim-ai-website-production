@@ -21,7 +21,7 @@ const DEPLOYMENTS = [
   {
     name: 'Sovereign on-prem',
     note: 'Default · regulated lenders',
-    body: 'The full stack runs inside your data centre. Data, model weights, orchestration and telemetry stay behind your perimeter. Nothing leaves.',
+    body: 'The full stack runs inside your data centre. Data, model weights and orchestration stay behind your perimeter. Nothing leaves.',
     primary: true,
   },
   {
@@ -45,7 +45,7 @@ const POSTURE = [
     body: 'Encrypted at rest and in transit across the whole stack, with no plaintext gaps.',
   },
   {
-    title: 'Granular RBAC',
+    title: 'Access, role by role',
     body: 'Role-based access on every action, recorded in the trail it governs.',
   },
   {
@@ -58,23 +58,68 @@ const POSTURE = [
   },
   {
     title: 'Sealed, immutable trail',
-    body: 'Every action streams to a sealed, append-only, court-admissible record.',
+    body: 'Every action streams to a sealed, append-only, tamper-evident record.',
     accent: true,
+  },
+]
+
+// ---- administrative governance (platform RBAC · tenancy · quorum approval) ----
+// The "who can do what, and who approved that?" question a security questionnaire
+// opens with. Body budget: 144–160 chars; titles 27–29 chars. Both were tuned by
+// measuring, not by eye, because the set rags at a DIFFERENT width than it reads
+// wrong at (HOUSE-STYLE §14): at 1024 the columns are ~232px and every title takes
+// two lines and every body six; at 1440 they are ~304px and it is one and five.
+// Equal at one width is not equal at the other — a title that fits on one line at
+// 1440 and a body 20 chars longer than its siblings both cost a line somewhere.
+// Verified level at 1024 / 1180 / 1440 (card bodies end on the same pixel at each).
+const ADMIN_CONTROLS = [
+  {
+    title: 'Nothing granted by accident',
+    body: (
+      <>
+        Roles are built from templates across{' '}
+        <span className="text-ink">57 permission modules</span>, each with twelve actions. When two
+        grants collide, the senior role wins every time.
+      </>
+    ),
+  },
+  {
+    title: 'No tenant ever sees another',
+    body: (
+      <>
+        A record held by a different institution{' '}
+        <span className="text-ink">never surfaces at all</span>. Isolation lives in the data model,
+        so no query can reach a record your institution does not own.
+      </>
+    ),
+  },
+  {
+    title: 'A colleague has to approve it',
+    body: (
+      <>
+        Treasury rate resets, loan-product terms, collateral waivers and holiday calendars all wait
+        for a <span className="text-mint">second pair of eyes</span> before anything takes effect.
+      </>
+    ),
   },
 ]
 
 // ---- security & compliance standards — architecture designed around these frameworks ----
 // Mix of international standards and the banking/data frameworks a security team checks for.
-const STANDARDS = [
-  { label: 'SOC 2 Type II', kind: 'Information security' },
-  { label: 'ISO 27001', kind: 'Information security' },
-  { label: 'PCI DSS', kind: 'Payments security' },
-  { label: 'RBI Cyber Security Framework', kind: 'Banking security' },
-  { label: 'CERT-In', kind: 'Cybersecurity' },
-  { label: 'DPDP Act 2023', kind: 'Data protection' },
-  { label: 'IT Act 2000', kind: 'Data protection' },
-  { label: 'GDPR', kind: 'Data protection' },
-  { label: 'NIST AI RMF', kind: 'AI governance' },
+//
+// Rendered as a grouped, typeset list rather than nine equal glass cards. The card grid read
+// as a certification wall — the visual grammar of attestations we hold — while the copy says
+// "designed around". A security lead who reads the cards as certificates and then asks for
+// the report is a lost shortlist. The list states the same frameworks in the register the
+// sentence actually means. Grouping also kills the blandest block on the site: nine identical
+// bordered rectangles carrying the page's credibility payload in 17px type.
+const STANDARD_GROUPS = [
+  { kind: 'Information security', items: ['SOC 2 Type II', 'ISO 27001'] },
+  { kind: 'Payments security', items: ['PCI DSS'] },
+  { kind: 'Banking security', items: ['RBI Cyber Security Framework'] },
+  { kind: 'Cybersecurity', items: ['CERT-In'] },
+  { kind: 'Data protection', items: ['DPDP Act 2023', 'IT Act 2000', 'GDPR'] },
+  { kind: 'AI governance', items: ['NIST AI RMF'] },
 ]
 
 export default function TrustBody({ compliance }: { compliance: ComplianceContent }) {
@@ -83,14 +128,14 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
       {/* ---- 1 · Hero — answer-first: sovereign by construction ---- */}
       <Section className="!pt-24 !pb-24 min-h-[85vh] flex items-center [&>div]:w-full">
         <div className="mx-auto max-w-[860px] text-center">
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>Inside your walls</Eyebrow>
             <h1 className="mt-5 font-serif text-display-hero text-ink">
               <span className="block"><span className="text-grad-carved">Sovereign</span> by construction.</span>
               <span className="block">Auditable by default.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.12}>
+          <Reveal delay={0.12} ground>
             <p className="mx-auto mt-7 max-w-[52ch] font-sans text-body-lg text-ink-2">
               KrimOS runs <span className="text-ink">inside your perimeter</span>, on-prem by
               preference. Data, model weights and orchestration stay behind your wall.{' '}
@@ -102,7 +147,7 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
 
       {/* ---- 2 · Deployment — three models, on-prem the hero ---- */}
       <Section hairline>
-        <Reveal>
+        <Reveal ground>
           <Eyebrow>Where it runs</Eyebrow>
           <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
             Your walls are the boundary: three ways to honour them.
@@ -112,7 +157,7 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
             others exist for those who want them. The guarantees never change.
           </p>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {DEPLOYMENTS.map((d, i) => (
             <Reveal key={d.name} delay={i * 0.1}>
               <div className={`glass lume relative h-full p-7 md:p-8 ${d.primary ? 'glass-mint' : ''}`}>
@@ -120,12 +165,15 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
                   aria-hidden
                   className={`block h-[3px] w-12 rounded-full ${d.primary ? 'bg-mint' : 'bg-mint/45'}`}
                 />
-                <h3 className="mt-6 font-serif text-[1.5rem] leading-tight text-ink">{d.name}</h3>
+                <h3 className="mt-6 font-serif text-display-4 text-ink">{d.name}</h3>
                 <p className="mt-3 font-sans text-body text-ink-2">{d.body}</p>
+                {/* Out of flow. In flow this badge existed on one card of three
+                    and charged the other two its height as trapped space at the
+                    bottom of the set — a "ringer" cell. */}
                 {d.primary && (
-                  <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mint">
+                  <span className="absolute right-7 top-7 font-mono text-label-micro uppercase tracking-[0.18em] text-mint md:right-8 md:top-8">
                     Default
-                  </p>
+                  </span>
                 )}
               </div>
             </Reveal>
@@ -135,14 +183,13 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
 
       {/* ---- 3 · Security posture ---- */}
       <Section hairline>
-        <Reveal>
-          <Eyebrow>The posture</Eyebrow>
+        <Reveal ground>
+          <Eyebrow>Nothing to bolt on</Eyebrow>
           <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
-            Security, built into the runtime.
+            The controls a security review asks for, already in the runtime.
           </h2>
           <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
-            Encryption, access, isolation and a sealed audit trail: the controls a regulated buyer
-            checks first, engineered in from the start.
+            Encryption, access, isolation and a sealed audit trail, engineered in from the start.
           </p>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-6">
@@ -150,14 +197,14 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
             <Reveal
               key={p.title}
               delay={(i % 3) * 0.08}
-              className={`lg:col-span-2 ${i === 3 ? 'lg:col-start-2' : ''}`}
+              className="lg:col-span-2"
             >
               <div className={`glass lume flex h-full flex-col p-7 ${p.accent ? 'glass-mint' : ''}`}>
                 <span
                   aria-hidden
                   className={`block h-[3px] w-12 rounded-full ${p.accent ? 'bg-mint' : 'bg-mint/45'}`}
                 />
-                <h3 className="mt-6 font-serif text-[1.35rem] leading-tight text-ink">{p.title}</h3>
+                <h3 className="mt-6 font-serif text-display-4 text-ink">{p.title}</h3>
                 <p className="mt-3 font-sans text-body text-ink-2">{p.body}</p>
               </div>
             </Reveal>
@@ -165,32 +212,93 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
         </div>
       </Section>
 
-      {/* ---- 4 · Encoded jurisdictions — centred headline + global jurisdiction tabs ---- */}
+      {/* ---- 4 · Administrative governance — roles, tenancy, quorum approval ---- */}
+      <Section hairline>
+        <Reveal ground>
+          <Eyebrow>Hands on the controls</Eyebrow>
+          <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
+            Every administrator works inside a role, and no one changes the rules alone.
+          </h2>
+          <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
+            Your administrators are governed as precisely as your agents. Every permission is{' '}
+            <span className="text-mint">enforced in the runtime</span>, and every privileged change
+            is recorded as it happens.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {ADMIN_CONTROLS.map((c, i) => (
+            <Reveal key={c.title} delay={i * 0.1} className="h-full">
+              <div className="glass lume h-full p-7 md:p-8">
+                <span aria-hidden className="block h-[3px] w-12 rounded-full bg-mint/45" />
+                <h3 className="mt-6 font-serif text-display-4 text-ink">{c.title}</h3>
+                <p className="mt-3 font-sans text-body text-ink-2">{c.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.12}>
+          <GlassCard accent className="mt-5 p-8 md:p-10">
+            <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12">
+              <div>
+                <p className="font-mono text-label-micro uppercase text-ink-3">Quorum, enforced</p>
+                <p className="mt-5 font-serif text-display-2 text-ink">
+                  Once quorum approval is required, KrimOS{' '}
+                  <span className="text-gold">refuses to start</span> without it.
+                </p>
+              </div>
+              <div className="font-sans text-body text-ink-2 lg:border-l lg:border-soft lg:pl-12">
+                <p>
+                  A control that can be switched off quietly is no control at all. This one takes the
+                  platform down with it, and the approvers&rsquo; votes are the only record that
+                  counts, so a risk committee can be sure the chain it signed off on is the one
+                  running.
+                </p>
+                <p className="mt-5">
+                  Enforcement is checked by the build. KrimOS keeps a census of the permissions it
+                  enforces and{' '}
+                  <span className="text-mint">fails its own build</span> if the admin console ever
+                  offers one it does not. The same gate blocks code that reads another
+                  institution&rsquo;s record without an ownership check, and guards every write to
+                  the audit chain, where{' '}
+                  <span className="text-ink">a primary log and nine domain trails</span> hold the
+                  history.
+                </p>
+              </div>
+            </div>
+          </GlassCard>
+        </Reveal>
+      </Section>
+
+      {/* ---- 5 · Encoded jurisdictions — centred headline + global jurisdiction tabs ---- */}
       <Section hairline>
         <div className="mx-auto max-w-[760px] text-center">
-          <Reveal>
-            <Eyebrow>The law, encoded</Eyebrow>
+          <Reveal ground>
+            <Eyebrow>{compliance.eyebrow ?? 'The law, encoded'}</Eyebrow>
             <h2 className="mt-4 font-serif text-display-1 text-ink">
-              The rules live in the runtime, and gate every action.
+              {compliance.heading ?? 'The rules live in the runtime, and gate every action.'}
             </h2>
             <p className="mx-auto mt-6 max-w-[58ch] font-sans text-body-lg text-ink-2">
-              Each market&rsquo;s sectoral law is encoded in Krim-Fabric and enforced before an
-              action can fire, so a lender in any jurisdiction inherits{' '}
-              <span className="text-mint">the rules already in place</span>, updated as they change
-              without restarting the runtime.
-              {compliance.note && <span className="text-ink"> {compliance.note}</span>}
+              {compliance.intro ?? (
+                <>
+                  Each market&rsquo;s sectoral law is encoded in Krim-Fabric and enforced before an
+                  action can fire, so a lender in any jurisdiction inherits{' '}
+                  <span className="text-mint">the rules already in place</span>, updated as they change
+                  without restarting the runtime.
+                  {compliance.note && <span className="text-ink"> {compliance.note}</span>}
+                </>
+              )}
             </p>
           </Reveal>
         </div>
         <Reveal delay={0.12}>
-          <JurisdictionTabs items={compliance.jurisdictions} />
+          <JurisdictionTabs items={compliance.jurisdictions} designedLabel={compliance.designedLabel} />
         </Reveal>
       </Section>
 
-      {/* ---- 5 · The audit experience — Krim-Ledger replay ---- */}
+      {/* ---- 6 · The audit experience — Krim-Ledger replay ---- */}
       <Section hairline>
         <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr]">
-          <Reveal>
+          <Reveal ground>
             <div>
               <Eyebrow>The audit experience</Eyebrow>
               <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
@@ -208,7 +316,7 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
           </Reveal>
           <Reveal delay={0.12}>
             <GlassCard accent className="p-8 md:p-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+              <p className="font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3">
                 One record carries
               </p>
               <ul className="mt-6 space-y-4">
@@ -225,7 +333,7 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
                   </li>
                 ))}
               </ul>
-              <p className="mt-7 border-t border-soft pt-6 font-serif text-[1.15rem] leading-snug text-ink">
+              <p className="mt-7 border-t border-soft pt-6 font-serif text-display-4 text-ink">
                 Pre-execution, not post-audit. The proof is recorded as the work runs.
               </p>
             </GlassCard>
@@ -233,42 +341,39 @@ export default function TrustBody({ compliance }: { compliance: ComplianceConten
         </div>
       </Section>
 
-      {/* ---- 6 · Security & compliance standards ---- */}
+      {/* ---- 7 · Security & compliance standards ---- */}
       <Section hairline>
-        <Reveal>
+        <Reveal ground>
           <Eyebrow>Security standards</Eyebrow>
           <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
             Designed around the standards your security team will recognise.
           </h2>
           <p className="mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
-            Our security architecture is designed around the controls and frameworks your security
-            and compliance teams will recognise, across information security, data protection and
-            AI governance.
+            We name the frameworks our architecture is built against, not certificates we hold.
+            Your security team can see how each one is implemented, in the deployment we stand up
+            for your pilot.
           </p>
         </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {STANDARDS.map((s, i) => (
-            <Reveal key={s.label} delay={(i % 3) * 0.07}>
-              <div className="glass lume flex h-full items-center gap-4 rounded-lg p-5">
-                <span
-                  aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03]"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-ink-3" />
-                </span>
-                <div>
-                  <p className="font-serif text-[1.15rem] leading-tight text-ink">{s.label}</p>
-                  <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
-                    {s.kind}
-                  </p>
-                </div>
+        <Reveal>
+          <dl className="mt-12 max-w-[820px] border-t border-soft">
+            {STANDARD_GROUPS.map((g) => (
+              <div
+                key={g.kind}
+                className="grid gap-x-8 gap-y-2 border-b border-soft py-5 md:grid-cols-[minmax(0,14rem)_1fr] md:items-baseline md:py-6"
+              >
+                <dt className="font-mono text-label-micro uppercase tracking-[0.16em] text-ink-3">
+                  {g.kind}
+                </dt>
+                <dd className="font-serif text-display-4 leading-snug text-ink">
+                  {g.items.join(' · ')}
+                </dd>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </Reveal>
       </Section>
 
-      {/* ---- 7 · Close ---- */}
+      {/* ---- 8 · Close ---- */}
       <Section hairline>
         <Reveal>
           <GlassCard className="mx-auto max-w-[760px] p-10 text-center md:p-14">

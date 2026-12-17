@@ -34,12 +34,31 @@ export function postBySlug(slug: string): Post {
 }
 
 /** Page metadata derived from the post record. `title` override changes the
- *  <head> title only (for SEO-tuned tab titles); og:title stays the real one. */
-export function articleMetadata(post: Post, overrides?: { title?: string }): Metadata {
+ *  <head> title only (for SEO-tuned tab titles); og:title stays the real one.
+ *  `description` override exists because a dek and a meta description are not
+ *  the same job: the dek is the on-page standfirst and runs long, while a meta
+ *  description has to survive SERP truncation at ~155 chars. Unset, the dek is
+ *  still used — no existing article changes. */
+export function articleMetadata(
+  post: Post,
+  overrides?: { title?: string; description?: string },
+): Metadata {
+  const shareImage = post.ogImage ?? post.image ?? '/opengraph-image'
   return {
     title: overrides?.title ?? post.title,
-    description: post.dek,
+    description: overrides?.description ?? post.dek,
+    // Held back until sign-off (see Post.draft).
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: `${SITE}/insights/${post.slug}` },
+    // Without this, a page-level openGraph export leaves the root's
+    // twitter block (app/layout.tsx) in force — which carries no images,
+    // so X/Twitter fell back to the site-wide card and never used `ogImage`.
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: overrides?.description ?? post.dek,
+      images: [shareImage],
+    },
     openGraph: {
       title: post.title,
       description: post.dek,
@@ -51,7 +70,7 @@ export function articleMetadata(post: Post, overrides?: { title?: string }): Met
       // sometimes a transparent asset designed to float on the dark canvas,
       // which renders on a WHITE background in WhatsApp/iMessage/Slack link
       // previews (they flatten alpha themselves; the page never gets to).
-      images: [post.ogImage ?? post.image ?? '/opengraph-image'],
+      images: [shareImage],
     },
   }
 }
@@ -139,7 +158,7 @@ export default function ArticleShell({
               <p className="mx-auto mt-7 max-w-[60ch] font-sans text-body-lg text-ink-2">{post.dek}</p>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.16em] text-ink-3">
+              <p className="mt-8 font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">
                 By Krim · {dateLong.format(new Date(post.date))} · {post.readingMinutes} min read
               </p>
             </Reveal>
@@ -168,7 +187,7 @@ export default function ArticleShell({
             {/* Keep reading */}
             <Reveal>
               <div className="mt-14 border-t border-soft pt-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Keep reading</p>
+                <p className="font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">Keep reading</p>
                 <div className="mt-4 grid gap-3">
                   {relatedPosts.map((r) => (
                     <Link
@@ -190,7 +209,7 @@ export default function ArticleShell({
             {/* Sources */}
             {sources && sources.length > 0 && (
               <div className="mt-12 border-t border-soft pt-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">Sources</p>
+                <p className="font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">Sources</p>
                 <ul className="mt-4 space-y-2 font-mono text-[12px] leading-relaxed text-ink-3">
                   {sources.map((s) => (
                     <li key={s.href}>

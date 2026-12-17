@@ -42,7 +42,17 @@ import { REGIONAL_PATHS, REGION_COOKIE, isLiveRegion, parseRegionalPath, regionF
 // so every region stays independently crawlable and indexable (this is also the
 // reason this whole system uses distinct URLs per region rather than an
 // invisible same-URL content swap).
-const CRAWLER_UA = /GPTBot|OAI-SearchBot|ClaudeBot|Claude-User|PerplexityBot|Googlebot|Google-Extended|Bingbot|bingbot/i
+//
+// Social unfurlers belong here too, and were missing until 2026-12-12. They follow
+// redirects, so a shared https://www.krim.ai/ link was resolving to /us (or /in) and
+// the card rendered "Krim for United States" instead of the owner-set homepage title.
+// Every LinkedIn, X, Slack and WhatsApp share of the homepage showed a region-stamped
+// preview. These agents don't all self-identify as bots, so they need naming explicitly.
+//
+// The generic `bot|crawler|spider` tail catches the long tail that does self-identify;
+// everything before it is an agent whose UA string contains none of those words.
+const CRAWLER_UA =
+  /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|PerplexityBot|Perplexity-User|Googlebot|Google-Extended|GoogleOther|Google-InspectionTool|Google-CloudVertexBot|Storebot-Google|Bingbot|bingbot|Applebot|meta-externalagent|Amazonbot|CCBot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Embedly|Iframely|SkypeUriPreview|redditbot|Bytespider|DuckDuckBot|YandexBot|bot|crawler|spider/i
 
 export const config = {
   matcher: [

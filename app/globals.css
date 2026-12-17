@@ -7,44 +7,163 @@
    One dark canvas · cyan = thinking · mint = validated · gold = exception
    ============================================================ */
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   COLOUR TOKENS — authored once per theme, consumed everywhere.
+
+   Two channel conventions live here deliberately. Do not "tidy" them into one:
+
+   · --c-*     SPACE-separated.  Consumed ONLY by tailwind.config.ts in the form
+               rgb(var(--c-mint) / <alpha-value>). Tailwind injects opacity by
+               parsing the configured colour, so a bare var() silently emits a
+               fully-opaque colour — `bg-mint/70` would look wrong with no build
+               error. The <alpha-value> placeholder fixes that, and it requires
+               modern slash syntax, which requires space-separated channels.
+   · --*-rgb   COMMA-separated. The older convention established by .op-chip and
+               fed into the component-local --rgb variable (see .hue-panel,
+               .lc-chip, LoanMeridian, LoanProductsBody). Those call sites use
+               rgba(var(--rgb), a), which needs commas. Changing them would mean
+               touching 26 CSS rules and 8 injection sites for no gain.
+
+   Both are overridden together in the light block below, so they cannot drift.
+   ═══════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* Base / surfaces */
-  --bg:             #09090C;
-  --bg-deep:        #04060C;
-  --surface:        #101116;
-  --surface-raised: #15171D;
+  /* ---- channels (space) — the Tailwind palette reads these ---- */
+  --c-bg:             9 9 12;
+  --c-bg-deep:        4 6 12;
+  /* The colour the backdrop is quieted TO behind copy (HOUSE-STYLE §15). On
+     dark the ring composites `lighter`, so the eraser has to subtract: deeper
+     than the page, reading as the void opening behind the words. */
+  --c-ground:         4 6 12;
+  --c-surface:        16 17 22;
+  --c-surface-raised: 21 23 29;
+  --c-text:           246 246 244;
+  --c-text-2:         169 173 182;
+  --c-text-3:         130 135 145;
+  --c-mint:           0 255 178;
+  --c-mint-bright:    92 255 203;
+  --c-mint-dim:       0 201 140;
+  --c-mint-deep:      10 107 78;
+  --c-on-mint:        4 19 13;
+  --c-gold:           200 161 74;
+  --c-gold-dim:       168 132 58;
+  --c-cyan:           57 214 255;
+  --c-orb-stroke:     57 214 255;
+  --c-orb-glow:       191 239 255;
+  --c-azure:          96 165 250;
+  --c-fail:           229 72 77;
 
-  /* Borders */
-  --border:         rgba(255, 255, 255, 0.08);
-  --border-strong:  rgba(255, 255, 255, 0.14);
-  --border-mint:    #00FFB2;
+  /* ---- hex aliases, derived from the channels above ---- */
+  --bg:             rgb(var(--c-bg));
+  --bg-deep:        rgb(var(--c-bg-deep));
+  --surface:        rgb(var(--c-surface));
+  --surface-raised: rgb(var(--c-surface-raised));
 
-  /* Text */
-  --text:           #F6F6F4;
-  --text-2:         #A9ADB6;
-  --text-3:         #828791;   /* lifted from #6B6F78 → ~5.4:1 on canvas (AA for small text) */
+  /* Borders carry their own alpha, so both channel and alpha flip per theme */
+  --border-rgb-c:      255 255 255;
+  --border-a:          0.08;
+  --border-strong-a:   0.14;
+  --border:         rgb(var(--border-rgb-c) / var(--border-a));
+  --border-strong:  rgb(var(--border-rgb-c) / var(--border-strong-a));
+  --border-mint:    rgb(var(--c-mint));
 
-  /* Mint (primary) */
-  --mint:           #00FFB2;
-  --mint-bright:    #5CFFCB;
-  --mint-dim:       #00C98C;
-  --mint-deep:      #0A6B4E;
-  --on-mint:        #04130D;
+  /* Text — ratios, not lightnesses, are what carry across themes */
+  --text:           rgb(var(--c-text));
+  --text-2:         rgb(var(--c-text-2));
+  --text-3:         rgb(var(--c-text-3));   /* ~5.4:1 on canvas (AA, small text) */
 
-  /* Gold (secondary — sparingly) */
-  --gold:           #C8A14A;
-  --gold-dim:       #A8843A;
+  /* Mint = validated / learned */
+  --mint:           rgb(var(--c-mint));
+  --mint-bright:    rgb(var(--c-mint-bright));
+  --mint-dim:       rgb(var(--c-mint-dim));
+  --mint-deep:      rgb(var(--c-mint-deep));
+  --on-mint:        rgb(var(--c-on-mint));
 
-  /* Orb / cyan = thinking */
-  --orb-canvas:     #04060C;
-  --orb-stroke:     #39D6FF;
-  --orb-highlight:  #BFEFFF;
-  --cyan:           #39D6FF;
+  /* Gold = exception / the Kovida foundation (sparingly) */
+  --gold:           rgb(var(--c-gold));
+  --gold-dim:       rgb(var(--c-gold-dim));
+
+  /* Orb / cyan = proposed, thinking */
+  --orb-canvas:     rgb(var(--c-bg-deep));
+  --orb-stroke:     rgb(var(--c-orb-stroke));
+  --orb-highlight:  rgb(var(--c-orb-glow));
+  --cyan:           rgb(var(--c-cyan));
+
+  /* ---- glass: the house material, as one set of knobs ----
+     On dark it is a white sheen over a legible dark base, lifted by a glow.
+     On light it is a frosted near-white pane over the page, lifted by a real
+     shadow ladder. Same geometry, inverted physics — see the light block. */
+  --pane-rgb:      9 11 16;    /* every dark card/plate base painted inline */
+  --shadow-rgb:    2 4 10;     /* every lift shadow painted inline */
+  --glass-base:    9 11 16;
+  --glass-base-a:  0.80;
+  --glass-sheen:   255 255 255;
+  --quiet-fill:    rgb(255 255 255 / 0.016);
+  --glass-sheen-1: 0.07;
+  --glass-sheen-2: 0.015;
+  --glass-sheen-3: 0.03;
+  --glass-bloom:   0.055;
+  --glass-sat:     135%;
+  --glass-brd:     rgb(255 255 255 / 0.10);
+  --glass-thread:  rgb(255 255 255 / 0.5);
+  --glass-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+    0 1px 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 30px 60px -20px rgb(2 4 10 / 0.7),
+    0 8px 24px -12px rgb(2 4 10 / 0.5);
+  /* hover lift */
+  --lume-brd:      rgb(0 255 178 / 0.4);
+  --lume-shadow:
+    0 1px 1px 0 rgb(255 255 255 / 0.2) inset,
+    inset 0 0 64px -28px rgb(0 255 178 / 0.14),
+    0 44px 84px -20px rgb(2 4 10 / 0.78),
+    0 0 0 1px rgb(0 255 178 / 0.28),
+    0 14px 64px -14px rgb(0 255 178 / 0.32);
+  --fig-line-c:    rgb(255 255 255 / 0.10);
+  --lume-sweep-1:  rgb(255 255 255 / 0.07);
+  --lume-sweep-2:  rgb(0 255 178 / 0.05);
+  --lume-edge:     rgb(255 255 255 / 0.75);
+  --cta-outline:   rgb(var(--c-mint) / 0.30);
+  --c-cta:         0 255 178;
+  --c-cta-hover:   92 255 203;
+  --c-cta-active:  0 201 140;
+  --c-on-cta:      4 19 13;
+  --cta-ring:      transparent;
+  --lift-2:        0 14px 64px -14px rgb(0 255 178 / 0.32);
+  /* Hairlines and control edges. These exist because `rgba(255,255,255,0.1)`
+     written inline cannot flip with the theme — on paper it is 1.00:1, i.e.
+     literally invisible, and it was sitting on tabs, chips and panel frames.
+     Light carries MORE alpha than dark: ink on paper at 0.10 reads weaker than
+     white on black at 0.10, and a control identified only by its border needs
+     3:1 (WCAG 1.4.11). */
+  --hair-weak:     rgb(255 255 255 / 0.06);
+  --hair:          rgb(255 255 255 / 0.10);
+  --hair-strong:   rgb(255 255 255 / 0.16);
+  --ctl-brd:       rgb(255 255 255 / 0.14);
+  --fill-weak:     rgb(255 255 255 / 0.03);
+  --fill:          rgb(255 255 255 / 0.06);
+  --accent-dim:    0.65;
+  --accent-mid:    0.78;
+  --stage-3: 41, 226, 233;
+  --stage-4: 33, 232, 222;
+  --stage-5: 24, 237, 211;
+  --stage-6: 16, 243, 200;
+  --stage-7: 8, 249, 189;
+  --peak-sheen:    255 255 255;
+  --peak-a1: 0.14; --peak-a2: 0.03; --peak-a3: 0.07;
+  --peak-catch: 0.05;  --peak-crown: 0.14;  --peak-inset: 0.24;  --peak-base-a: 0.50;
+  --peak-brd:      rgb(255 255 255 / 0.16);
+  --peak-brd-hover: rgb(255 255 255 / 0.20);
+  --peak-thread:   rgb(255 255 255 / 0.55);
+  --grad-mid:      #2ee9c4;
+
+  /* The keyboard focus ring. Its own token: mint is invisible on a light canvas,
+     so this must flip with the theme rather than follow the brand accent. */
+  --focus:          rgb(var(--c-mint));
 
   /* Validator states */
-  --pass:  #00FFB2;
-  --amber: #C8A14A;
-  --fail:  #E5484D;
+  --pass:  rgb(var(--c-mint));
+  --amber: rgb(var(--c-gold));
+  --fail:  rgb(var(--c-fail));
 
   /* Spacing (4px base) */
   --space-1: 4px;  --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
@@ -55,7 +174,15 @@
   --r-sm: 6px; --r: 10px; --r-lg: 16px; --r-xl: 22px;
 
   /* Rhythm */
-  --section-y: clamp(80px, 11vw, 152px);
+  /* Height-aware section rhythm. The constraint on this page is the SHORT
+     laptop viewport, not a narrow one, so the padding reads vh as well as vw:
+     a 900px-tall screen gets ~85px, a tall monitor returns to ~200px and keeps
+     the air it should have. Each section has to land inside one screen. */
+  --section-y: clamp(48px, min(7.2vw, 9.5vh), 152px);
+  /* Rhythm variants — a tighter step binds two sections into one argument,
+     an airier one opens an act boundary. Used via <Section pad="tight|air">. */
+  --section-y-tight: clamp(36px, min(5vw, 6.5vh), 104px);
+  --section-y-air: clamp(64px, min(9.5vw, 12vh), 200px);
   --measure: 68ch;
 
   /* Motion */
@@ -63,6 +190,712 @@
   --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-fast: 150ms; --dur: 240ms; --dur-slow: 420ms;
+
+  /* colour-grammar channels, COMMA form, for alpha composition inside utilities
+     (the --rgb triple convention established by .op-chip — see the header note) */
+  --mint-rgb: 0, 255, 178;
+  --cyan-rgb: 57, 214, 255;
+  --gold-rgb: 200, 161, 74;
+  /* peer-set identity hues (TrustPillars, /loan-products family panels) */
+  --azure-rgb: 96, 165, 250;   /* #60A5FA */
+  --ice-rgb: 191, 239, 255;    /* #BFEFFF = --orb-highlight */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME — set by the pre-paint script in app/layout.tsx as
+   <html data-theme="light">. Only channel tokens are overridden; every derived
+   alias, utility and component colour follows automatically.
+
+   The governing principle is CONTRAST RATIO PARITY, not inverted lightness.
+   Dark --text-2 sits near 8:1 on its canvas, so light --text-2 is chosen at
+   8.2:1 — the page keeps the same hierarchy in both themes. Ratios below are
+   measured against the light canvas #F2F5F9 with the WCAG formula.
+
+   The colour grammar is preserved: mint still means validated, cyan proposed,
+   gold exception. The hues deepen; the meanings do not move. (#00FFB2 on white
+   is 1.2:1 — using the dark accents here is the single thing that makes a
+   light theme look amateur.)
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* ---- surfaces: a cool off-white, because full white glares at page scale.
+       --bg-deep stays the RECESSED tone and --surface the RAISED one, exactly
+       as in dark, so `Section well` and card lift keep their meaning. ---- */
+  --c-bg:             242 245 249;   /* #F2F5F9 — cooled one step so a white
+                                        card has something to be lighter THAN;
+                                        ink stays 17.7 / 7.9 / 5.5:1 */
+  --c-bg-deep:        232 237 243;   /* wells, footers */
+  --c-surface:        255 255 255;
+  /* On light the ring composites `multiply`, so the eraser has to ADD: white,
+     the same material the `well` and `.glass` already use on this theme. The
+     page is #F2F5F9, so white is a +0.07 lift — a lit clearing, not a marker. */
+  --c-ground:         255 255 255;
+  --c-surface-raised: 255 255 255;   /* separation comes from shadow, not tint */
+
+  /* ---- ink: every tier clears AA for small text ---- */
+  --c-text:           11 14 20;      /* #0B0E14 — 17.7:1 */
+  --c-text-2:         67 76 89;      /* #434C59 —  7.9:1 */
+  /* Measured, not nominal. Small uppercase mono with wide tracking renders at
+     roughly 1.6x LESS contrast than its colour implies, because thin antialiased
+     strokes never reach full ink. #5A6472 measured ~3.4:1 at 10px and read as
+     washed on paper, which is what the owner saw. This lands ~4.5:1 measured. */
+  --c-text-3:         73 82 97;      /* #495261 —  7.2:1 nominal */
+
+  /* ---- mint = validated. #0A6B4E is already --mint-deep in the dark palette:
+       the brand contained its own light-mode mint. The ladder inverts in
+       lightness but keeps its order of prominence, and every one of these is
+       used as a fill with white on top (6.5:1, 8.0:1, 3.5:1 respectively). ---- */
+  /* The accent ladder is one step deeper than a nominal AA calculation asks
+     for, for the same antialiasing reason: at 10px even full-strength #0A6B4E
+     measured 2.95:1. These land ~4.6-5.2:1 measured, and they also stop an
+     accented word in display type reading LIGHTER than the ink beside it. */
+  --c-mint:            5  82 64;     /* #055240 — 8.4:1 */
+  --c-mint-bright:     5  92 67;     /* #055C43 — 7.5:1, the hover/press lift */
+  --c-mint-dim:       10 155 114;    /* #0A9B72 — 3.3:1, non-text fills only */
+  --c-mint-deep:       3  61  45;    /* #033D2D — deepest */
+  --c-on-mint:       255 255 255;    /* white reads on every mint fill above */
+
+  /* ---- gold = exception / the Kovida foundation ---- */
+  --c-gold:           85  64 10;     /* #55400A — 8.9:1; gold has the narrowest
+                                        luminance range of the accents, so it
+                                        needs the most depth at label size */
+  --c-gold-dim:      154 117 32;     /* #9A7520 — 4.0:1, fills */
+
+  /* ---- cyan = proposed / thinking. The orb tokens darken so the ring can be
+       drawn as a DARKENING stroke on light rather than an additive one. ---- */
+  --c-cyan:           10  85 112;    /* #0A5570 — 7.5:1 */
+  --c-orb-stroke:     23 136 176;    /* #1788B0 — 3.8:1 */
+  --c-orb-glow:       14 114 149;
+
+  /* ---- peer-set identity hues (TrustPillars, loan-product families) ---- */
+  --c-azure:          30  84 174;    /* #1E54AE — 6.5:1 */
+  --c-fail:          181  31  37;    /* #B51F25 — 6.2:1 */
+
+  /* ---- hairlines become ink, not white, and carry slightly more weight ---- */
+  --border-rgb-c:     11 18 32;
+  --border-a:         0.10;
+  --border-strong-a:  0.18;
+
+  /* ---- the COMMA channels, flipped in step (see the header note). These feed
+       the component-local --rgb convention used by .op-chip, .hue-panel and
+       .lc-chip, so they must move with their space-separated twins. ---- */
+  --mint-rgb:  5, 82, 64;
+  --cyan-rgb:  10, 85, 112;
+  --gold-rgb:  85, 64, 10;
+  --azure-rgb: 30, 84, 174;
+  --ice-rgb:   38, 94, 120;    /* #265E78 — 6.8:1; was 4.1 and read washed beside its peers */
+
+  /* ---- glass on paper ----
+     A dark pane on a light page reads as a hole, so the base inverts to a
+     frosted near-white. On dark, depth comes from a coloured glow; here it has
+     to come from a real shadow ladder, because light does not bloom on paper.
+     Saturation drops (135% → 118%): over a light backdrop the higher value goes
+     muddy. The top thread stays white and gets BRIGHTER — against the ink rim
+     and the content behind, it is still what reads as a lit edge. */
+  --pane-rgb:      255 255 255;
+  --shadow-rgb:    11 18 32;
+  --glass-base:    255 255 255;
+  --glass-base-a:  0.72;
+  /* THE LIGHT PANE. On dark the ramp is white light falling across glass; on
+     paper it is the shaded face of a lifted card, so the ramp is ink and runs
+     the other way — lit top-left (0) to shaded bottom-right. A white sheen over
+     a white base is a no-op, which is exactly how this first shipped. */
+  --glass-sheen:   11 18 32;
+  --glass-sheen-1: 0.00;
+  --glass-sheen-2: 0.018;
+  --glass-sheen-3: 0.045;
+  --glass-bloom:   0.00;
+  --glass-base-a:  0.86;
+  --glass-sat:     118%;
+  --quiet-fill:    rgb(var(--c-bg-deep));
+  --glass-brd:     rgb(11 18 32 / 0.13);   /* 0.10 ink on white is ~1.15:1 — no edge */
+  --glass-thread:  transparent;            /* a white thread on a white pane is dead CSS */
+  --glass-shadow:
+    0 1px 2px 0 rgb(11 18 32 / 0.07),
+    0 2px 6px -2px rgb(11 18 32 / 0.08),
+    0 16px 32px -14px rgb(11 18 32 / 0.16);
+  /* hover: the rim takes the accent and the card climbs one rung of the ladder */
+  --lume-brd:      rgb(var(--c-mint) / 0.42);
+  --lume-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.9) inset,
+    0 0 0 1px rgb(var(--c-mint) / 0.22),
+    0 2px 4px 0 rgb(11 18 32 / 0.07),
+    0 18px 48px -18px rgb(11 18 32 / 0.20);
+  --fig-line-c:    rgb(11 18 32 / 0.10);
+  /* on paper the sweep is a passing SHADE, not a passing light */
+  --lume-sweep-1:  rgb(11 18 32 / 0.05);
+  --lume-sweep-2:  rgb(var(--c-mint) / 0.07);
+  --lume-edge:     rgb(11 18 32 / 0.16);
+  /* P1-5 · the secondary pill is identified only by its border, so that border
+     needs 3:1 against the canvas (WCAG 1.4.11). 0.30 ink measures 1.7:1. */
+  --cta-outline:   rgb(var(--c-mint) / 0.72);
+  /* the brand colour stays on the primary action — it is the one place #00FFB2
+     belongs on a light page. A filled button only needs its LABEL to clear its
+     own fill (#04130D on #00FFB2 = 14.4:1); the mint-dim ring gives the pill
+     the 3.2:1 boundary against the canvas that WCAG 1.4.11 asks for. */
+  --c-cta:         0 255 178;
+  --c-cta-hover:   0 230 160;
+  --c-cta-active:  0 201 140;
+  --c-on-cta:      4 19 13;
+  --cta-ring:      rgb(10 155 114);
+  --lift-2:        0 2px 4px 0 rgb(11 18 32 / 0.07), 0 18px 48px -18px rgb(11 18 32 / 0.20);
+  --hair-weak:     rgb(11 18 32 / 0.12);
+  --hair:          rgb(11 18 32 / 0.18);
+  --hair-strong:   rgb(11 18 32 / 0.26);
+  --ctl-brd:       rgb(11 18 32 / 0.24);   /* 3.1:1 against the canvas */
+  --fill-weak:     rgb(11 18 32 / 0.028);
+  --fill:          rgb(11 18 32 / 0.055);
+  --accent-dim:    1;
+  --accent-mid:    1;
+  /* the same cyan->mint walk, interpolated between the LIGHT endpoints (7.8-8.3:1) */
+  --stage-3: 9, 84, 99;
+  --stage-4: 8, 84, 92;
+  --stage-5: 7, 83, 84;
+  --stage-6: 6, 83, 77;
+  --stage-7: 6, 82, 71;
+  /* the peak pane, same inversion as .glass: the modelling ramp is ink */
+  --peak-sheen:    11 18 32;
+  --peak-a1: 0.00; --peak-a2: 0.022; --peak-a3: 0.055;
+  --peak-catch: 0.03;  --peak-crown: 0.00;  --peak-inset: 0.00;  --peak-base-a: 0.90;
+  --peak-brd:      rgb(11 18 32 / 0.14);
+  --peak-brd-hover: rgb(11 18 32 / 0.22);
+  --peak-thread:   transparent;
+  --grad-mid:      #07604A;   /* 8.1:1 — the carved gradients' mid stop */
+}
+
+/* Native UI (scrollbars, pickers, autofill, the pre-paint canvas) follows. */
+:root { color-scheme: dark; }
+
+/* Switching themes must not cross-fade. Every `transition-colors` in the tree
+   would otherwise smear through a muddy intermediate for 240ms. The toggle sets
+   this attribute and clears it after two frames. Transitions only — pausing
+   animations would stutter the orb mid-choreography. */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* The theme switch renders BOTH icons so its markup is identical on the server
+   and the client — CSS reveals the one naming the theme you will GET, which is
+   also why it looks right at 0ms, before hydration. */
+[data-theme-icon] { grid-area: 1 / 1; }
+[data-theme-icon='to-dark'] { display: none; }
+html[data-theme='light'] [data-theme-icon='to-light'] { display: none; }
+html[data-theme='light'] [data-theme-icon='to-dark'] { display: block; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK STAGES
+
+   A few of the brand's signature graphics are built from light emission —
+   additive compositing, screen blends, luminous strokes over a void. On paper
+   they do not dim, they vanish, and recolouring them would mean redrawing the
+   figure as something it is not.
+
+   So in light mode they become what they already are: a lit stage. `.krim-stage`
+   restores the dark token values for that subtree only and frames it as a
+   deliberate panel, so the graphic reads as an object ON the light page rather
+   than a hole in it.
+
+   Note the channels AND their aliases are both redeclared. A custom property is
+   substituted where it is DECLARED, so redefining --c-bg here would not reach a
+   --bg that was composed at :root.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme='light'] .krim-stage {
+  --c-bg: 9 9 12;
+  --c-bg-deep: 4 6 12;
+  --c-surface: 16 17 22;
+  --c-surface-raised: 21 23 29;
+  --c-text: 246 246 244;
+  --c-text-2: 169 173 182;
+  --c-text-3: 130 135 145;
+  --c-mint: 0 255 178;
+  --c-mint-bright: 92 255 203;
+  --c-mint-dim: 0 201 140;
+  --c-mint-deep: 10 107 78;
+  --c-on-mint: 4 19 13;
+  --c-gold: 200 161 74;
+  --c-gold-dim: 168 132 58;
+  --c-cyan: 57 214 255;
+  --c-orb-stroke: 57 214 255;
+  --c-orb-glow: 191 239 255;
+  --c-azure: 96 165 250;
+  --c-fail: 229 72 77;
+
+  --mint-rgb: 0, 255, 178;
+  --cyan-rgb: 57, 214, 255;
+  --gold-rgb: 200, 161, 74;
+  --azure-rgb: 96, 165, 250;
+  --ice-rgb: 191, 239, 255;
+
+  --border-rgb-c: 255 255 255;
+  --border-a: 0.08;
+  --border-strong-a: 0.14;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.14);
+
+  --bg: rgb(9 9 12);
+  --bg-deep: rgb(4 6 12);
+  --surface: rgb(16 17 22);
+  --surface-raised: rgb(21 23 29);
+  --text: rgb(246 246 244);
+  --text-2: rgb(169 173 182);
+  --text-3: rgb(130 135 145);
+  --mint: rgb(0 255 178);
+  --mint-bright: rgb(92 255 203);
+  --mint-dim: rgb(0 201 140);
+  --mint-deep: rgb(10 107 78);
+  --on-mint: rgb(4 19 13);
+  --gold: rgb(200 161 74);
+  --gold-dim: rgb(168 132 58);
+  --cyan: rgb(57 214 255);
+  --orb-stroke: rgb(57 214 255);
+  --orb-highlight: rgb(191 239 255);
+  --pass: rgb(0 255 178);
+  --amber: rgb(200 161 74);
+  --fail: rgb(229 72 77);
+
+  --pane-rgb: 9 11 16;
+  --shadow-rgb: 2 4 10;
+  --glass-base: 9 11 16;
+  --glass-base-a: 0.80;
+  --glass-sheen-1: 0.07;
+  --glass-sheen-2: 0.015;
+  --glass-sheen-3: 0.03;
+  --glass-bloom: 0.055;
+  --quiet-fill: rgb(255 255 255 / 0.016);
+  --glass-sat: 135%;
+  --glass-brd: rgb(255 255 255 / 0.10);
+  --glass-thread: rgb(255 255 255 / 0.5);
+  --glass-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+    0 1px 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 30px 60px -20px rgb(2 4 10 / 0.7),
+    0 8px 24px -12px rgb(2 4 10 / 0.5);
+  --lume-brd: rgb(0 255 178 / 0.4);
+  --lume-shadow:
+    0 1px 1px 0 rgb(255 255 255 / 0.2) inset,
+    inset 0 0 64px -28px rgb(0 255 178 / 0.14),
+    0 44px 84px -20px rgb(2 4 10 / 0.78),
+    0 0 0 1px rgb(0 255 178 / 0.28),
+    0 14px 64px -14px rgb(0 255 178 / 0.32);
+  --fig-line-c: rgb(255 255 255 / 0.10);
+  --lume-sweep-1: rgb(255 255 255 / 0.07);
+  --lume-sweep-2: rgb(0 255 178 / 0.05);
+  --lume-edge: rgb(255 255 255 / 0.75);
+  --cta-outline: rgb(0 255 178 / 0.30);
+  --c-cta: 0 255 178;
+  --c-cta-hover: 92 255 203;
+  --c-cta-active: 0 201 140;
+  --c-on-cta: 4 19 13;
+  --cta-ring: transparent;
+  --lift-2: 0 14px 64px -14px rgb(0 255 178 / 0.32);
+  --hair-weak: rgb(255 255 255 / 0.06);
+  --hair: rgb(255 255 255 / 0.10);
+  --hair-strong: rgb(255 255 255 / 0.16);
+  --ctl-brd: rgb(255 255 255 / 0.14);
+  --fill-weak: rgb(255 255 255 / 0.03);
+  --fill: rgb(255 255 255 / 0.06);
+  --accent-dim: 0.65;
+  --accent-mid: 0.78;
+  --stage-3: 41, 226, 233;
+  --stage-4: 33, 232, 222;
+  --stage-5: 24, 237, 211;
+  --stage-6: 16, 243, 200;
+  --stage-7: 8, 249, 189;
+  --peak-sheen: 255 255 255;
+  --peak-a1: 0.14; --peak-a2: 0.03; --peak-a3: 0.07;
+  --peak-catch: 0.05; --peak-crown: 0.14; --peak-inset: 0.24; --peak-base-a: 0.50;
+  --peak-brd: rgb(255 255 255 / 0.16);
+  --peak-brd-hover: rgb(255 255 255 / 0.20);
+  --peak-thread: rgb(255 255 255 / 0.55);
+  --grad-mid: #2ee9c4;
+
+  /* the frame: an object on the page, with its own edge and lift */
+  color-scheme: dark;
+  color: var(--text-2);
+  background: rgb(var(--c-surface));   /* lighter than --c-bg-deep so the figure
+                                          stops out-ranking the headline */
+  border-radius: var(--r-xl);
+  border: 1px solid rgb(11 18 32 / 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.10),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+    0 2px 4px 0 rgb(11 18 32 / 0.07),
+    0 24px 56px -20px rgb(11 18 32 / 0.26);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---- the /krimos and /research artwork on paper ----
+   Both stages are opaque near-black renders composited with `screen`, which on
+   a light page washes to white. Rather than drop the brand's own artwork, the
+   plate is inverted — a dark technical render becomes a light one, and the
+   hue-rotate puts the teal back where invert would have thrown it. The parallax
+   layers then have to darken rather than lighten, so `screen` becomes
+   `multiply`. Same figure, same motion, opposite physics. */
+html[data-theme='light'] .ns-stage,
+html[data-theme='light'] .krim-art-plate {
+  filter: invert(1) hue-rotate(180deg) saturate(0.6) contrast(0.86);
+}
+/* held well back: inverted, a dark render carries texture but no form, and
+   HOUSE-STYLE §12 asks an image behind text to be negative space or honest
+   texture. This slot wants a regenerated light asset eventually. */
+html[data-theme='light'] .ns-stage { opacity: 0.22 !important; }
+html[data-theme='light'] .ns-layer { mix-blend-mode: multiply; opacity: 0.42; }
+/* The research orb carries mix-blend-mode inline (it is animated by
+   framer-motion), so flipping it needs !important — the one place on the site
+   that earns it. `screen` paints light into a void; on paper the orb has to
+   lay ink down instead. */
+html[data-theme='light'] .krim-orb-blend { mix-blend-mode: multiply !important; }
+html[data-theme='light'] .krim-orb-blend svg { filter: invert(1) hue-rotate(180deg) saturate(0.9); }
+
+/* A lifted pane rests on the page: its lower edge is where it makes contact. */
+html[data-theme='light'] .glass { border-bottom-color: rgb(11 18 32 / 0.17); }
+
+/* ── P0-2 · the carved hero. On dark the shadow pair carves the word out of the
+   void; on paper a 40px dark blur is a grey smudge and the mint drop-shadow a
+   green cloud. Light type earns presence from weight and scale, never emission. */
+html[data-theme='light'] .text-grad-carved,
+html[data-theme='light'] .text-grad-carved-green,
+html[data-theme='light'] .text-grad-figure {
+  text-shadow: none;
+  filter: none;
+}
+
+/* ── P1-10 · dark's negative space is full of orb; light's was blank paper.
+   A breath of tone top and bottom, from tokens only. */
+html[data-theme='light'] body {
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, rgb(255 255 255 / 0.9), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgb(var(--c-bg-deep) / 0.7), transparent 65%);
+  background-attachment: fixed;
+}
+
+/* ── Logo bands ──────────────────────────────────────────────────────────────
+   83 of the 84 partner and recognition marks are clean transparent
+   silhouettes, so they never needed a dark ground — they needed the right ink.
+   On dark they are forced to white (`brightness(0) invert(1)`); on paper
+   `brightness(0)` alone gives a dark monochrome mark, which is how a logo wall
+   is meant to read on a light page.
+
+   The one exception is brand/recognition/stpi.png, which ships a baked WHITE
+   background and would become a black box under that filter. `multiply` drops
+   white to nothing, so it keeps its own ink and loses its box.
+
+   An earlier pass put both bands on a near-black plate. That was wrong: the
+   owner asked for something subtle and it read as a hole punched in the page.
+   ──────────────────────────────────────────────────────────────────────────── */
+[data-logo-mark] { filter: brightness(0) invert(1); opacity: 0.52; }
+[data-logo-mark]:hover { opacity: 0.95; }
+html[data-theme='light'] [data-logo-mark] { filter: brightness(0); opacity: 0.46; }
+html[data-theme='light'] [data-logo-mark]:hover { opacity: 0.78; }
+html[data-theme='light'] [data-logo-mark='opaque'] {
+  filter: none;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
+/* Recognition has always had a glass panel in dark; the marquee has never had
+   one. That stays true — only the light treatment is shared. */
+.krim-plate-glass {
+  background:
+    linear-gradient(157deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.025) 100%),
+    rgb(var(--pane-rgb) / 0.8);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 70px -40px rgb(0 0 0 / 0.65);
+}
+.krim-plate-thread {
+  background: linear-gradient(90deg, transparent 3%, rgb(255 255 255 / 0.5) 50%, transparent 97%);
+}
+
+/* On paper both bands sit on the same whisper of recessed ground — enough to
+   group the marks, nowhere near enough to read as a slab. */
+html[data-theme='light'] .krim-plate-glass,
+html[data-theme='light'] .krim-logo-plate--band {
+  background: rgb(var(--c-bg-deep) / 0.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--hair-weak);
+  border-radius: var(--r-xl);
+  box-shadow: none;
+}
+html[data-theme='light'] .krim-plate-thread { display: none; }
+html[data-theme='light'] .krim-logo-plate--band { padding: 2rem 1.5rem; overflow: hidden; }
+@media (min-width: 768px) {
+  html[data-theme='light'] .krim-logo-plate--band { padding: 2.25rem 2rem; }
+}
+
+/* The harness orb has two renderers: a luma-key 2D canvas for dark and a
+   re-grading WebGL canvas for light (components/harness-shader.ts). Both are in
+   the DOM so nothing branches on the theme during render; CSS picks one, and
+   the 2D canvas keeps defining the layout box in both themes. */
+.krim-harness-gl { display: none; }
+html[data-theme='light'] .krim-harness-gl { display: block; }
+html[data-theme='light'] .krim-harness-2d { visibility: hidden; }
+
+/* ── The lifecycle horizon on paper ─────────────────────────────────────────
+   The dawn scene is built from eleven `screen`-blended layers — light poured
+   into a void. On paper `screen` washes to white, so each layer flips to
+   `multiply` and lays ink down instead. The blend is set inline (SVG + framer),
+   so the override has to be !important; this is the one place that earns it.
+   Its gradient stops are tokenised, so the cyan->mint walk deepens with the
+   theme rather than staying luminous.
+
+   It used to be caged in a near-black .krim-stage panel. The owner was right
+   that it read as a slab punched into the page — this version sits ON the page.
+   ──────────────────────────────────────────────────────────────────────────── */
+html[data-theme='light'] .lc-blend { mix-blend-mode: multiply !important; }
+/* the sun and its bloom are pure emission; on paper they only muddy the arc */
+html[data-theme='light'] .dawn-bloom,
+html[data-theme='light'] .dawn-core { opacity: 0.35; }
+
+/* ── Accent text on paper ────────────────────────────────────────────────────
+   On dark, dimming an accent (text-mint/85, text-gold/85 …) tones down a glowing
+   colour. On paper the accent is already deep ink, so the same modifier just
+   washes it out — and small type loses roughly another 1.6x to antialiasing, so
+   an 11px label at 0.65 alpha measured 2.65:1. Light restores full strength;
+   dark is untouched. */
+html[data-theme='light'] .text-mint\/60,
+html[data-theme='light'] .text-mint\/65,
+html[data-theme='light'] .text-mint\/70,
+html[data-theme='light'] .text-mint\/80,
+html[data-theme='light'] .text-mint\/85,
+html[data-theme='light'] .text-mint\/90 { color: rgb(var(--c-mint)); }
+html[data-theme='light'] .text-cyan\/70,
+html[data-theme='light'] .text-cyan\/80,
+html[data-theme='light'] .text-cyan\/85,
+html[data-theme='light'] .text-cyan\/90 { color: rgb(var(--c-cyan)); }
+html[data-theme='light'] .text-gold\/80,
+html[data-theme='light'] .text-gold\/85,
+html[data-theme='light'] .text-gold\/90 { color: rgb(var(--c-gold)); }
+
+/* ── The lifecycle chip on paper ─────────────────────────────────────────────
+   .lc-chip is a dark lozenge whose comment records that white-on-white was
+   already tried and failed. Outside a .krim-stage it now sits on the light page,
+   where its 0.68-alpha base renders as a near-white pill on near-white ground —
+   no definition at all. Light gives it a real edge and a faint recessed fill. */
+html[data-theme='light'] .op-chip {
+  background: rgb(var(--c-surface));
+  box-shadow:
+    inset 0 -12px 20px -18px rgb(var(--rgb), 0.35),
+    0 1px 2px 0 rgb(11 18 32 / 0.07);
+}
+html[data-theme='light'] .lc-chip {
+  background: rgb(var(--c-bg-deep));
+  border: 1px solid rgb(11 18 32 / 0.14);
+  box-shadow:
+    0 1px 2px 0 rgb(11 18 32 / 0.06),
+    0 6px 14px -8px rgb(11 18 32 / 0.14);
+}
+html[data-theme='light'] .lc-chip::before,
+html[data-theme='light'] .lc-chip::after { opacity: 0.35; }
+
+/* The wordmark ships both marks; CSS picks the one for the current canvas. */
+[data-logo-for='light'] { display: none; }
+html[data-theme='light'] [data-logo-for='dark'] { display: none; }
+html[data-theme='light'] [data-logo-for='light'] { display: inline-block; }
+
+/* The ring canvas sits behind everything; the veil differs by theme because a
+   multiply figure on paper needs less holding back than an additive one. */
+
+/* NOTE: the canvas's opacity is set inline per frame by WovenRingBackdrop's
+   choreography, so it cannot be controlled from here — the per-theme values
+   live in that component. */
+
+html[data-theme='light'] .krim-ring-scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--c-bg) / 0.62) 0%,
+    rgb(var(--c-bg) / 0.22) 26%,
+    rgb(var(--c-bg) / 0.22) 64%,
+    rgb(var(--c-bg) / 0.70) 100%
+  );
+}
+/* the ring runs closest to the copy on a phone */
+
+/* The light palette now comes from the owner's white-ground reference, which is
+   already tuned for multiply — so no saturation correction is applied on top. */
+
+/* The ring backdrop's legibility scrim, in canvas colours per theme. */
+.krim-ring-scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--c-bg) / 0.55) 0%,
+    rgb(var(--c-bg) / 0.17) 26%,
+    rgb(var(--c-bg) / 0.17) 64%,
+    rgb(var(--c-bg) / 0.62) 100%
+  );
+}
+
+/* The house treatment for copy that sits straight on a living backdrop, with
+   no well and no glass card to hold it: the backdrop is QUIETED in the shape
+   of the words. Nothing is drawn on top of them — no panel, no plate, no edge.
+
+   Owner-chosen, 2026-12-01, after four rejected attempts: "fade the ring
+   itself wherever copy sits. No panels anywhere — the backdrop steps back for
+   the words," at a strength that "clearly covers the backdrop behind the
+   words, but with no detectable edge."
+
+   THE TWO AXES THAT ACTUALLY GOVERN THIS — neither is "how big is it".
+
+   1. CONTINUOUS vs PERFORATED. A field only reads as a background once it
+      FUSES: the solid reach must exceed half the inter-letter gap AND half the
+      ink gap between lines. Below that the field is perforated, the eye
+      integrates across the holes, and a strand visibly runs behind the word
+      and out the other side — which is why the previous build measured ~10:1
+      contrast while the owner correctly reported "there is no background."
+      Contrast was never the failing metric.
+
+   2. LOCATABLE EDGE vs UNLOCATABLE FALLOFF. The rejected panel put a dead-flat
+      plateau across 1200px and then snapped back over ~4px: the eye finds that
+      boundary instantly. The `well` extends far FURTHER and nobody objects,
+      because its falloff is spread over hundreds of px. Extent is not the
+      defect. A findable edge is. So: never a border, a radius, a hairline or
+      an inset shadow here.
+
+   WHY drop-shadow AND NOT text-shadow. `text-shadow` always re-blurs the
+   ORIGINAL glyph, so N stops at radius r never produce a solid region wider
+   than ~r/2 — stacking stops buys density, never reach, which is the trap the
+   last build fell into. `filter: drop-shadow()` works on the element's
+   RENDERED alpha, so each pass dilates the result of the previous one and the
+   opaque region genuinely grows. Three short passes beat six long ones.
+
+   It also settles three old problems for free: the filter never sees the
+   element's box, so a `text-wrap: balance` heading with a 760px box and 550px
+   lines yields a 550px field; filter output is INK overflow, so it cannot
+   create the horizontal scrollbar a negative inset did; and it paints BEHIND
+   clipped gradient text instead of over it, so `.text-grad` needs no
+   exception.
+
+   THE RAMP IS WIDE-AND-OPAQUE FIRST, FEATHER LAST. The previous build had it
+   backwards: a 3.7px solid core against 8–15px letter gaps, with the reach
+   spent on a wide faint aureole that could never close them.
+
+   AND THE EM RATIO IS LARGER FOR SMALL TEXT, NOT SMALLER. Fusion is governed
+   by LINE-HEIGHT, not font-size, so loose-leading body copy (1.6) needs a
+   proportionally wider field than tight-leading display type (1.05). Hence
+   three variants rather than one scaled rule. */
+
+/* display — the tight-leading end */
+.krim-ground :is(h1, h2, h3, h4) {
+  filter:
+    drop-shadow(0 0 max(6px, 0.14em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(6px, 0.14em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(10px, 0.22em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(20px, 0.46em) rgb(var(--c-ground) / 0.55));
+}
+
+/* body — loose leading, so a WIDER em ratio than display */
+.krim-ground :is(p, li, blockquote) {
+  filter:
+    drop-shadow(0 0 max(5px, 0.28em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(5px, 0.28em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(7px, 0.36em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(12px, 0.70em) rgb(var(--c-ground) / 0.5));
+}
+
+/* label — eyebrows are <p>, so this must come AFTER the body rule to win.
+
+   TAG-SCOPED ON PURPOSE. `filter` does not inherit, so an element only gets
+   one by matching a selector — but there are 29 inline `.font-mono` spans in
+   the codebase, and an unscoped `.font-mono` would match those too, stacking a
+   second filter on a span that already sits inside a filtered paragraph. The
+   result is a visibly heavier halo on a few words mid-sentence.
+
+   Labels also need the WIDEST field of the three, despite being the smallest
+   type: they are uppercase mono at 0.14-0.18em tracking, so the gaps between
+   letters are proportionally enormous and a narrow field cannot bridge them.
+   This is the same line-height/tracking logic that makes body wider than
+   display — size is not what governs fusion. */
+.krim-ground :is(p, div, h4):is(.text-eyebrow, .font-mono) {
+  filter:
+    drop-shadow(0 0 max(7px, 0.50em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(7px, 0.50em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(10px, 0.70em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(14px, 1.10em) rgb(var(--c-ground) / 0.5));
+}
+
+/* Belt and braces against double-filtering: nothing inline inside an already
+   filtered block takes a filter of its own. */
+.krim-ground :is(h1, h2, h3, h4, p, li, blockquote) :is(span, a, em, strong, code, sup, sub) {
+  filter: none;
+}
+
+/* Light is the hard theme and needs more solid reach than dark: the canvas
+   composites `multiply` onto a 0.91-luminance paper, so a strand can only
+   darken and there is almost no headroom, whereas dark has the whole range to
+   fall into. Measured: dark reaches a 90.6% median ground-continuity on the
+   shared values while light leaves 13px eyebrows at 53-60%. Dark is already
+   right, so this widens the solid stops on light only rather than making both
+   heavier. */
+html[data-theme='light'] .krim-ground :is(h1, h2, h3, h4) {
+  filter:
+    drop-shadow(0 0 max(8px, 0.18em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(8px, 0.18em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(12px, 0.28em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(22px, 0.50em) rgb(var(--c-ground) / 0.55));
+}
+html[data-theme='light'] .krim-ground :is(p, li, blockquote) {
+  filter:
+    drop-shadow(0 0 max(6px, 0.34em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(6px, 0.34em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(9px, 0.44em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(14px, 0.78em) rgb(var(--c-ground) / 0.5));
+}
+html[data-theme='light'] .krim-ground :is(p, div, h4):is(.text-eyebrow, .font-mono) {
+  filter:
+    drop-shadow(0 0 max(9px, 0.62em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(9px, 0.62em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(12px, 0.85em) rgb(var(--c-ground)))
+    drop-shadow(0 0 max(16px, 1.25em) rgb(var(--c-ground) / 0.5));
+}
+html[data-theme='light'] .krim-ground :is(h1, h2, h3, h4, p, li, blockquote) :is(span, a, em, strong, code, sup, sub),
+html[data-theme='light'] .krim-ground :is(.glass, .glass-peak, .glass-quiet, .hue-panel, .hue-inner) :is(h1, h2, h3, h4, p, li, blockquote),
+html[data-theme='light'] .krim-ground :is(.glass, .glass-peak, .glass-quiet, .hue-panel, .hue-inner) {
+  filter: none;
+}
+
+/* Copy already held by its own surface takes nothing. Filled and outlined CTAs
+   need no reset at all now: they are <a> elements and match none of the
+   selectors above, which is why the treatment sits on the typographic children
+   and never on the Reveal wrapper. A wrapper-level filter would also create a
+   Backdrop Root and silently disable `backdrop-filter` on any glass inside it,
+   and a descendant cannot escape an ancestor's filtered subtree. */
+.krim-ground :is(.glass, .glass-peak, .glass-quiet, .hue-panel, .hue-inner) :is(h1, h2, h3, h4, p, li, blockquote),
+.krim-ground :is(.glass, .glass-peak, .glass-quiet, .hue-panel, .hue-inner) {
+  filter: none;
+}
+
+/* The hero's own lift. The hero is the one place §15's ground treatment does
+   NOT apply — it sits inside the ring's open centre, where the ring frames the
+   type rather than crossing it — but the words still need to hold against the
+   strands that pass near them.
+
+   These were hardcoded `rgba(2, 6, 10, …)`: the DARK canvas colour, baked in
+   before the site had a light theme. On light that painted a near-black glow
+   behind near-black text on near-white paper — a visible grey smudge, and an
+   internally inconsistent one, since the carved middle line has its own rule
+   and showed none. Same bug the rest of the site had, in the most prominent
+   block on the site.
+
+   `--c-ground` resolves per theme (near-black on dark, white on light), so the
+   geometry is unchanged on dark and the lift inverts correctly on light. */
+.hero-lift {
+  text-shadow:
+    0 2px 40px rgb(var(--c-ground) / 0.55),
+    0 1px 3px rgb(var(--c-ground) / 0.6);
+}
+.hero-lift-sub {
+  text-shadow: 0 1px 18px rgb(var(--c-ground) / 0.9);
+}
+
+/* Selection follows the theme rather than staying mint-on-dark. */
+html[data-theme='light'] ::selection {
+  background: rgb(var(--c-mint) / 0.18);
+  color: var(--text);
 }
 
 /* ---------- base ---------- */
@@ -85,10 +918,10 @@ body {
 p { text-wrap: pretty; }
 h1, h2 { text-wrap: balance; }
 
-::selection { background: rgba(0, 255, 178, 0.22); color: var(--text); }
+::selection { background: rgb(var(--c-mint) / 0.22); color: var(--text); }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -119,20 +952,20 @@ h1, h2 { text-wrap: balance; }
   -webkit-text-fill-color: transparent;
   color: transparent;
   text-shadow: 0 2px 40px rgba(2, 6, 10, 0.55), 0 1px 3px rgba(2, 6, 10, 0.6);
-  filter: drop-shadow(0 6px 28px rgba(0, 255, 178, 0.16));
+  filter: drop-shadow(0 6px 28px rgb(var(--c-mint) / 0.16));
 }
 
 /* the green-leaning variant — same carve, gradient weighted toward mint
    (cyan pushed past the visible end), with a warmer mint aura. For the
    product signature (KrimOS). */
 .text-grad-carved-green {
-  background-image: linear-gradient(100deg, var(--mint) 0%, #2ee9c4 65%, var(--cyan) 135%);
+  background-image: linear-gradient(100deg, var(--mint) 0%, var(--grad-mid) 65%, var(--cyan) 135%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   text-shadow: 0 2px 40px rgba(2, 6, 10, 0.55), 0 1px 3px rgba(2, 6, 10, 0.6);
-  filter: drop-shadow(0 6px 26px rgba(0, 255, 178, 0.22));
+  filter: drop-shadow(0 6px 26px rgb(var(--c-mint) / 0.22));
 }
 
 /* ---------- glass ----------
@@ -146,18 +979,17 @@ h1, h2 { text-wrap: balance; }
      ring backdrop reads as a hint through the pane, never through the words.
      Every card surface on the site keys off this value. */
   background:
-    linear-gradient(152deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 46%, rgba(255, 255, 255, 0.03) 100%),
-    radial-gradient(130% 90% at 50% -18%, rgba(255, 255, 255, 0.055), transparent 56%),
-    rgba(9, 11, 16, 0.8);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  backdrop-filter: blur(22px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+    linear-gradient(152deg,
+      rgb(var(--glass-sheen) / var(--glass-sheen-1)) 0%,
+      rgb(var(--glass-sheen) / var(--glass-sheen-2)) 46%,
+      rgb(var(--glass-sheen) / var(--glass-sheen-3)) 100%),
+    radial-gradient(130% 90% at 50% -18%, rgb(var(--glass-sheen) / var(--glass-bloom)), transparent 56%),
+    rgb(var(--glass-base) / var(--glass-base-a));
+  -webkit-backdrop-filter: blur(22px) saturate(var(--glass-sat));
+  backdrop-filter: blur(22px) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-brd);
   border-radius: var(--r-lg);
-  box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
-    0 1px 1px 0 rgba(255, 255, 255, 0.14) inset,
-    0 30px 60px -20px rgba(2, 4, 10, 0.7),
-    0 8px 24px -12px rgba(2, 4, 10, 0.5);
+  box-shadow: var(--glass-shadow);
 }
 /* the luminous top edge — a thread of light catching the rim */
 .glass::before {
@@ -166,14 +998,14 @@ h1, h2 { text-wrap: balance; }
   inset: 0 0 auto 0;
   height: 1px;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
-  background: linear-gradient(90deg, transparent 3%, rgba(255, 255, 255, 0.5) 50%, transparent 97%);
+  background: linear-gradient(90deg, transparent 3%, var(--glass-thread) 50%, transparent 97%);
   pointer-events: none;
 }
 
 /* quieter glass for nested / secondary surfaces (single blur layer) */
 .glass-quiet {
   position: relative;
-  background: rgba(255, 255, 255, 0.016);
+  background: var(--quiet-fill);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
@@ -184,15 +1016,15 @@ h1, h2 { text-wrap: balance; }
 .glass-cyan {
   /* tints the ONE glass — never replaces its dark base */
   background:
-    linear-gradient(152deg, rgba(57, 214, 255, 0.075) 0%, rgba(255, 255, 255, 0.014) 60%, rgba(57, 214, 255, 0.028) 100%),
-    rgba(9, 11, 16, 0.8);
-  border-color: rgba(57, 214, 255, 0.22);
+    linear-gradient(152deg, rgb(var(--c-cyan) / 0.075) 0%, rgb(var(--glass-sheen) / var(--glass-sheen-2)) 60%, rgb(var(--c-cyan) / 0.028) 100%),
+    rgb(var(--glass-base) / var(--glass-base-a));
+  border-color: rgb(var(--c-cyan) / 0.22);
 }
 .glass-mint {
   background:
-    linear-gradient(152deg, rgba(0, 255, 178, 0.075) 0%, rgba(255, 255, 255, 0.014) 60%, rgba(0, 255, 178, 0.03) 100%),
-    rgba(9, 11, 16, 0.8);
-  border-color: rgba(0, 255, 178, 0.24);
+    linear-gradient(152deg, rgb(var(--c-mint) / 0.075) 0%, rgb(var(--glass-sheen) / var(--glass-sheen-2)) 60%, rgb(var(--c-mint) / 0.03) 100%),
+    rgb(var(--glass-base) / var(--glass-base-a));
+  border-color: rgb(var(--c-mint) / 0.24);
 }
 
 /* ---------- glass-peak ----------
@@ -206,17 +1038,17 @@ h1, h2 { text-wrap: balance; }
   /* lit from two corners — a top-left sheen and a faint bottom-right catch —
      over a dark legible base, so the surface reads as volume, not a flat panel */
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(255, 255, 255, 0.07) 100%),
-    radial-gradient(120% 80% at 88% 112%, rgba(255, 255, 255, 0.05), transparent 60%),
-    rgba(9, 10, 14, 0.50);
+    linear-gradient(155deg, rgb(var(--peak-sheen) / var(--peak-a1)) 0%, rgb(var(--peak-sheen) / var(--peak-a2)) 46%, rgb(var(--peak-sheen) / var(--peak-a3)) 100%),
+    radial-gradient(120% 80% at 88% 112%, rgb(var(--peak-sheen) / var(--peak-catch)), transparent 60%),
+    rgb(var(--pane-rgb) / var(--peak-base-a));
   -webkit-backdrop-filter: blur(26px) saturate(150%);
   backdrop-filter: blur(26px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--peak-brd);
   box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 22px 52px -22px rgba(2, 4, 10, 0.78),
-    0 6px 18px -10px rgba(2, 4, 10, 0.5);
+    0 1px 0 0 rgb(var(--peak-sheen) / var(--peak-inset)) inset,
+    inset 0 0 0 1px rgb(var(--peak-sheen) / 0.04),
+    0 22px 52px -22px rgb(var(--shadow-rgb) / 0.78),
+    0 6px 18px -10px rgb(var(--shadow-rgb) / 0.5);
   transition:
     transform var(--dur) var(--ease-standard),
     box-shadow var(--dur) var(--ease-standard),
@@ -229,7 +1061,7 @@ h1, h2 { text-wrap: balance; }
   inset: 0 0 auto 0;
   height: 1px;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
-  background: linear-gradient(90deg, transparent 4%, rgba(255, 255, 255, 0.55) 50%, transparent 96%);
+  background: linear-gradient(90deg, transparent 4%, var(--peak-thread) 50%, transparent 96%);
   pointer-events: none;
 }
 /* a soft sheen falling from the top edge */
@@ -238,35 +1070,35 @@ h1, h2 { text-wrap: balance; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(130% 96% at 50% -14%, rgba(255, 255, 255, 0.14), transparent 58%);
+  background: radial-gradient(130% 96% at 50% -14%, rgb(var(--peak-sheen) / var(--peak-crown)), transparent 58%);
   pointer-events: none;
 }
 .glass-peak > * { position: relative; z-index: 1; }
 .glass-peak:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--peak-brd-hover);
   box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
-    0 32px 66px -22px rgba(2, 4, 10, 0.84),
-    0 10px 30px -12px rgba(2, 4, 10, 0.6);
+    0 1px 0 0 rgb(var(--peak-sheen) / var(--peak-inset)) inset,
+    0 32px 66px -22px rgb(var(--shadow-rgb) / 0.84),
+    0 10px 30px -12px rgb(var(--shadow-rgb) / 0.6);
 }
-.glass-peak-cyan { border-color: rgba(57, 214, 255, 0.30); }
+.glass-peak-cyan { border-color: rgb(var(--c-cyan) / 0.30); }
 .glass-peak-cyan:hover {
-  border-color: rgba(57, 214, 255, 0.44);
+  border-color: rgb(var(--c-cyan) / 0.44);
   box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
-    0 32px 66px -22px rgba(2, 4, 10, 0.84),
-    0 0 0 1px rgba(57, 214, 255, 0.24),
-    0 16px 50px -16px rgba(57, 214, 255, 0.30);
+    0 1px 0 0 rgb(var(--peak-sheen) / var(--peak-inset)) inset,
+    0 32px 66px -22px rgb(var(--shadow-rgb) / 0.84),
+    0 0 0 1px rgb(var(--c-cyan) / 0.24),
+    0 16px 50px -16px rgb(var(--c-cyan) / 0.30);
 }
-.glass-peak-mint { border-color: rgba(0, 255, 178, 0.30); }
+.glass-peak-mint { border-color: rgb(var(--c-mint) / 0.30); }
 .glass-peak-mint:hover {
-  border-color: rgba(0, 255, 178, 0.44);
+  border-color: rgb(var(--c-mint) / 0.44);
   box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
-    0 32px 66px -22px rgba(2, 4, 10, 0.84),
-    0 0 0 1px rgba(0, 255, 178, 0.24),
-    0 16px 50px -16px rgba(0, 255, 178, 0.30);
+    0 1px 0 0 rgb(var(--peak-sheen) / var(--peak-inset)) inset,
+    0 32px 66px -22px rgb(var(--shadow-rgb) / 0.84),
+    0 0 0 1px rgb(var(--c-mint) / 0.24),
+    0 16px 50px -16px rgb(var(--c-mint) / 0.30);
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-peak:hover { transform: none; }
@@ -285,13 +1117,8 @@ h1, h2 { text-wrap: balance; }
    for near-transparency — the "card goes see-through on hover" bug. The
    hover story is light: mint rim, inner bloom, lift, and a sheen sweep. */
 .lume:hover {
-  border-color: rgba(0, 255, 178, 0.4);
-  box-shadow:
-    0 1px 1px 0 rgba(255, 255, 255, 0.2) inset,
-    inset 0 0 64px -28px rgba(0, 255, 178, 0.14),
-    0 44px 84px -20px rgba(2, 4, 10, 0.78),
-    0 0 0 1px rgba(0, 255, 178, 0.28),
-    0 14px 64px -14px rgba(0, 255, 178, 0.32);
+  border-color: var(--lume-brd);
+  box-shadow: var(--lume-shadow);
   transform: translateY(-5px);
 }
 /* the electric sweep — a band of light crosses the pane once per hover */
@@ -300,7 +1127,7 @@ h1, h2 { text-wrap: balance; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 255, 178, 0.05) 54%, transparent 62%);
+  background: linear-gradient(105deg, transparent 42%, var(--lume-sweep-1) 50%, var(--lume-sweep-2) 54%, transparent 62%);
   background-size: 240% 100%;
   background-position: 130% 0;
   pointer-events: none;
@@ -311,7 +1138,7 @@ h1, h2 { text-wrap: balance; }
 }
 /* the rim thread brightens under the light */
 .lume.glass:hover::before {
-  background: linear-gradient(90deg, transparent 3%, rgba(255, 255, 255, 0.75) 50%, transparent 97%);
+  background: linear-gradient(90deg, transparent 3%, var(--lume-edge) 50%, transparent 97%);
 }
 @media (prefers-reduced-motion: reduce) {
   .lume, .lume:hover { transform: none; }
@@ -352,16 +1179,6 @@ h1, h2 { text-wrap: balance; }
   to   { transform: scale(1.7); opacity: 0; }
 }
 
-/* ---------- engine rail (/loan-products) — the Validate node's cyan→mint pulse ---------- */
-@keyframes engineValidatePulse {
-  0%, 100% { background-color: #39D6FF; box-shadow: 0 0 10px rgba(57,214,255,0.6); }
-  50%      { background-color: #00FFB2; box-shadow: 0 0 14px rgba(0,255,178,0.75); }
-}
-.engine-validate-node { animation: engineValidatePulse 2.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .engine-validate-node { animation: none; background-color: #00FFB2; box-shadow: 0 0 10px rgba(0,255,178,0.6); }
-}
-
 /* ---------- voice waveform (/solutions) — a calm, tiny drift, nothing else ---------- */
 @keyframes voiceWaveDrift { 0%, 100% { transform: scaleY(0.75); } 50% { transform: scaleY(1); } }
 .voice-wave-bar { animation: voiceWaveDrift 1.6s ease-in-out infinite; transform-origin: bottom; }
@@ -375,12 +1192,12 @@ h1, h2 { text-wrap: balance; }
   position: relative;
   border-radius: 10px;
   padding: 9px 12px 9px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--ctl-brd);
   background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018)), rgba(255,255,255,0.012);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
     inset 0 -12px 20px -18px rgba(var(--rgb), 0.35),
-    0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    0 1px 2px 0 rgb(var(--shadow-rgb) / 0.25);
   transition: background 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1), box-shadow 150ms cubic-bezier(0.16,1,0.3,1);
 }
 .op-chip:hover {
@@ -431,7 +1248,7 @@ h1, h2 { text-wrap: balance; }
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   box-shadow:
     inset 0 1px 0 0 rgba(255,255,255,0.055),
-    0 8px 24px -18px rgba(2,4,10,0.55);
+    0 8px 24px -18px rgb(var(--shadow-rgb) / 0.55);
   overflow: hidden;
   isolation: isolate;
 }
@@ -498,15 +1315,15 @@ h1, h2 { text-wrap: balance; }
 
 @keyframes node-pass {
   0%, 100% { stroke: rgba(255, 255, 255, 0.28); fill: rgba(255, 255, 255, 0.06); }
-  4%       { stroke: #39D6FF; fill: rgba(57, 214, 255, 0.22); }
-  16%      { stroke: #00FFB2; fill: rgba(0, 255, 178, 0.18); }
-  55%      { stroke: rgba(0, 255, 178, 0.45); fill: rgba(0, 255, 178, 0.05); }
+  4%       { stroke: #39D6FF; fill: rgb(var(--c-cyan) / 0.22); }
+  16%      { stroke: #00FFB2; fill: rgb(var(--c-mint) / 0.18); }
+  55%      { stroke: rgb(var(--c-mint) / 0.45); fill: rgb(var(--c-mint) / 0.05); }
 }
 .ring-node { animation: node-pass 12s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .ring-comet { animation: none; visibility: hidden; }
-  .ring-node { animation: none; stroke: rgba(0, 255, 178, 0.5); fill: rgba(0, 255, 178, 0.08); }
+  .ring-node { animation: none; stroke: rgb(var(--c-mint) / 0.5); fill: rgb(var(--c-mint) / 0.08); }
 }
 
 /* ---------- flywheel image — slow, calm turn (it is, after all, a flywheel) ---------- */
@@ -546,18 +1363,18 @@ html[data-cluster="research"][data-bg-ready] main {
    the bottom glow pool, and the jewel. */
 .lc-chip {
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid var(--ctl-brd);
   /* dark-based glass: over the luminous ring backdrop, a frosted DARK pane is
      what actually reads as glass — white-on-white washes out. The stage's own
      light pools along the bottom edge. */
-  background: linear-gradient(160deg, rgba(14, 19, 28, 0.68) 0%, rgba(8, 11, 17, 0.44) 55%, rgba(12, 16, 24, 0.58) 100%);
+  background: linear-gradient(160deg, rgb(var(--pane-rgb) / 0.68) 0%, rgb(var(--pane-rgb) / 0.44) 55%, rgb(var(--pane-rgb) / 0.58) 100%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
     inset 0 -22px 30px -24px rgba(var(--rgb), 0.62),
     inset -14px 0 26px -22px rgba(var(--rgb), 0.26),
-    0 10px 30px -16px rgba(2, 4, 10, 0.8);
+    0 10px 30px -16px rgb(var(--shadow-rgb) / 0.8);
 }
 .lc-chip::before {
   /* luminous top thread — its tail warms toward the stage's own light,
@@ -675,17 +1492,17 @@ html[data-cluster="research"][data-bg-ready] main {
    drifting almost imperceptibly, an inner top highlight where the sheet meets
    the banner. The bottom hairline is drawn in the component. */
 .mega-glass {
-  background: linear-gradient(180deg, rgba(8, 11, 16, 0.84) 0%, rgba(4, 6, 10, 0.7) 100%);
+  background: linear-gradient(180deg, rgb(var(--pane-rgb) / 0.84) 0%, rgb(var(--pane-rgb) / 0.7) 100%);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   backdrop-filter: blur(28px) saturate(150%);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 48px 90px -40px rgba(0, 0, 0, 0.78);
+    0 48px 90px -40px rgb(var(--shadow-rgb) / 0.78);
 }
 .mega-ambient {
   background:
-    radial-gradient(34% 60% at 82% 8%, rgba(0, 255, 178, 0.07), transparent 70%),
-    radial-gradient(30% 55% at 12% 96%, rgba(57, 214, 255, 0.06), transparent 70%);
+    radial-gradient(34% 60% at 82% 8%, rgb(var(--c-mint) / 0.07), transparent 70%),
+    radial-gradient(30% 55% at 12% 96%, rgb(var(--c-cyan) / 0.06), transparent 70%);
   animation: mega-drift 16s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -715,4 +1532,181 @@ html[data-cluster="research"][data-bg-ready] main {
 [data-hero-js] .hero-failsafe { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-failsafe { animation-duration: 0s; animation-delay: 0s; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Hue panels — the tinted peer panel (/loan-products families, /solutions)
+   The house pattern for a set of peers (components/home/TrustPillars.tsx):
+   a gradient rim in the family's hue, a wash of that hue from one corner,
+   over the site's one legible glass base. Colour is the family's identity
+   only — wash, rim, bar, name — so product text reads the same everywhere.
+   Pass the hue as --rgb (three comma-separated ints). Deliberately no
+   overflow:hidden: with backdrop-filter and a radius it is a Safari repaint
+   trap.
+   ════════════════════════════════════════════════════════════════════════ */
+.hue-panel {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: 1px;
+  background: linear-gradient(145deg,
+    rgba(var(--rgb), 0.5) 0%,
+    rgba(var(--rgb), 0.12) 45%,
+    rgba(255, 255, 255, 0.06) 100%);
+}
+.hue-inner {
+  position: relative;
+  border-radius: calc(var(--r-xl) - 1px);
+  background:
+    radial-gradient(ellipse 60% 110% at var(--wash-x, 0%) 0%, rgba(var(--rgb), var(--wash, 0.15)) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.012) 50%, rgba(255, 255, 255, 0.03) 100%),
+    rgb(var(--pane-rgb) / 0.84);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 30px 60px -24px rgb(var(--shadow-rgb) / 0.75),
+    0 8px 24px -12px rgb(var(--shadow-rgb) / 0.5);
+}
+.hue-bar {
+  display: block;
+  width: 40px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(var(--rgb));
+  box-shadow: 0 0 12px 0 rgba(var(--rgb), 0.5);
+}
+.hue-text { color: rgb(var(--rgb)); }
+.hue-tick {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 2px;
+  height: 0.8em;
+  border-radius: 2px;
+  background: rgb(var(--rgb));
+  opacity: 0.85;
+}
+
+
+/* ---------- impact grid ----------
+   Internal dividers as HAIRLINES, never `divide-x`: a full-bleed rule reads as
+   a spreadsheet. Each line fades out at both ends, which is the same luminous
+   hairline grammar the glass surfaces use. Edges are switched per breakpoint
+   (1 / 2 / 3 columns), so no cell ever draws a line on the shell's own border. */
+/* The variable is declared on the CELL, not only on the grid, so a .fig-cell
+   used outside a .fig-grid wrapper still resolves its gradient instead of
+   falling back to `background: none` and silently painting no hairline. */
+.fig-grid { --fig-line: var(--fig-line-c); }
+.fig-cell { position: relative; --fig-line: var(--fig-line-c); }
+.fig-cell::before,
+.fig-cell::after { content: ''; position: absolute; pointer-events: none; }
+.fig-cell::before {
+  left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(to right, transparent 0%, var(--fig-line) 12%, var(--fig-line) 88%, transparent 100%);
+}
+.fig-cell::after {
+  top: 0; bottom: 0; left: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent 0%, var(--fig-line) 12%, var(--fig-line) 88%, transparent 100%);
+  display: none;
+}
+.fig-cell:first-child::before { display: none; }
+
+@media (min-width: 640px) { /* two columns */
+  .fig-cell::after { display: block; }
+  .fig-cell:nth-child(2n + 1)::after { display: none; }
+  .fig-cell:nth-child(-n + 2)::before { display: none; }
+}
+@media (min-width: 1024px) { /* three columns */
+  .fig-cell:nth-child(2n + 1)::after { display: block; }
+  .fig-cell:nth-child(3n + 1)::after { display: none; }
+  .fig-cell:nth-child(-n + 2)::before { display: block; }
+  .fig-cell:nth-child(-n + 3)::before { display: none; }
+}
+
+/* ---------- two-column variant of the impact shell ----------
+   .fig-cell's own map re-keys to THREE columns at >=1024 (the nth-child(3n+1)
+   block above), which is correct for ProofBand's six cells and WRONG for a
+   four-cell, two-column shell: at 1024 it would draw a divider down the middle
+   of the left column and drop the second row's top rule. The 640px block is
+   already the two-column map, so this holds that map at every width above it.
+   Scoped to a wrapper so .fig-cell's behaviour everywhere else is untouched.
+   Used by components/home-v2/ObjectionsAndPillars.tsx.
+
+   COUPLED TO THE GRID'S OWN BREAKPOINT. The component flips to two columns at
+   md (768), NOT at sm (640), because between 640 and 767 two columns leave
+   ~206px of text and wrap three of the twelve bullets. Base .fig-cell switches
+   to its two-column map at 640 regardless, so that window needs the
+   single-column map held explicitly — without this block cell 2 would draw a
+   left rule beside a full-width cell. If this class is ever reused on a grid
+   that flips at a different width, both windows below have to move with it. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .fig-grid-2 > .fig-cell::after { display: none; }
+  .fig-grid-2 > .fig-cell:first-child::before { display: none; }
+  .fig-grid-2 > .fig-cell:nth-child(n + 2)::before { display: block; }
+}
+@media (min-width: 1024px) {
+  .fig-grid-2 > .fig-cell:nth-child(2n + 1)::after { display: none; }
+  .fig-grid-2 > .fig-cell:nth-child(2n)::after { display: block; }
+  .fig-grid-2 > .fig-cell:nth-child(-n + 2)::before { display: none; }
+  .fig-grid-2 > .fig-cell:nth-child(n + 3)::before { display: block; }
+}
+
+/* ---------- objection band separator ----------
+   The three objections must stop being a grid. They were a md:grid-cols-3 sat
+   directly on a 4-column card grid, sharing only their outer edges, which is
+   the misalignment the owner saw: at 1440 the columns started at 160/547/933
+   against cards at 160/444/728/1012. They are now ONE band, and this is the
+   divider: a horizontal hairline while they stack, the same luminous vertical
+   hairline the impact grid uses once they sit in a row. Same 12%/88% fade, so
+   the page has one hairline grammar rather than two. */
+.band-sep {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 1px;
+  margin: 1.5rem 0;
+  background: linear-gradient(to right, transparent 0%, var(--fig-line-c) 12%, var(--fig-line-c) 88%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .band-sep {
+    align-self: stretch;
+    width: 1px;
+    height: auto;
+    /* 24px, not 32px, and the value is load-bearing: at 32px the three columns
+       come out at 330px and "Hallucinations become violations." wraps while its
+       two neighbours do not, so one objection of three sits two lines deep. At
+       24px the columns are 341px and all three hold one line. Do not widen. */
+    margin: 0 1.5rem;
+    background: linear-gradient(to bottom, transparent 0%, var(--fig-line-c) 12%, var(--fig-line-c) 88%, transparent 100%);
+  }
+}
+
+/* A shell that is not interactive must not lift under the cursor. */
+.glass-peak-static:hover { transform: none; }
+
+
+/* ---------- impact figures: the blended mint→cyan, tuned for a SET ----------
+   The .text-grad family runs the full mint→cyan span across each element's own
+   box, so a two-glyph figure like 1.8 reads as a two-tone word while a long one
+   like "Under 30 min" reads as a flat wash: six different rates, six materials.
+   Pushing cyan past 100% narrows the visible travel to about a 15° hue shift,
+   so the fastest cell shows a sheen and the slowest still blends. */
+.text-grad-figure {
+  color: var(--mint);
+  background-image: linear-gradient(100deg, var(--mint) 0%, var(--grad-mid) 62%, var(--cyan) 150%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 1px 2px rgba(2, 6, 10, 0.55);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .text-grad-figure { -webkit-text-fill-color: transparent; color: transparent; }
+}
+/* -webkit-text-fill-color is not forced-colors adjusted, so without this the
+   figures disappear entirely in high-contrast mode. */
+@media (forced-colors: active) {
+  .text-grad-figure {
+    background-image: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    text-shadow: none;
+  }
 }

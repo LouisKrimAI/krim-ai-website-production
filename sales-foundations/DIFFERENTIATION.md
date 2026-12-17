@@ -64,12 +64,12 @@ The site explicitly frames the lifecycle coverage: sourcing and onboarding, unde
 
 This claim appears consistently and is named as a deliberate strategic position:
 
-- "Fits the stack you already run. Sits on top of your core, LOS and LMS. No rip, no replace. 40+ connectors." (homepage, section 8)
-- "Nothing to tear out — KrimOS reads from your systems and writes back on validated channels." (/platform, closing section)
+- "Run the whole operation on KrimOS, or run it on top of what you keep." **(Superseded 2026-12-16: the old line claimed core/LOS/LMS connectivity and "40+ connectors" — neither is real. See PROOF.md.)** (homepage, section 8)
+- **RETRACTED 2026-12-16.** The old line "Nothing to tear out — KrimOS reads from your systems and writes back on validated channels" is gone from every live route: there is **no write path to any lender system of record**. Current: "every action clears the gate before it executes, with the full record exported back to you."
 - "KrimOS sits over the systems you already run, reading from each and writing back on validated channels. One way of working across all of them — nothing torn out." (/enterprise)
 - "No rip. No replace." (krim-content.md designated on-brand line)
 
-The integration context from krim-content.md: 40+ connectors across loan-origination and servicing platforms, core banking, CRM, telephony, messaging, payments, credit bureaus, military-status/bankruptcy/deceased checks, and document management. Representative systems named as "works with, not endorsements": Finacle, Flexcube, BaNCS, Lentra, Tavant, Newgen, Genesys, NICE CXone, Avaya, WhatsApp Business, Snowflake, BigQuery.
+The integration context from krim-content.md (corrected 2026-12-16): direct adapters across credit bureaus (CIBIL, Experian, CRIF Highmark), account aggregators (Finvu, Perfios), DigiLocker and Signzy KYC, Razorpay and NACH, e-sign (Digio, Leegality, DocuSign) and CRM. Bulk data by secure SFTP with typed feeds. **There are no core banking, LOS or LMS adapters and no link to the lender’s own telephony — the previous sentence here claimed both and was wrong.**
 
 The "no rip, no replace" claim is also positioned as a strategic response to the market context stated in POSITIONING.md: core system replacement costs "$50M–$500M, 3–5-year programme that runs 50%+ over budget as often as not."
 

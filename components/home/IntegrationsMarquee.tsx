@@ -1,5 +1,17 @@
 /**
- * IntegrationsMarquee — homepage integrations strip: real integration logos
+ * IntegrationsMarquee — homepage integrations strip.
+ *
+ * CLAIM FLOOR (verified against the platform's origin/GTM, 2026-12-16): a logo here is a
+ * CLAIM that an adapter exists. Only add a brand with a real server-side client. Removed on
+ * 2026-12-16: the whole 'Core & lending' row (Temenos, Finastra, Oracle, FIS, Fiserv, Jack
+ * Henry, nCino, Mambu, Thought Machine, Backbase, Finacle, Blend, Q2, ICE, MeridianLink,
+ * BaNCS, Nucleus, Newgen) — there are ZERO core/LOS/LMS adapters; Equifax — no client exists;
+ * Genesys/Five9/NICE — lender telephony is not connected; and the payments row — only
+ * Razorpay is real. Also removed: Twilio and DocuSign — both are Krim's OWN single-instance
+ * accounts, not something a lender brings; a logo here would repeat the Genesys defect.
+ * Cloud and Models rows are where KrimOS RUNS, not lender systems.
+ *
+ * Integration logos
  * drifting horizontally across labelled rows (Linear/Vercel-grade partner strip).
  * Rows alternate direction, loop slowly and seamlessly (the logo set is duplicated
  * so the translate wraps with no jump), and pause on hover.
@@ -27,6 +39,10 @@ type Brand = { slug: string; alt: string }
 type RowDef = {
   /** uppercase mono label shown beside the row */
   label: string
+  /** 'connects' = a lender system KrimOS integrates with. 'runs' = where KrimOS itself
+   *  runs (cloud, models). NEVER put a 'runs' vendor in 'connects': under the section's
+   *  heading a visitor reads every logo as a system THEY run that Krim connects to. */
+  group: 'connects' | 'runs'
   /** scroll direction — drives which keyframe + which fill order */
   dir: 'l' | 'r'
   /** loop duration in seconds (slow, premium drift) */
@@ -42,52 +58,20 @@ const DIR = path.join(process.cwd(), 'public', 'brand', 'integrations')
 // skipped; rows with no present assets are hidden entirely.
 const CATALOGUE: RowDef[] = [
   {
-    label: 'Core & lending',
-    dir: 'l',
-    duration: 64,
-    brands: [
-      { slug: 'temenos', alt: 'Temenos' },
-      { slug: 'finastra', alt: 'Finastra' },
-      { slug: 'oracle', alt: 'Oracle' },
-      { slug: 'fis', alt: 'FIS' },
-      { slug: 'fiserv', alt: 'Fiserv' },
-      { slug: 'jackhenry', alt: 'Jack Henry' },
-      { slug: 'ncino', alt: 'nCino' },
-      { slug: 'mambu', alt: 'Mambu' },
-      { slug: 'thoughtmachine', alt: 'Thought Machine' },
-      { slug: 'backbase', alt: 'Backbase' },
-      { slug: 'finacle', alt: 'Infosys Finacle' },
-      { slug: 'blend', alt: 'Blend' },
-      { slug: 'q2', alt: 'Q2' },
-      { slug: 'icemortgage', alt: 'ICE Mortgage Technology' },
-      { slug: 'meridianlink', alt: 'MeridianLink' },
-      { slug: 'tcsbancs', alt: 'TCS BaNCS' },
-      { slug: 'nucleus', alt: 'Nucleus Software' },
-      { slug: 'newgen', alt: 'Newgen' },
-    ],
-  },
-  {
     label: 'Credit & identity',
+    group: 'connects',
     dir: 'r',
     duration: 60,
     brands: [
-      { slug: 'experian', alt: 'Experian' },
-      { slug: 'equifax', alt: 'Equifax' },
       { slug: 'transunion', alt: 'TransUnion' },
-      { slug: 'fico', alt: 'FICO' },
-      { slug: 'plaid', alt: 'Plaid' },
-      { slug: 'socure', alt: 'Socure' },
-      { slug: 'lexisnexis', alt: 'LexisNexis' },
-      { slug: 'onfido', alt: 'Onfido' },
-      { slug: 'persona', alt: 'Persona' },
-      { slug: 'jumio', alt: 'Jumio' },
+      { slug: 'experian', alt: 'Experian' },
       { slug: 'crif', alt: 'CRIF High Mark' },
-      { slug: 'truelayer', alt: 'TrueLayer' },
       { slug: 'perfios', alt: 'Perfios' },
     ],
   },
   {
     label: 'Cloud & data',
+    group: 'runs',
     dir: 'l',
     duration: 58,
     brands: [
@@ -105,6 +89,7 @@ const CATALOGUE: RowDef[] = [
   {
     // Model-agnostic: KrimOS orchestrates and validates any model.
     label: 'Models & AI',
+    group: 'runs',
     dir: 'r',
     duration: 54,
     brands: [
@@ -121,55 +106,21 @@ const CATALOGUE: RowDef[] = [
     ],
   },
   {
-    label: 'Channels & CRM',
+    label: 'CRM & payments',
+    group: 'connects',
     dir: 'l',
     duration: 70,
     brands: [
       { slug: 'salesforce', alt: 'Salesforce' },
       { slug: 'hubspot', alt: 'HubSpot' },
-      { slug: 'dynamics', alt: 'Microsoft Dynamics' },
-      { slug: 'twilio', alt: 'Twilio' },
-      { slug: 'whatsapp', alt: 'WhatsApp' },
-      { slug: 'genesys', alt: 'Genesys' },
-      { slug: 'slack', alt: 'Slack' },
-      { slug: 'teams', alt: 'Microsoft Teams' },
-      { slug: 'zoom', alt: 'Zoom' },
       { slug: 'zendesk', alt: 'Zendesk' },
-      { slug: 'docusign', alt: 'DocuSign' },
-      { slug: 'intercom', alt: 'Intercom' },
-      { slug: 'five9', alt: 'Five9' },
-      { slug: 'nice', alt: 'NICE' },
-      { slug: 'sinch', alt: 'Sinch' },
-      { slug: 'adobesign', alt: 'Adobe Acrobat Sign' },
-      { slug: 'gupshup', alt: 'Gupshup' },
-      { slug: 'freshworks', alt: 'Freshworks' },
-    ],
-  },
-  {
-    // The money layer — disbursement, repayment, cards and networks.
-    label: 'Payments & rails',
-    dir: 'r',
-    duration: 62,
-    brands: [
-      { slug: 'visa', alt: 'Visa' },
-      { slug: 'mastercard', alt: 'Mastercard' },
-      { slug: 'stripe', alt: 'Stripe' },
-      { slug: 'adyen', alt: 'Adyen' },
-      { slug: 'paypal', alt: 'PayPal' },
-      { slug: 'worldpay', alt: 'Worldpay' },
-      { slug: 'checkout', alt: 'Checkout.com' },
-      { slug: 'moderntreasury', alt: 'Modern Treasury' },
-      { slug: 'marqeta', alt: 'Marqeta' },
-      { slug: 'galileo', alt: 'Galileo' },
-      { slug: 'swift', alt: 'Swift' },
-      { slug: 'gocardless', alt: 'GoCardless' },
       { slug: 'razorpay', alt: 'Razorpay' },
     ],
   },
 ]
 
 type Logo = { src: string; alt: string; w: number; h: number }
-type Row = { label: string; dir: 'l' | 'r'; duration: number; logos: Logo[] }
+type Row = { label: string; group: 'connects' | 'runs'; dir: 'l' | 'r'; duration: number; logos: Logo[] }
 
 /**
  * First existing asset for a slug (svg → png → webp) WITH its intrinsic
@@ -195,6 +146,7 @@ function resolveLogo(slug: string, alt: string): Logo | null {
 // Resolve the catalogue down to only what exists, dropping empty rows.
 const ROWS: Row[] = CATALOGUE.map((row) => ({
   label: row.label,
+  group: row.group,
   dir: row.dir,
   duration: row.duration,
   logos: row.brands
@@ -221,8 +173,8 @@ function LogoItem({ logo }: { logo: Logo }) {
       draggable={false}
       // h-7 normalises every source asset to one height; the filter renders each
       // mark monochrome white so mismatched art reads as one system.
-      className="h-7 w-auto shrink-0 select-none opacity-[0.52] transition-opacity duration-300 ease-out hover:opacity-100"
-      style={{ filter: 'brightness(0) invert(1)' }}
+      data-logo-mark
+      className="h-7 w-auto shrink-0 select-none transition-opacity duration-300 ease-out"
     />
   )
 }
@@ -237,10 +189,10 @@ function MarqueeRow({ row }: { row: Row }) {
     <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
       {/* label + hairline rule */}
       <div className="flex shrink-0 items-center gap-3 md:w-44">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">
+        <span className="font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3">
           {row.label}
         </span>
-        <span className="h-px flex-1 bg-white/10 md:hidden" />
+        <span className="h-px flex-1 bg-ink/10 md:hidden" />
       </div>
 
       {/* drifting track — the group enables pause-on-hover */}
@@ -295,10 +247,24 @@ export default function IntegrationsMarquee() {
         }}
       />
 
-      <div className="flex flex-col gap-7 md:gap-8">
-        {ROWS.map((row) => (
-          <MarqueeRow key={row.label} row={row} />
-        ))}
+      {/* the plate is light-mode only (see .krim-logo-plate in globals.css);
+          in dark this wrapper carries no styles at all */}
+      <div className="krim-logo-plate--band flex flex-col gap-9 md:gap-10">
+        {([
+          { key: 'connects', heading: 'Connects to' },
+          { key: 'runs', heading: 'Runs on' },
+        ] as const).map((g) => {
+          const rows = ROWS.filter((r) => r.group === g.key)
+          if (!rows.length) return null
+          return (
+            <div key={g.key} className="flex flex-col gap-7 md:gap-8">
+              <h3 className="font-sans text-body-sm font-medium text-ink-2">{g.heading}</h3>
+              {rows.map((row) => (
+                <MarqueeRow key={row.label} row={row} />
+              ))}
+            </div>
+          )
+        })}
       </div>
     </div>
   )

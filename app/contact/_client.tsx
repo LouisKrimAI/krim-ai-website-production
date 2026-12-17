@@ -16,10 +16,10 @@ import Reveal from '@/components/Reveal'
 // ---------------------------------------------------------------- shared styles
 
 const FIELD =
-  'h-11 w-full rounded border border-soft bg-white/[0.03] px-3.5 font-sans text-[15px] text-ink placeholder:text-ink-3 transition-colors focus:border-mint/60 focus:outline-none focus:ring-1 focus:ring-mint/40'
+  'h-11 w-full rounded border border-soft bg-bg px-3.5 font-sans text-[15px] text-ink placeholder:text-ink-3 transition-colors focus:border-mint/60 focus:outline-none focus:ring-2 focus:ring-[color:var(--focus)]'
 const TEXTAREA =
-  'min-h-[120px] w-full resize-y rounded border border-soft bg-white/[0.03] px-3.5 py-3 font-sans text-[15px] text-ink placeholder:text-ink-3 transition-colors focus:border-mint/60 focus:outline-none focus:ring-1 focus:ring-mint/40'
-const LABEL = 'mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3'
+  'min-h-[120px] w-full resize-y rounded border border-soft bg-bg px-3.5 py-3 font-sans text-[15px] text-ink placeholder:text-ink-3 transition-colors focus:border-mint/60 focus:outline-none focus:ring-2 focus:ring-[color:var(--focus)]'
+const LABEL = 'mb-2 block font-mono text-label-micro uppercase tracking-[0.16em] text-ink-3'
 
 // ---------------------------------------------------------------- DemoForm
 
@@ -52,7 +52,11 @@ const SECTORS = [
   'MSME / SME lender',
   'Other',
 ]
-const REGIONS = ['US', 'UK', 'EU', 'India', 'Middle East', 'Africa', 'APAC', 'Global / multiple']
+// Mirrors lib/jurisdictions.ts (USA · UK · India · Nigeria · Brazil) plus the
+// reach regions. EU was retired 2026-06-26; Nigeria and Brazil are encoded
+// markets printed as tabs on /trust and /lending, so a buyer who has just
+// read them must be able to select their own.
+const REGIONS = ['US', 'UK', 'India', 'Nigeria', 'Brazil', 'Middle East', 'Southeast Asia', 'Africa', 'Global / multiple']
 const TIMELINES = ['Just exploring', 'This quarter', 'Within 6 months', 'This year', 'Not sure yet']
 const AI_STAGES = ['Not started', 'Piloting', 'In production', 'Scaling']
 const HEARD = ['Search', 'Referral', 'LinkedIn / social', 'Event / conference', 'News / press', 'Other']
@@ -256,7 +260,7 @@ export function DemoForm({ onSuccess }: { onSuccess?: () => void } = {}) {
         tabIndex={-1}
         className="py-6 text-center outline-none"
       >
-        <p className="font-serif text-[1.5rem] leading-snug text-ink">
+        <p className="font-serif text-article leading-snug text-ink">
           {emailSent ? (
             <>
               Thank you. Check your inbox for a link to pick a time. We&rsquo;ll also reply within
@@ -313,10 +317,10 @@ export function DemoForm({ onSuccess }: { onSuccess?: () => void } = {}) {
 
       {/* optional — helps us tailor the demo */}
       <div className="mt-1 flex items-center gap-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
+        <span className="font-mono text-label-micro uppercase tracking-[0.16em] text-ink-3">
           Optional, helps us tailor your demo
         </span>
-        <span aria-hidden className="h-px flex-1 bg-white/[0.08]" />
+        <span aria-hidden className="h-px flex-1 bg-ink/[0.08]" />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -338,7 +342,7 @@ export function DemoForm({ onSuccess }: { onSuccess?: () => void } = {}) {
 
       {status === 'error' && (
         <p role="alert" className="font-sans text-[14px] text-gold">
-          Something went wrong. Email{' '}
+          That didn&rsquo;t send. Email{' '}
           <a href="mailto:sales@krim.ai" className="underline underline-offset-4 hover:text-mint">
             sales@krim.ai
           </a>{' '}
@@ -354,7 +358,7 @@ export function DemoForm({ onSuccess }: { onSuccess?: () => void } = {}) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-block rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:bg-mint-bright hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:hover:translate-y-0"
+          className="inline-block rounded bg-cta px-7 py-3.5 font-sans text-[15px] font-medium text-on-cta transition-all duration-fast ease-standard hover:bg-cta-hover hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:hover:translate-y-0"
         >
           {status === 'submitting' ? 'Sending…' : 'Book a demo'}
         </button>
@@ -394,11 +398,11 @@ export function ContactFormSection() {
 
   return (
     <>
-      <Reveal>
+      <Reveal ground>
         <div ref={sectionRef} className="text-center">
           <Eyebrow>Book a demo</Eyebrow>
           <h2 className="mt-4 font-serif text-display-1 text-ink">
-            {submitted ? 'Look forward to exploring further.' : 'What are you trying to solve?'}
+            {submitted ? 'We\u2019ll take it from here.' : 'What are you trying to solve?'}
           </h2>
         </div>
       </Reveal>
@@ -439,14 +443,14 @@ export function CalendlyScheduler() {
 
   return (
     <div className="glass mx-auto max-w-[520px] p-9 text-center md:p-10">
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mint">
+      <p className="font-mono text-label-micro uppercase tracking-[0.22em] text-mint">
         30-minute slot
       </p>
       <a
         href={CALENDLY_BASE}
         target="_blank"
         rel="noopener noreferrer"
-        className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-mint px-8 py-3.5 font-sans text-[15px] font-medium text-on-mint shadow-[0_10px_30px_-12px_rgba(0,255,178,0.55)] transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:bg-mint-bright hover:shadow-[0_14px_40px_-12px_rgba(0,255,178,0.7)] motion-reduce:hover:translate-y-0"
+        className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-cta px-8 py-3.5 font-sans text-[15px] font-medium text-on-cta shadow-[0_10px_30px_-12px_rgb(var(--c-mint)_/_0.55)] transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:bg-cta-hover hover:shadow-[0_14px_40px_-12px_rgb(var(--c-mint)_/_0.7)] motion-reduce:hover:translate-y-0"
       >
         <span>Open the calendar</span>
         <span aria-hidden className="transition-transform duration-fast group-hover:translate-x-0.5">

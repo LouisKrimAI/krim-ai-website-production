@@ -15,18 +15,41 @@ export function Section({
   // kept for API compatibility; section dividers (thin rules) are intentionally
   // gone — separation is carried by vertical rhythm alone.
   hairline: _hairline = false,
+  pad = 'default',
+  well = false,
 }: {
   id?: string
   children: React.ReactNode
   className?: string
   hairline?: boolean
+  /** Vertical rhythm. 'tight' binds a section to the one above it (they read as
+   *  one argument); 'air' opens an act boundary. Default is unchanged. */
+  pad?: 'default' | 'tight' | 'air' | 'tight-top' | 'air-top'
+  /** Sits the backdrop ring back behind the section's content. Use where small
+   *  text or card faces sit over the ring's bright strokes. */
+  well?: boolean
 }) {
+  const Y = {
+    default: ['var(--section-y)', 'var(--section-y)'],
+    tight: ['var(--section-y-tight)', 'var(--section-y-tight)'],
+    air: ['var(--section-y-air)', 'var(--section-y-air)'],
+    'tight-top': ['var(--section-y-tight)', 'var(--section-y)'],
+    'air-top': ['var(--section-y-air)', 'var(--section-y)'],
+  } as const
+  const [top, bottom] = Y[pad]
   return (
     <section
       id={id}
-      className={`scroll-mt-16 ${className}`}
-      style={{ paddingTop: 'var(--section-y)', paddingBottom: 'var(--section-y)' }}
+      className={`scroll-mt-16 ${well ? 'relative' : ''} ${className}`}
+      style={{ paddingTop: top, paddingBottom: bottom }}
     >
+      {well && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: 'radial-gradient(76% 62% at 50% 50%, rgb(var(--pane-rgb) / 0.86) 0%, rgb(var(--pane-rgb) / 0.5) 62%, transparent 85%)' }}
+        />
+      )}
       <div className="mx-auto max-w-site px-6 md:px-10">{children}</div>
     </section>
   )
@@ -72,7 +95,7 @@ export function GlassCard({
   return (
     <div
       className={`glass ${hover ? 'lume' : ''} ${className}`}
-      style={accent ? { borderColor: 'rgba(0,255,178,0.45)' } : undefined}
+      style={accent ? { borderColor: 'rgb(var(--c-mint) / 0.45)' } : undefined}
     >
       {children}
     </div>
@@ -96,18 +119,22 @@ export function CTA({
     return (
       <Link
         href={href}
-        className={`inline-block rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:bg-mint-bright hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim motion-reduce:hover:translate-y-0 ${className}`}
+        className={`inline-flex min-h-12 items-center justify-center rounded bg-cta px-7 font-sans text-cta text-on-cta ring-1 ring-[color:var(--cta-ring)] transition-all duration-fast ease-standard hover:bg-cta-hover hover:-translate-y-0.5 active:translate-y-0 active:bg-cta-active motion-reduce:hover:translate-y-0 ${className}`}
       >
         {children}
       </Link>
     )
   }
-  // Secondary — a classy outlined mint pill (not a bland text link), so it reads
-  // as a deliberate, confident action and pairs with the filled primary.
+  // Secondary — a classy outlined mint pill, so it reads as a deliberate action
+  // and pairs with the filled primary. The SHAPES differ on purpose (filled
+  // rectangle vs outlined pill); the SIZE must not. Both carry `text-cta` and
+  // `min-h-12`, because they sit side by side in every hero and closing block
+  // and were previously 15px/14.5px and ~46px/~43px tall — half a pixel and
+  // three pixels apart, on every page. 48px also clears the 44px tap floor.
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2.5 rounded-full border border-mint/30 bg-mint/[0.05] px-6 py-3 font-sans text-[14.5px] font-medium text-ink transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:border-mint/60 hover:bg-mint/[0.10] hover:shadow-[0_0_30px_-10px_rgba(0,255,178,0.6)] active:translate-y-0 motion-reduce:hover:translate-y-0 ${className}`}
+      className={`group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[color:var(--cta-outline)] bg-mint/[0.05] px-6 font-sans text-cta text-ink transition-all duration-fast ease-standard hover:-translate-y-0.5 hover:border-[color:var(--cta-ring)] hover:bg-mint/[0.10] hover:shadow-[var(--lift-2)] active:translate-y-0 motion-reduce:hover:translate-y-0 ${className}`}
     >
       <span>{children}</span>
       <span aria-hidden className="text-mint transition-transform duration-fast group-hover:translate-x-1">→</span>

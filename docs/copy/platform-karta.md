@@ -16,7 +16,7 @@ PRESENTATION: primitives snapping together into a co-worker; recomposing in real
 ## 3 · You set the autonomy
 EYEBROW: OPERATING MODES
 H2: From hands-off to hands-on.
-COPY: Every co-worker runs in one of four modes — fully autonomous, with oversight, as a copilot, or human-in-the-loop. Set it per workflow, per segment, and move along the dial as confidence grows. The risk stays yours to control.
+COPY: Every co-worker runs in one of three autonomy modes — Acts alone, inside the limits you set; Proposes, where a person approves; or Reserved, where the work stays with people. Set it per workflow, per segment, and move along the dial as confidence grows. Kill switch, override, suspend and audit stay yours at any time, independent of the agent.
 PRESENTATION: the signature device — a four-stop autonomy dial; sliding it shows more or less human involvement. One quiet line: co-workers run operations; they don't make the credit decision — that stays with you.
 
 ## 4 · Close

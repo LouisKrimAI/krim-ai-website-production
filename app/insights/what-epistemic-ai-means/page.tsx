@@ -16,7 +16,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('what-epistemic-ai-means')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Generative AI is trained to be plausible, agentic AI to act. Neither knows whether an action is allowed. Epistemic AI is the missing third.",
+})
 
 export default function Page() {
   return (
@@ -58,7 +61,7 @@ export default function Page() {
           at the two kinds of AI the industry has actually built.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The two AIs we have
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -80,14 +83,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               Generative AI is trained to be plausible. Agentic AI is trained to act. Neither is
               trained to know whether the action is allowed.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The missing third
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -97,7 +100,7 @@ export default function Page() {
           AI whose every action is validated before it fires, and whose reasoning an auditor can
           read end to end. Where a generative model asks &ldquo;what is the likely next
           token,&rdquo; an epistemic system asks a different question of every action it is about
-          to take: <span className="text-ink">is this justified</span> — are its premises
+          to take: <span className="text-ink">is this justified</span>? Are its premises
           verifiable, is its reasoning free of known error, is it fit to do here, now, to this
           person?
         </p>
@@ -105,12 +108,12 @@ export default function Page() {
           This is a different place to put the intelligence: in the{' '}
           <span className="text-cyan">judging of what may be done</span> with what a model
           generates, not in the generating alone. A gate between the output and the act. The model
-          can still be a black box. The decision to act on its output does not have to be — and
+          can still be a black box. The decision to act on its output does not have to be, and
           what the system learns from each recorded outcome sharpens the judgement it brings to
           the next.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Where the method comes from
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -124,9 +127,9 @@ export default function Page() {
           validators, grouped into the tradition&rsquo;s three families of test:
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          <span className="text-ink">Pramāṇa</span> asks whether the premises hold — is every fact
+          <span className="text-ink">Pramāṇa</span> asks whether the premises hold: is every fact
           the action rests on actually verifiable? <span className="text-ink">Doṣa</span> asks
-          whether the reasoning matches a known failure mode — the errors we have seen before and
+          whether the reasoning matches a known failure mode, the errors we have seen before and
           named. <span className="text-ink">Yogyatā</span> asks whether the action is fit to take
           at all: the right time, place, party, instrument, manner and purpose. Each validator
           returns <span className="text-mint">pass</span>, <span className="text-gold">amber</span>,
@@ -134,23 +137,22 @@ export default function Page() {
           it passed.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          A word of honesty, because the category deserves it. These validators are a{' '}
-          <span className="text-ink">grammar</span>, not a guarantee — a disciplined way to ask,
-          of every action, whether it is justified. They cover the harms they are written to
+          These validators are a <span className="text-ink">grammar</span> rather than a
+          guarantee: a disciplined way to ask, of every action, whether it is justified. They cover the harms they are written to
           cover, and the work of a validation runtime is never finished. The claim is not that
           the gate makes an action safe. The claim is narrower and more useful: that the action,
-          and the reasoning that cleared it, are on the record before anything happens — where a
+          and the reasoning that cleared it, are on the record before anything happens, where a
           supervisor, a board, or an examiner can read them.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Why banking asked for this first
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
           Every industry will eventually need epistemic AI, but banking needs it now, because
           banking already lives by an epistemic standard. A regulator does not ask whether your
-          model is accurate. It asks whether you can show the decision was allowed — this
-          customer, this rule, this basis — <span className="text-ink">before</span> it was made,
+          model is accurate. It asks whether you can show the decision was allowed (this
+          customer, this rule, this basis) <span className="text-ink">before</span> it was made,
           and on a record someone else can check. That is not a question about capability. It is a
           question about justification. It is epistemology with a statutory deadline.
         </p>
@@ -169,7 +171,7 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               A regulator never asks whether your model is accurate. It asks whether you can prove
               the action was allowed, before it happened. That is an epistemic question.
             </p>
@@ -178,7 +180,7 @@ export default function Page() {
 
         <p className="mt-5 font-sans text-body text-ink-2">
           Generative AI made machines articulate. Agentic AI is making them act. The work that
-          runs the world — lending first, and everything shaped like it — needs the third thing:
+          runs the world, lending first and everything shaped like it, needs the third thing:
           machines that can prove they are allowed to act, and show their reasoning for it. That
           is the category KrimOS is built on, and it is the one an examiner, a court, and a board
           were always going to require. Not the AI that sounds right. The AI your regulator can

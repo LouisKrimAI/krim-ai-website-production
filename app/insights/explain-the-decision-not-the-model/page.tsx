@@ -3,7 +3,8 @@
  * Category: Method. Facts reused from already-gated site articles:
  * CFPB Circular 2022-03 (complexity is no defence for failing to give specific
  * adverse-action reasons); SR 11-7 (validate before reliance); EU AI Act Annex III
- * credit scoring high-risk + Art 14 human oversight; RBI 2026 MRM draft para 54(1)
+ * credit scoring high-risk + Art 14 human oversight; RBI 2026 MRM Guidance, final 3 Dec 2026
+ * (cited by requirement, not paragraph number: draft numbering does not survive to final)
  * (explainability thresholds; where full explainability is not achievable →
  * compensating controls incl. verifying outputs prior to use).
  * Claim floor: explainability IS legally required (CFPB); pre-execution validation
@@ -17,7 +18,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('explain-the-decision-not-the-model')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Regulators never asked you to open the black box. They asked you to explain the decision: which customer, which rule, which basis.",
+})
 
 export default function Page() {
   return (
@@ -35,7 +39,7 @@ export default function Page() {
         { label: 'Federal Reserve: SR 11-7 (model risk management)', href: 'https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm' },
         { label: 'EU AI Act: Annex III (high-risk: creditworthiness)', href: 'https://artificialintelligenceact.eu/annex/3/' },
         { label: 'EU AI Act: Article 14 (human oversight)', href: 'https://artificialintelligenceact.eu/article/14/' },
-        { label: 'RBI: Draft Guidance on Regulatory Principles for Model Risk Management (2026)', href: 'https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63006' },
+        { label: 'RBI: Guidance on Regulatory Principles for Model Risk Management (issued 3 December 2026)', href: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240' },
       ]}
       cta={{
         heading: 'Proof before the action.',
@@ -53,11 +57,11 @@ export default function Page() {
           who build them, unfinished.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          Meanwhile, in every bank, a compliance officer has a deadline. And here is the thing
+          Meanwhile, in every bank, a compliance officer has a deadline. And the thing
           worth noticing: the regulator never asked her to open the box.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Read what the rules actually say
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -72,7 +76,7 @@ export default function Page() {
           The pattern repeats wherever you look. The Federal Reserve&rsquo;s SR 11-7 expects a
           model validated before you rely on it. The EU AI Act places credit scoring in its
           high-risk tier and requires meaningful human oversight while there is still a decision to
-          govern. India&rsquo;s Reserve Bank, in its 2026 model-risk draft, asks for explainability
+          govern. India&rsquo;s Reserve Bank, in its 2026 model-risk Guidance, asks for explainability
           thresholds on AI models — and then does something unusually candid: it concedes that
           where full explainability is not achievable, an institution must instead wrap the model
           in compensating controls, among them mechanisms to verify and corroborate model outputs{' '}
@@ -86,13 +90,13 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               The model stays a black box. The decision doesn&rsquo;t.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Two different objects
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -116,7 +120,7 @@ export default function Page() {
           problem</span> — and record-keeping problems are the kind engineers solve.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Where the record has to be made
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -138,7 +142,7 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               An explanation you assemble afterwards is a reconstruction. An explanation produced
               by the check that permitted the action is a receipt.
             </p>

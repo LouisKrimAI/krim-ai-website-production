@@ -25,3 +25,18 @@ Gemini_Generated_Image_*.png
 /docs/pitch/pdf/
 /docs/pitch/*.pdf
 /.deckenv/
+
+# owner-supplied SOURCE references, ported into code and not served.
+# The shaders and backdrops cite these by name in comments; the originals
+# are working material, not site assets. (See components/harness-shader.ts,
+# components/WovenRingBackdrop.tsx.)
+/Woven Ring (*).html
+/public/videos/Harness Orb on White.zip
+/public/videos/Intro torus (white background)/
+/Agent_icons.png
+/agent_icon2.png
+/extra context/
+/Screenshot *.png
+
+# Owner-owned internal docs: readable as authority, never committed or published.
+/docs/internal/

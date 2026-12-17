@@ -52,7 +52,7 @@ policy-decision-point (**Krim-Nyaya**) that denies by default before any action
 fires; **Krim-Ledger** is an append-only decision log that records each action,
 the *admissible choice set it was selected from*, the structured decision
 features, the gate result and — later, separately — the realised outcome; and
-**Krim-Learn** studies that log *in shadow, off the live path*. **Kupa** is the
+**Krim-Learn** studies that log *in shadow, off the live path*. **Kula** is the
 command center where the bank's people, and an independent second line *the bank
 must wire and Krim cannot confer*, see, configure, halt, and prove. **Kula**
 (staff) and **Kira** (customers) are the natural-language interfaces; they
@@ -131,8 +131,8 @@ model.
   **slow path** (live external signals — DNC scrub, fresh bureau) that is
   pre-fetched and freshness-bounded *before* an action is enqueued, not fetched
   synchronously at fire time. Deny-by-default applies to *policy uncertainty*; the
-  defined degraded mode is **queue-and-defer-to-human via Kupa**, never silent
-  drop. A blocked action is handed to a person via Kupa with the rule and reason
+  defined degraded mode is **queue-and-defer-to-human via Kula**, never silent
+  drop. A blocked action is handed to a person via Kula with the rule and reason
   in plain words. It **bounds the consequences of model error at the action
   level** — a control, not validation.
 - **Krim-Learn** is the world-model loop *(direction)*. It learns **in shadow**
@@ -149,7 +149,7 @@ model.
   calendar (US/UK/India); **Krim-Karya** computes *when* an action becomes
   eligible (FDCPA hours, Consumer-Duty timing, deadlines, back-off/retry) and
   emits candidates — it **sequences, it does not enforce compliance**; final
-  enforcement is the gate's. **Krim-Sense** feeds Kupa's supervision and
+  enforcement is the gate's. **Krim-Sense** feeds Kula's supervision and
   drift/calibration detection.
 - Provides, **as a property of the substrate once a book is running**, real-time
   on-policy calibration and drift detection (better than an annual backtest) and
@@ -196,7 +196,7 @@ as direction, never "MuZero for lending."
   origination → underwriting → servicing → collections → disputes → reporting;
   Krim-Nyaya gates every Krim-originated action deny-by-default over allow-listed
   Kriya primitives, fast-path-synchronous with a defined degraded mode, blocks
-  handed to a person via Kupa; Krim-Govern lets the bank's independent second line
+  handed to a person via Kula; Krim-Govern lets the bank's independent second line
   own the gate **if the bank wires one**. The negative architectural claim — that
   fragmented stacks structurally cannot produce this record — is true now and
   needs no deployment. The world model (Krim-Learn) is the dividend, learned in
@@ -390,12 +390,12 @@ policy (incl. a safe underwriter) would act, always gated.
 
 ---
 
-### Kupa — the command center
+### Kula — the command centre
 
 **Role.** The glass cockpit where the bank's people **See, Set, Step in, Prove** —
 and the surface **through which** an independent second line *can* own the gate
 and monitors, halt or override, and assemble the evidence of effective challenge.
-**Kupa enables independence; it cannot confer it.** Genuine three-lines
+**Kula enables independence; it cannot confer it.** Genuine three-lines
 independence is the bank's operating-model decision (separate reporting line to
 the board/CRO, separate budget and headcount, authority to block promotion against
 business pressure, documented challenge that changed outcomes) — and a vendor
@@ -417,6 +417,16 @@ cannot ship any of those.
   on script/strategy changes; real-time **kill switches** that pause or roll back
   a single Karta, a campaign, a segment, or an entire jurisdiction (fail-closed
   with a queue-and-defer degraded mode, not silent stop).
+  > ⚠️ **NOT CLAIMABLE ON ANY EXTERNAL SURFACE (annotated 2026-09-16).** The kill
+  > switches and scoped pause above are **design spec, not shipped behaviour**, and
+  > so are per-workflow / per-segment / per-risk-band autonomy settings. The platform
+  > (`apps/api/src/shared/krim-core/autonomy-governor.ts` on `origin/GTM`) derives
+  > autonomy from step reversibility and borrower state, with a single org-wide env
+  > var and **no operator control surface**. This paragraph has now been the source
+  > of three separate reinstatements of a pulled claim. Say instead: review queues
+  > with role-based approval and escalation, and a missing policy parameter referring
+  > the action to a person rather than a default. Confirm against the platform repo
+  > before any of the above goes on a deck, a page or a filing.
 - **Prove** — audit/investigation workspace: every Krim-mediated interaction
   linked to the policies that applied, the Krim-Nyaya result, the choice set, the
   decision features and the outcome — **reconstructable and tamper-evident within
@@ -461,7 +471,7 @@ override/effective-challenge trail itself recorded.
 
 **Layer-page claim / proof / do-not-say.**
 
-- *Claim:* Kupa is the command center where the bank stays in command — See, Set,
+- *Claim:* Kula is the command center where the bank stays in command — See, Set,
   Step in, Prove — and the surface **through which your independent second line
   can** own the gate, halt anything in one click, and assemble the oversight
   evidence your examiner expects.
@@ -475,7 +485,7 @@ override/effective-challenge trail itself recorded.
   FCA Consumer Duty evidence-of-action.
 - *Do not say:* that the gate/monitors are *already independently owned* in
   production or that any examiner has accepted the trail; that a UI *makes* the
-  second line independent (Kupa enables, it does not confer); that the second line
+  second line independent (Kula enables, it does not confer); that the second line
   can challenge independently *without* a vendor-independent control-authorship
   path (administering a vendor-authored gate is "marking the vendor's homework one
   level up"); "produces the proof your examiner asks for" (say "assembles the
@@ -506,12 +516,12 @@ runtime, **not a mind** that decides.
   Collections, Head of Servicing, Compliance lead) — same numbers and log,
   different lens per seat.
 - Routes every plan through Krim-Govern and the Krim-Nyaya gate and surfaces it in
-  Kupa for review; **Act stays locked** until an authorised person approves — Kula
+  Kula for review; **Act stays locked** until an authorised person approves — Kula
   cannot push an action onto the live path on its own.
 - Carries explanation back: when a proposed action would be blocked, Kula says
   which rule applied and why — making deny-by-default legible to a non-technical
   operator.
-- Serves the second/independent line as a query/configuration surface inside Kupa
+- Serves the second/independent line as a query/configuration surface inside Kula
   without itself being the controller.
 
 **Real today vs DIRECTION.**
@@ -519,7 +529,7 @@ runtime, **not a mind** that decides.
 - *Today:* NL-to-structured-intent + planning over Kriya/Karta with policy
   constraints attached (interface/UX engineering, not a novel science claim);
   role-tailored views over one source of truth; the "human is never skipped" beat
-  — Act locked behind explicit Kupa sign-off; making a blocked action explainable.
+  — Act locked behind explicit Kula sign-off; making a blocked action explainable.
 - *DIRECTION:* the "Learn — every outcome sharpens the next plan" beat (depends on
   Krim-Learn's shadow-learn + gated promotion — voice **once, lightly**, never a
   capability living in the interface); any reading of the twin as *reasoning* (the
@@ -542,7 +552,7 @@ cannot bypass the gate.
   anything runs.
 - *Proof:* Kula drafts every plan only from allow-listed Kriya primitives and
   Karta co-workers, attaches the policy constraints that bind them, and routes the
-  proposal through Krim-Govern and the Krim-Nyaya gate, surfacing it in Kupa for
+  proposal through Krim-Govern and the Krim-Nyaya gate, surfacing it in Kula for
   approval — Act is locked until a person signs off, and the interface can show
   which rule blocked any action. The thinking, validation and learning all live in
   Kendra; Kula is the legible way in and the place a human's intent and approval
@@ -558,10 +568,10 @@ cannot bypass the gate.
 
 ---
 
-### Kira + Krimkar — the customer interface
+### Kira — the customer interface
 
 **Role.** The single, channel-spanning conversational surface a borrower meets
-across the loan lifecycle, in the Krimkar consumer app and public site. An
+across the loan lifecycle, in the consumer app and public site. An
 **interface** to Kendra's intelligence, **not a mind** — and putting it in front of
 customers is **better-governed** precisely because every action it can take is a
 validated Kriya primitive that cleared the gate.
@@ -599,7 +609,7 @@ validated Kriya primitive that cleared the gate.
   can only *do* what is pre-cleared); one-thread cross-channel continuity and
   multilingual conversation as architecture/product intent; designed human hand-off
   with full context; every customer-facing action and its features on one log;
-  real-time supervision and kill-switch via Kupa.
+  real-time supervision and kill-switch via Kula.
 - *DIRECTION:* any measured good-outcome / complaint-reduction / deflection /
   cure-uplift metric (requires deployments — not assertable); Kira's
   contact-sequence/channel/timing being optimised by a *learned* model of borrower
@@ -628,7 +638,7 @@ consumer-facing embodiment of "the AI your regulator can read."
   non-deceptive conversation; those are population- and substance-level (UDAAP /
   Consumer Duty) and are monitored separately. When a moment needs a person — a
   dispute, hardship, a vulnerability signal — Kira hands off with full context.
-  Humans supervise, pause and roll back any of it through Kupa.
+  Humans supervise, pause and roll back any of it through Kula.
 - *Do not say:* call Kira a mind/brain/an agent that decides/an autonomous advisor;
   say it is "safe" / "compliant" / "cannot break the rules" full stop (say
   better-governed, validated-before-it-acts, continuously monitored — a per-action
@@ -669,7 +679,7 @@ a layer and tags every forward statement as direction.
    how far each one goes. The gate governs actuation, not selection. Collections is
    the credible proving ground. The credit decision stays with the institution; a
    safe AI underwriter is direction.
-6. **Kupa — command.** See / Set / Step in / Prove, and the surface *through which*
+6. **Kula — command.** See / Set / Step in / Prove, and the surface *through which*
    an independent second line *can* own the gate — *if the bank wires one*. The
    honest "marking your own homework" answer (and its limit).
 7. **Kula & Kira — the two faces.** Staff in (Kula), customers out (Kira); both
@@ -694,7 +704,7 @@ Traces the gate, the log and the shadow learning in motion.
 1. **Intent (Kula, staff side).** A Head of Collections has set a standing
    objective in plain language: "reduce 1-30 DPD roll-to-31+ this quarter." Kula
    turned that into a governed *plan* — segments, cadence, which Karta, which
-   primitives, the constraints that bind them — and a human approved it in Kupa.
+   primitives, the constraints that bind them — and a human approved it in Kula.
    Nothing executed on its own; Act was locked until sign-off, and the approval
    itself was recorded as a human-decision event.
 
@@ -729,7 +739,7 @@ Traces the gate, the log and the shadow learning in motion.
    given prior touches, calling hours, vulnerability flags that force a hand-off.
    *Two branches:*
    - **Blocked** (no valid consent, or a Reg F breach): the action does not vanish.
-     It is flagged and handed to a person via Kupa with the *rule that stopped it
+     It is flagged and handed to a person via Kula with the *rule that stopped it
      and the reason in plain words*. The block is recorded.
    - **Cleared:** the call may proceed. Crucially, clearing the gate is a *control
      bounding the consequences of error at the action level* — it is **not** model
@@ -740,7 +750,7 @@ Traces the gate, the log and the shadow learning in motion.
      more capable optimiser makes worse, not better. That is what the direction
      population-level fairness harness and sequence/campaign-level review exist for.
    - *Availability note:* if a non-critical signal is stale or a dependency is down,
-     the action is **queued-and-deferred to a human via Kupa** (fail-closed,
+     the action is **queued-and-deferred to a human via Kula** (fail-closed,
      degraded mode), never silently dropped or silently fired.
 
 6. **Act (Kira, customer side).** The cleared call is placed through Kira — in the
@@ -762,7 +772,7 @@ Traces the gate, the log and the shadow learning in motion.
    in the operation (break-glass, direct-core writes and off-system human decisions
    are outside it and must be reconciled — see §5).
 
-8. **Supervise and prove (Kupa).** A supervisor sees this in the live queue (See);
+8. **Supervise and prove (Kula).** A supervisor sees this in the live queue (See);
    could have paused this campaign, segment, or the whole jurisdiction in one click
    (Step in); and the bank's independent second line can later reconstruct exactly
    what happened, why, under which rules, from the log (Prove) — within Krim's
@@ -779,7 +789,7 @@ Traces the gate, the log and the shadow learning in motion.
    reaches the live path only as a **frozen checkpoint, independently validated by a
    party with no stake in it shipping (the bank's second line or an external
    validator, on a benchmark they control — not Krim's), promoted under second-line
-   approval in Kupa**, and only after a **population-level, LDA-search-inclusive
+   approval in Kula**, and only after a **population-level, LDA-search-inclusive
    fairness harness** clears it — because "admit patterns above an effectiveness
    threshold" is bias-preserving if it is not fairness-aware. **A checkpoint that
    improves aggregate cure-rate while worsening a protected-group disparity must be
@@ -836,13 +846,13 @@ truth a risk committee will hold us to.
 ### 5.2 The vendor concentration-of-function problem (CRO — highest-severity governance)
 
 The runtime answers "concentration of function *inside* the system" by pointing to
-Kupa and the second line — but in doing so it concentrates function *in the
+Kula and the second line — but in doing so it concentrates function *in the
 vendor*: Krim authors the action layer (Karta), the gate (Nyaya), the rule
 libraries (Govern/Fabric), the monitors (Sense) *and* the learning loop (Learn). A
 second line that merely administers a vendor-authored gate is "marking the vendor's
 homework one level up." **Honest position:**
 
-- Kupa **cannot confer independence**. It makes the *artifacts* of independent
+- Kula **cannot confer independence**. It makes the *artifacts* of independent
   challenge capturable and attributable **if** the bank wires a genuinely
   independent second line.
 - Independence becomes *structurally available* only with a **vendor-independent
@@ -961,7 +971,7 @@ A deny-by-default gate on the action path is a hard dependency that must be cost
   synced state) sits synchronously in the action path at low latency. **Slow
   external signals** (DNC scrub, fresh bureau) are **pre-fetched and
   freshness-bounded before enqueue**, not fetched synchronously at fire time.
-- **Fail-closed with a defined degraded mode** (queue-and-defer-to-human via Kupa),
+- **Fail-closed with a defined degraded mode** (queue-and-defer-to-human via Kula),
   never fail-open (which would destroy the proof guarantee during an incident) and
   never silent hard-stop (which would halt operations). The gate and rule store are
   **replicated/HA**; the PDP runs in-process or as a sidecar with a compiled local
@@ -1066,8 +1076,8 @@ Use this as the gate on any copy derived from this spine. Each line is a pass/fa
 - [ ] Kira headline = "**better-governed**", never "safe/compliant/cannot break the rules" full stop. "Structural impossibility" applies **only** to the one narrow property (no un-validated action fires).
 - [ ] No **causal effect** attributed to an interface as a present behaviour (e.g. "reduces touch count") — design intent only.
 
-**Governance (Kupa / second line)**
-- [ ] Second line "**can** own" the gate — Kupa **enables, does not confer** independence; vendor-independent control-authorship path named as the precondition.
+**Governance (Kula / second line)**
+- [ ] Second line "**can** own" the gate — Kula **enables, does not confer** independence; vendor-independent control-authorship path named as the precondition.
 - [ ] "**Assembles** oversight evidence your examiner **expects**" — never "produces the proof" / never implies any examiner has accepted the trail.
 - [ ] Concentration-of-function-in-the-vendor and the **one-path / defence-in-depth trade** acknowledged where the governance story is made.
 
@@ -1078,7 +1088,7 @@ Use this as the gate on any copy derived from this spine. Each line is a pass/fa
 
 **Markets & language**
 - [ ] Markets named only as **US, UK, India**.
-- [ ] Layer/module names are **romanised Sanskrit only** (no Devanagari), identical to spec: Kendra, Kriya, Karta, Kupa, Kula, Kira, Krimkar; Krim-Core/Karya/Fabric/Govern/Nyaya/Learn/Ledger/Sense.
+- [ ] Layer/module names are **romanised Sanskrit only** (no Devanagari), identical to spec: Kendra, Kriya, Karta, Kula, Kira, Kovida; Krim-Core/Karya/Fabric/Govern/Nyaya/Learn/Ledger/Sense.
 
 **Integration & deployment honesty (apply the same DIRECTION discipline as the science)**
 - [ ] "No rip, no replace" reconciled with the inline gate: **core not replaced; Krim interposes only on Krim-originated actions** via adapters.

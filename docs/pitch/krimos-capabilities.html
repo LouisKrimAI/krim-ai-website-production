@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KrimOS — Capabilities</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: #555;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden;
+        page-break-after: always; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; }
+
+/* ── PALETTE ──
+   Dark: #1A1E47 · panel #202557 · hot #242B60 · hairline #2E3563 · green #00FF87 · gold #C8973B
+   Light: #FAFAFA · ink #1A1E47 · body #40466B · hairline #D8D6CF · deep green #00794A  */
+.dark  { background: #1A1E47; color: #F2F3F9; }
+.light { background: #FAFAFA; color: #1A1E47; }
+.dark-inner, .light-inner { position: relative; z-index: 2; display: flex; flex-direction: column;
+                            height: 100%; padding: 52px 64px 42px; }
+
+.logo-w, .logo-b { display: block; height: 40px; width: auto; margin-bottom: 20px; align-self: flex-start; }
+
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.30em; text-transform: uppercase; margin-bottom: 15px; }
+.eb-green { color: #00FF87; }
+.eb-gold  { color: #C8973B; }
+.eb-deep  { color: #00794A; }
+
+.display-md, .display-md-l { font-family: 'Playfair Display', serif; font-weight: 700;
+                             font-size: 43px; line-height: 1.11; letter-spacing: -0.005em; }
+.display-md { color: #FFFFFF; }
+.display-md-l { color: #1A1E47; }
+
+.sub-d, .sub-l { font-family: 'Lora', serif; font-weight: 400; font-size: 17px; line-height: 1.45; }
+.sub-d { color: #C6CBE2; }
+.sub-l { color: #363C60; }
+
+.foot-rule-d { width: 100%; height: 1px; background: #2E3563; }
+.foot-rule-l { width: 100%; height: 1px; background: #D8D6CF; }
+
+.pquote-d, .pquote-l { font-family: 'Lora', serif; font-style: italic; font-weight: 600;
+                       font-size: 23px; line-height: 1.3; margin-top: 19px; }
+.pquote-d { color: #FFFFFF; } .pquote-d .g { color: #00FF87; }
+.pquote-l { color: #1A1E47; } .pquote-l .g { color: #00794A; }
+
+.foot { font-size: 9.5px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+        display: flex; justify-content: space-between; align-items: baseline; margin-top: 13px; }
+.foot-d { color: #8A90B2; } .foot-l { color: #6E7189; }
+
+/* ── PANELS ── */
+.gcard { background: #202557; border: 1px solid #2B3266; border-radius: 6px; }
+.gcard-l { background: #FFFFFF; border: 1px solid #D8D6CF; border-radius: 6px; }
+.tbar { width: 32px; height: 3px; background: #00FF87; margin-bottom: 13px; }
+.tbar-gold { background: #C8973B; }
+.hot { background: #2E3670; border: 1.5px solid #00FF87; box-shadow: inset 0 3px 0 0 #00FF87; }
+.hot-l { background: #EFF3F0; border: 1.5px solid #00794A; box-shadow: inset 0 3px 0 0 #00794A; }
+
+/* ── STAGE PAGE: what runs here / what changes ── */
+.stage-cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 16px; }
+.scol { padding: 32px 30px 34px; }
+.scol-h { font-size: 9.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 15px; }
+.dark .scol-h { color: #9AA3BE; } .light .scol-h { color: #5F6381; }
+.hot .scol-h, .hot-l .scol-h { color: #00FF87; }
+.hot-l .scol-h { color: #00794A; }
+.runs li { list-style: none; font-size: 13.5px; line-height: 1.5; padding: 11px 0 11px 17px;
+           position: relative; }
+.dark .runs li { color: #C6CBE2; border-top: 1px solid #3C4472; }
+.light .runs li { color: #40466B; border-top: 1px solid #D8D6CF; }
+.runs li:first-child { border-top: none; padding-top: 0; }
+.runs li::before { content: ''; position: absolute; left: 0; top: 19px; width: 6px; height: 6px;
+                   border-radius: 50%; background: #00FF87; }
+.runs li:first-child::before { top: 11px; }
+.light .runs li::before { background: #00794A; }
+.dark .runs em, .light .runs em { font-style: normal; font-weight: 600; }
+.dark .runs em { color: #FFFFFF; } .light .runs em { color: #1A1E47; }
+
+.stat { padding: 16px 0; }
+.stat + .stat { border-top: 1px solid #3C4472; }
+.hot-l .stat + .stat { border-top: 1px solid #DFE4E0; }
+.stat-fig { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 31px; line-height: 1.05;
+            letter-spacing: -0.01em; margin-bottom: 5px; }
+.dark .stat-fig { color: #00FF87; } .light .stat-fig { color: #00794A; }
+.stat-fig .x { font-family: 'Inter', sans-serif; font-size: 0.68em; font-weight: 600; }
+.stat.hold .stat-fig { font-size: 22px; line-height: 1.15; }
+.stat.hold .stat-fig::before { content: ''; display: block; width: 26px; height: 2px;
+                               background: #C8973B; margin-bottom: 10px; }
+.dark .stat.hold .stat-fig { color: #FFFFFF; }
+.light .stat.hold .stat-fig { color: #1A1E47; }
+.stat-txt { font-size: 12.5px; line-height: 1.45; }
+.dark .stat-txt { color: #C6CBE2; } .light .stat-txt { color: #40466B; }
+
+.basis { font-size: 10.5px; line-height: 1.5; margin-top: 11px; }
+.dark .basis { color: #9AA3BE; } .light .basis { color: #6E7189; }
+
+.runs.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+.runs.grid2 li { border-top: none !important; padding-top: 7px; padding-bottom: 7px; }
+.runs.grid2 li::before { top: 15px; }
+.ctrl { display: flex; gap: 22px; padding: 14px 0; align-items: baseline; }
+.dark .ctrl { border-top: 1px solid #3C4472; }
+.ctrl-k { flex: 0 0 206px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px;
+          line-height: 1.2; color: #FFFFFF; }
+.ctrl-k::before { content: ''; display: block; width: 26px; height: 2px; background: #C8973B; margin-bottom: 9px; }
+.ctrl-b { flex: 1; font-size: 13px; line-height: 1.5; color: #C6CBE2; }
+.ctrl-b em { font-style: normal; font-weight: 600; color: #FFFFFF; }
+.stage-cols.rev { grid-template-columns: 1fr 1.08fr; }
+.stage-cols.rev > :first-child { order: 2; }
+.stage-cols.rev > :last-child  { order: 1; }
+
+/* ── ROW LISTS (stack, lifecycle, RBI) ── */
+.row { display: flex; gap: 22px; align-items: flex-start; padding: 13px 0; }
+.dark .row { border-top: 1px solid #3C4472; } .light .row { border-top: 1px solid #D8D6CF; }
+.row-k { flex: 0 0 196px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18.5px;
+         line-height: 1.24; }
+.dark .row-k { color: #FFFFFF; } .light .row-k { color: #1A1E47; }
+.row-tag { flex: 0 0 128px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.20em;
+           text-transform: uppercase; padding-top: 6px; line-height: 1.5; }
+.light .para { color: #6E7189 !important; }
+.para { flex: 0 0 96px !important; font-family: 'JetBrains Mono', monospace !important;
+        letter-spacing: 0.04em !important; font-size: 10.5px !important; text-transform: none !important; }
+.dark .row-tag { color: #9AA3BE; } .light .row-tag { color: #5F6381; }
+.row-b { flex: 1; font-size: 13px; line-height: 1.5; padding-top: 2px; }
+.dark .row-b { color: #C6CBE2; } .light .row-b { color: #40466B; }
+.row-b em, .row-b strong { font-style: normal; font-weight: 600; }
+.tight .row { padding: 7px 0; }
+.arch .row { padding: 6px 0; }
+.reg .row { padding: 7px 0; }
+.reg .row-b { font-size: 13px; line-height: 1.52; }
+.tight .row-b { font-size: 12.5px; line-height: 1.48; }
+.dark .row-b em, .dark .row-b strong { color: #FFFFFF; } .light .row-b em, .light .row-b strong { color: #1A1E47; }
+
+/* ── LIFECYCLE SPINE (the signature page) ── */
+.spine-row { display: flex; gap: 20px; align-items: stretch; }
+.spine-num { flex: 0 0 66px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+             letter-spacing: 0.10em; padding-top: 29px; color: #5F6381; }
+.spine-node { flex: 0 0 22px; position: relative; }
+.spine-node::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+                      background: #E2E4E0; transform: translateX(-50%); }
+.spine-row:first-of-type .spine-node::before { top: 33px; }
+.spine-row:last-of-type .spine-node::before { bottom: calc(100% - 33px); }
+.spine-node i { position: absolute; left: 50%; top: 28px; width: 10px; height: 10px; border-radius: 50%;
+                transform: translateX(-50%); background: currentColor; }
+.spine-t { flex: 0 0 224px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px;
+           line-height: 1.2; color: #1A1E47; padding: 24px 0 24px; }
+.spine-b { flex: 1; font-size: 13.5px; line-height: 1.52; color: #40466B; padding: 26px 0 24px; }
+.spine-b em { font-style: normal; font-weight: 600; color: #1A1E47; }
+
+/* ── THREE-UP CARDS ── */
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.trio .gcard, .trio .gcard-l { padding: 26px 24px 28px; display: flex; flex-direction: column; }
+.card-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px; line-height: 1.2;
+          margin-bottom: 10px; min-height: 2.4em; }
+.dark .card-t { color: #FFFFFF; } .light .card-t { color: #1A1E47; }
+.card-b { font-size: 13px; line-height: 1.55; }
+.dark .card-b { color: #C6CBE2; } .light .card-b { color: #40466B; }
+.card-b em { font-style: normal; font-weight: 600; }
+.dark .card-b em { color: #FFFFFF; } .light .card-b em { color: #1A1E47; }
+
+/* ── WHO USES IT ── */
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.who-c { padding: 18px 22px 20px; }
+.who-r { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18.5px; line-height: 1.2;
+         color: #FFFFFF; margin-bottom: 10px; min-height: 2.4em; }
+.who-l { font-size: 9.5px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase;
+         color: #8A94A9; margin-bottom: 5px; }
+.who-u { font-size: 12.5px; line-height: 1.4; color: #F2F3F9; font-weight: 600; margin-bottom: 11px; }
+.who-g { font-size: 12.5px; line-height: 1.5; color: #C6CBE2; }
+
+/* ── BAND ── */
+.band { padding: 21px 28px; background: #242B60; border: 1.5px solid #00FF87; border-radius: 6px; }
+.band p { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; color: #FFFFFF; line-height: 1.42; }
+.band span { color: #00FF87; }
+.band .big { font-size: 30px; line-height: 1.15; display: inline-block; margin-bottom: 3px; }
+.band-l { padding: 21px 28px; background: #F3F6F4; border: 1.5px solid #00794A; border-radius: 6px; }
+.band-l p { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; color: #1A1E47; line-height: 1.42; }
+.band-l span { color: #00794A; }
+
+/* ── stage-page silhouettes: each stage wears a different shape ── */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); padding: 24px 26px 22px; }
+.strip .scol-h { grid-column: 1 / -1; margin-bottom: 14px; }
+.strip .stat { padding: 0 16px 0 0; border-top: none !important; }
+.strip .stat + .stat { padding-left: 16px; border-left: 1px solid #3C4472; }
+.hot-l.strip .stat + .stat { border-left-color: #DFE4E0; }
+.strip .stat-fig { font-size: 30px; margin-bottom: 8px; }
+.strip .stat-txt { font-size: 12px; }
+.strip .basis { grid-column: 1 / -1; margin-top: 16px; }
+.wide { padding: 26px 30px 22px; margin-top: 14px; }
+.hero-stat .stat-fig { font-size: 64px; line-height: 0.95; margin-bottom: 10px; }
+.hero-stat .stat-txt { font-size: 14px; line-height: 1.45; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; margin-top: auto; }
+.pair .stat { border-top: 1px solid #DFE4E0 !important; }
+.pair .stat-fig { font-size: 24px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { padding: 20px 18px 20px; display: flex; flex-direction: column; }
+.tile-f { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px; line-height: 1.12;
+          color: #1A1E47; min-height: 3.3em; margin-bottom: 8px; }
+.tile-f.num { color: #00794A; }
+.tile-t { font-size: 12px; line-height: 1.45; color: #40466B; }
+.ladder { display: flex; padding: 22px 26px 20px; margin-top: 14px; }
+.lad { flex: 1; position: relative; padding-top: 22px; }
+.lad::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: #2E3563; }
+.lad:first-child::before { left: 5px; } .lad:last-child::before { right: calc(100% - 5px); }
+.lad i { position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #00FF87; }
+.lad-k { font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8A94A9; margin-bottom: 5px; }
+.lad-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 14px; line-height: 1.25; color: #FFFFFF; padding-right: 10px; }
+
+.rail { display: inline-flex; gap: 6px; margin-right: 14px; position: relative; top: -1px; vertical-align: middle; }
+.rail b { display: block; width: 5px; height: 5px; border-radius: 50%; background: #2E3563; }
+.foot-l .rail b { background: #DFDDD4; }
+.foot-d .rail b.on { background: #00FF87; } .foot-l .rail b.on { background: #00794A; }
+
+/* channels + studios grids */
+.chan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chan > div { padding: 20px 20px 20px; display: flex; flex-direction: column; }
+.chan .tbar { margin-bottom: 11px; }
+.chan-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18.5px; line-height: 1.2; min-height: 23px; margin-bottom: 7px; }
+.light .chan-t { color: #1A1E47; } .dark .chan-t { color: #FFFFFF; }
+.chan.tall .chan-t { min-height: 2.4em; }
+.chan-b { font-size: 12.5px; line-height: 1.5; }
+.light .chan-b { color: #40466B; } .dark .chan-b { color: #C6CBE2; }
+.chan-b em { font-style: normal; font-weight: 600; }
+.light .chan-b em { color: #1A1E47; } .dark .chan-b em { color: #FFFFFF; }
+.strip.s3 { grid-template-columns: repeat(3, 1fr); }
+.strip.s2 { grid-template-columns: 1fr 2fr; }
+.chan.dense > div { padding: 16px 18px 16px; }
+
+/* impact page */
+.imp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 13px; }
+.imp .gcard { padding: 24px 22px 26px; display: flex; flex-direction: column; }
+.imp .tbar { width: 26px; height: 3px; margin-bottom: 11px; }
+.imp .tbar-quiet { background: #8A94A9; }
+.imp-l { font-size: 9.5px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase;
+  color: #8A94A9; margin-bottom: 10px; }
+.imp-f { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 38px; line-height: 1;
+  color: #00FF87; margin-bottom: 11px; }
+.imp-f .x { font-family: 'Inter', sans-serif; font-size: 0.62em; font-weight: 600; }
+.imp-b { font-size: 12.5px; line-height: 1.45; color: #C6CBE2; }
+.imp-b em { font-style: normal; font-weight: 600; color: #FFFFFF; }
+
+/* ── NUMBERED STEPS ── */
+.step { display: flex; gap: 24px; padding: 20px 28px 22px; margin-bottom: 11px; }
+.step-n { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; color: #5A6083;
+          line-height: 1; flex: 0 0 46px; padding-top: 3px; }
+.step-t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px; color: #FFFFFF; margin-bottom: 7px; }
+.step-b { font-size: 13.5px; line-height: 1.55; color: #C6CBE2; }
+.step-b em { font-style: normal; color: #FFFFFF; font-weight: 600; }
+
+/* ── COVER / CLOSE ── */
+.cover-art { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.cover-art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
+                 filter: brightness(0.58) saturate(0.85); }
+.cover-art::after { content: ''; position: absolute; inset: 0; background: rgba(21, 24, 62, 0.58); }
+/* cover only: the plate edges run horizontally through the type zone, so the scrim is directional */
+.cover-art.lead img { object-position: 78% 50%; }
+.cover-art.lead::after { background: linear-gradient(100deg, rgba(21,24,62,0.88) 0%,
+                         rgba(21,24,62,0.74) 44%, rgba(21,24,62,0.44) 100%); }
+/* baked: the image already carries the filter, crop and scrim (scripts/bake_pitch_covers.py).
+   No CSS filter means Chrome embeds the JPEG as-is instead of rasterising the layer losslessly. */
+.cover-art.baked img { filter: none; transform: none; object-position: 50% 50%; }
+.cover-art.baked::after { display: none; }
+.cover-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%;
+               padding: 64px 72px 52px; }
+.cover-logo { height: 92px; margin-bottom: 48px; }
+.cover-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase;
+                 color: #00FF87; margin-bottom: 26px; }
+.display-hero { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 74px; line-height: 1.05;
+                color: #fff; letter-spacing: -0.005em; }
+.display-hero .os { color: #00FF87; }
+.cover-sub { font-family: 'Lora', serif; font-weight: 400; font-size: 22px; line-height: 1.45; color: #EDEFF8;
+             max-width: 470px; margin-top: 26px; }
+.cover-line { font-family: 'Lora', serif; font-style: italic; font-weight: 600; font-size: 26px; line-height: 1.3;
+              color: #00FF87; max-width: 380px; }
+.cover-date { opacity: 0.6; margin-left: 18px; }
+.cover-map { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #8A94A9; margin-bottom: 16px; }
+.cover-foot { display: flex; justify-content: space-between; align-items: baseline; }
+.cover-cities { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #EDEFF8; }
+.cover-mail { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #00FF87; }
+.cta-mail { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: #00FF87;
+            letter-spacing: 0.02em; }
+
+/* share spare vertical space between the header and the foot, instead of pooling it all at the bottom */
+.breathe { flex: 1; max-height: 64px; }
+.airy .row { padding-top: 21px; padding-bottom: 21px; }
+.airy .runs li { padding-top: 14px; padding-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ══ 1 · COVER ══ -->
+<div class="page dark">
+  <div class="cover-art baked"><img src="../../public/images/krimos/layers-cover-baked.jpg" alt=""></div>
+  <div class="cover-inner">
+    <img class="logo-w cover-logo" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div style="flex: 1.1;"></div>
+    <div class="cover-eyebrow">Capabilities</div>
+    <div class="display-hero">Krim<span class="os">OS.</span></div>
+    <div class="cover-sub">The operating system for lending. One system, every stage of the loan.</div>
+    <div style="flex: 0.85;"></div>
+    <div class="cover-line">Validated before it acts.</div>
+    <div style="flex: 0.3;"></div>
+    <div class="cover-map">What it is &nbsp;·&nbsp; what it&#39;s worth &nbsp;·&nbsp; the lifecycle &nbsp;·&nbsp; who uses it &nbsp;·&nbsp; where you start</div>
+    <div class="cover-foot">
+      <span class="cover-cities">Bangalore · Patna · New York<span class="cover-date">September 2026</span></span>
+      <span class="cover-mail">sales@krim.ai</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 2 · WHAT IT IS ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">The product</div>
+    <div class="display-md" style="max-width: 590px;">One system runs the whole loan, and checks every action.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 30px; max-width: 620px;">
+      Applications, underwriting, documents, payments, servicing and collections, run by AI coworkers your own team directs.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="trio">
+      <div class="gcard">
+        <div class="tbar"></div>
+        <div class="card-t">It runs the work</div>
+        <p class="card-b">AI coworkers take applications, build the credit file, move money, service accounts and work the book, by voice, WhatsApp, SMS and email. <em>Each owns one job, end to end.</em></p>
+      </div>
+      <div class="gcard hot">
+        <div class="tbar"></div>
+        <div class="card-t">It checks every action</div>
+        <p class="card-b">Before anything reaches a borrower, a bureau or your core, it is checked against your policy. <em>Anything outside it is refused or sent to a person.</em></p>
+      </div>
+      <div class="gcard">
+        <div class="tbar"></div>
+        <div class="card-t">It learns from every loan</div>
+        <p class="card-b">Kovida, the world lending model, learns from your own outcomes on releases you approve, so treatment sharpens as it sees more of your book.</p>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top: 18px;">
+      <p>Your core, LOS and LMS stay where they are. KrimOS reads from them and writes back only its own actions.</p>
+    </div>
+
+    <div style="margin-top: 17px;">
+      <div class="scol-h" style="margin-bottom: 11px;">Where it runs is your choice</div>
+      <div class="trio" style="gap: 12px;">
+        <div class="gcard" style="padding: 18px 20px 20px;">
+          <div class="tbar" style="margin-bottom: 11px;"></div>
+          <div class="card-t" style="font-size: 17px; min-height: 0; margin-bottom: 7px;">Sovereign</div>
+          <p class="card-b" style="font-size: 12.5px;">Everything inside your data centre, models included.</p>
+        </div>
+        <div class="gcard" style="padding: 18px 20px 20px;">
+          <div class="tbar" style="margin-bottom: 11px;"></div>
+          <div class="card-t" style="font-size: 17px; min-height: 0; margin-bottom: 7px;">Hybrid</div>
+          <p class="card-b" style="font-size: 12.5px;">Your data and models stay with you. We run the rest.</p>
+        </div>
+        <div class="gcard" style="padding: 18px 20px 20px;">
+          <div class="tbar" style="margin-bottom: 11px;"></div>
+          <div class="card-t" style="font-size: 17px; min-height: 0; margin-bottom: 7px;">Managed</div>
+          <p class="card-b" style="font-size: 12.5px;">Hosted in-region. The fastest route to a pilot.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="pquote-d">Nothing it does<br><span class="g">has to be taken on trust.</span></div>
+
+    <div class="foot-rule-d"></div>
+    <div class="foot foot-d"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 3 · WHAT IT IS WORTH ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">What it&#39;s worth</div>
+    <div class="display-md" style="max-width: 660px;">Your cost line stops tracking your book.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 22px; max-width: 640px;">Modelled for a mid-sized NBFC. The ₹40 crore total counts only the cost and credit savings.</p>
+    <div class="breathe"></div>
+
+    <div class="imp">
+      <div class="gcard">
+        <div class="tbar tbar-quiet"></div>
+        <div class="imp-l">Loans booked</div>
+        <div class="imp-f">+46<span class="x">%</span></div>
+        <p class="imp-b">from the same leads, as lead to application rises from 28% to 41%.</p>
+      </div>
+      <div class="gcard">
+        <div class="tbar"></div>
+        <div class="imp-l">Cost to serve</div>
+        <div class="imp-f">&minus;45<span class="x">%</span></div>
+        <p class="imp-b"><em>₹20.6 crore a year</em> across people, replaced software and agency commissions.</p>
+      </div>
+      <div class="gcard">
+        <div class="tbar"></div>
+        <div class="imp-l">Credit losses</div>
+        <div class="imp-f">&minus;17<span class="x">%</span></div>
+        <p class="imp-b"><em>₹19 crore a year</em>, as the roll rate falls by about a sixth, largely from live mandates and fewer bounces.</p>
+      </div>
+      <div class="gcard">
+        <div class="tbar tbar-quiet"></div>
+        <div class="imp-l">Same team</div>
+        <div class="imp-f">1.8<span class="x">&times;</span></div>
+        <p class="imp-b">the volume with the same people: 7.7 staff per thousand loans becomes 4.2.</p>
+      </div>
+      <div class="gcard">
+        <div class="tbar tbar-quiet"></div>
+        <div class="imp-l">Decisions</div>
+        <div class="imp-f">60<span class="x">%</span></div>
+        <p class="imp-b">of files clear policy with no manual touch, up from 5–10%. Underwriters keep the judgement calls.</p>
+      </div>
+      <div class="gcard">
+        <div class="tbar tbar-quiet"></div>
+        <div class="imp-l">Conduct</div>
+        <div class="imp-f">100<span class="x">%</span></div>
+        <p class="imp-b">of actions screened before they execute, up from a 1% sample.</p>
+      </div>
+</div>
+
+    <div class="band" style="margin-top: 15px;">
+      <p><span class="big">₹40 crore a year</span><br>for every 100,000 live accounts, from cost and credit alone, before a
+      single new loan.</p>
+    </div>
+
+    <p class="basis" style="margin-top: 12px;">Modelled at full deployment on an operation of 100,000 live accounts. <em>Scale on live accounts rather than on book value:</em> staffing per rupee of book differs by more than an order of magnitude between a microfinance lender and a large bank, so a figure per crore of AUM travels badly where a figure per account holds.</p>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 4 · LIFECYCLE SPINE (signature) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Coverage</div>
+    <div class="display-md-l" style="max-width: 610px;">Application to closure, on one continuous record.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 26px; max-width: 620px;">
+      The same customer, the same consent and the same record carry the whole way through.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="spine-row">
+      <div class="spine-num">STAGE 01</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Sourcing &amp; onboarding</div>
+      <p class="spine-b">Application, identity, consent and documents, in the borrower's own language.</p>
+    </div>
+    <div class="spine-row">
+      <div class="spine-num">STAGE 02</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Underwriting &amp; decision</div>
+      <p class="spine-b">Bureau, bank statements and policy assembled into one file. <em>The credit decision stays yours.</em></p>
+    </div>
+    <div class="spine-row">
+      <div class="spine-num">STAGE 03</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Documentation &amp; disbursal</div>
+      <p class="spine-b">Key Facts Statement, sanction letter, agreement, e-sign, mandate, and money out on two signatures.</p>
+    </div>
+    <div class="spine-row">
+      <div class="spine-num">STAGE 04</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Servicing</div>
+      <p class="spine-b">Balances, schedules, statements, payments and prepayment maths, answered without a queue.</p>
+    </div>
+    <div class="spine-row">
+      <div class="spine-num">STAGE 05</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Collections &amp; hardship</div>
+      <p class="spine-b">Pre-due through legal referral, with every contact inside the rules that govern it.</p>
+    </div>
+    <div class="spine-row">
+      <div class="spine-num">STAGE 06</div>
+      <div class="spine-node" style="color: #00794A;"><i></i></div>
+      <div class="spine-t">Closure &amp; re&#8209;engagement</div>
+      <p class="spine-b">Foreclosure quote, no-dues certificate, bureau furnishing, and the next conversation.</p>
+    </div>
+
+    <div class="band-l" style="margin-top: 20px;">
+      <p>Each stage hands the next one a finished file. <span>Nobody re-keys the borrower halfway through the loan.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span><span class="rail"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 5 · THE ARCHITECTURE (light) ══ -->
+<div class="page light">
+  <div class="light-inner arch">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">The architecture</div>
+    <div class="display-md-l" style="max-width: 620px;">Everything that runs your lending operations.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 22px; max-width: 620px;">
+      Apps for your teams and borrowers, AI coworkers that do the work, an engine that clears each action, and a model
+      that learns from your book.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="row" style="border-top: none;">
+      <div class="row-tag">Your teams</div>
+      <div class="row-k">Kula</div>
+      <p class="row-b"><strong>The command centre, and the Kula Digital Twin: a working model of your operation that you question in plain English.</strong></p>
+    </div>
+    <div class="row">
+      <div class="row-tag">Your borrowers</div>
+      <div class="row-k">Kira</div>
+      <p class="row-b"><strong>The advisor your borrowers talk to, inside the app they already have.</strong> One relationship across every
+      channel, in <em>50+ global languages, 13+ of them Indian</em>.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag">Coworkers</div>
+      <div class="row-k">Karta</div>
+      <p class="row-b"><strong>AI coworkers that each own a desk:</strong> onboarding, servicing, collections, hardship, disputes, closure. What your policy doesn&#39;t cover goes to a person.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag">Engine &amp; gate</div>
+      <div class="row-k">Kendra &amp; Krim-Nyāya</div>
+      <p class="row-b"><strong>The engine that does the work, and the gate that clears every action first.</strong> 33 checks, each returning pass, amber or fail with a reason.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag">Action library</div>
+      <div class="row-k">Kriya</div>
+      <p class="row-b"><strong>500+ validated lending actions across 20+ domains.</strong> Each knows its preconditions, effects, undo and cost. Coworkers are built from them.</p>
+    </div>
+    <div class="row" style="border-bottom: 1px solid #D8D6CF;">
+      <div class="row-tag">World model</div>
+      <div class="row-k">Kovida</div>
+      <p class="row-b"><strong>Learns how your book behaves:</strong> who cures, who rolls, and what works on whom. Decisions sharpen the longer it runs.</p>
+    </div>
+
+    <div class="band-l" style="margin-top: 16px;">
+      <p>You start with one use case, usually collections or servicing. <span>Every use case you add runs on the same
+      engine, gate and record.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 6 · HOW THE GATE DECIDES ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">The gate</div>
+    <div class="display-md" style="max-width: 650px;">Nothing irreversible happens without a decision you authored.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 20px; max-width: 640px;">
+      Every irreversible moment in a loan sits behind a gate that reads your own policy. The gate answers allow, refer or
+      block, and records why.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="stage-cols" style="grid-template-columns: 1fr 1.05fr;">
+      <div class="scol gcard hot">
+        <div class="scol-h">How it decides</div>
+        <ul class="runs">
+          <li>A fixed order every time: <em>fail-safe, prohibition, eligibility, review, allow</em></li>
+          <li><em>No gate carries a hardcoded threshold.</em> The numbers are yours</li>
+          <li>Where you have not authored a value, the gate <em>refers to a person</em> rather than falling back to a default</li>
+          <li>Where two of your policies overlap, the most restrictive one wins</li>
+          <li>The verdict and its reason are written as the decision happens</li>
+        </ul>
+      </div>
+      <div class="scol gcard">
+        <div class="scol-h">What sits behind one</div>
+        <ul class="runs">
+          <li><em>Disbursement</em>: over-limit tolerance, payout modes, duplicate detection, and a refusal on a missing or zero rate</li>
+          <li><em>KYC before disbursal</em>: DigiLocker and video KYC both present and current before money moves</li>
+          <li><em>Settlement and write-off</em>: waiver bands by outstanding size, a value above which a person signs, and a hard block during fraud or active legal recovery</li>
+          <li><em>Foreclosure, hardship and tenure</em>: charge caps, cooling periods, and ceilings enforced at sanction and again at disbursal</li>
+          <li><em>Contact conduct</em>: deceased, insolvency, cease-and-desist and do-not-call blocked inside the send itself, so no call site can bypass them</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top: 16px;">
+      <p>Settlement, write-off, foreclosure, bureau pull, agreement send, outbound voice, campaign launch, legal escalation,
+      refunds and fee waivers are strict. <span>With no policy authored, a strict action goes to a person.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 7 · CHANNELS & LANGUAGES (light) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Channels &amp; languages</div>
+    <div class="display-md-l" style="max-width: 620px;">Every channel, in the borrower&#39;s own language.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 22px; max-width: 630px;">AI coworkers call, message and email borrowers, and answer when they get in touch. Every contact passes the same gate.</p>
+    <div class="breathe"></div>
+
+    <div class="chan">
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Outbound voice</div>
+        <p class="chan-b">AI coworkers call on your campaigns, retry on schedule and keep to each loan&#39;s calling window.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Inbound voice</div>
+        <p class="chan-b">Callers identified before anyone answers, with live transcripts and recording under consent.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">WhatsApp and SMS</div>
+        <p class="chan-b">AI coworkers send and reply on registered templates, and honour an opt-out at once.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Email</div>
+        <p class="chan-b">Two-way email from your own Microsoft or Google mailboxes.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">In your app</div>
+        <p class="chan-b">Kira answers by chat or voice inside your app, and hands over to a person when it should.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Your contact centre</div>
+        <p class="chan-b">An agent desktop with live transcript and script guidance, supervisor coaching, and warm handover from AI.</p>
+      </div>
+    </div>
+
+    <div class="gcard-l hot-l strip s2" style="margin-top: 14px;">
+      <div class="scol-h">Languages</div>
+      <div class="stat">
+        <div class="stat-fig">50+</div>
+        <div class="stat-txt">global languages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-fig">13+</div>
+        <div class="stat-txt">Indian languages, so borrowers are spoken to in their own</div>
+      </div>
+    </div>
+
+    <div class="band-l" style="margin-top: 14px;">
+      <p>Calls run through the telephony you already have. <span>Your numbers and your carrier stay the same.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 7 · SOURCING & ONBOARDING (stat strip over a wide list) ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Stage 01 · Sourcing &amp; onboarding</div>
+    <div class="display-md" style="max-width: 620px;">Identity, KYC and consent completed in a single session.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 22px; max-width: 620px;">
+      The application runs as a conversation, and resumes where the borrower left&nbsp;it.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="gcard hot strip">
+      <div class="scol-h">What changes</div>
+      <div class="stat">
+        <div class="stat-fig">+46<span class="x">%</span></div>
+        <div class="stat-txt">more loans from the same leads</div>
+      </div>
+      <div class="stat">
+        <div class="stat-fig">3 min</div>
+        <div class="stat-txt">from enquiry to first contact, down from 6&ndash;14 hours</div>
+      </div>
+      <div class="stat">
+        <div class="stat-fig">30 min</div>
+        <div class="stat-txt">to complete digital KYC, down from 2&ndash;4 days</div>
+      </div>
+      <div class="stat">
+        <div class="stat-fig">5&ndash;10<span class="x">&times;</span></div>
+        <div class="stat-txt">document throughput per analyst</div>
+      </div>
+      <p class="basis">Modelled on a ₹3,000 crore NBFC book with 100,000 active loans, at full deployment.</p>
+    </div>
+
+    <div class="gcard wide">
+      <div class="scol-h">What runs here</div>
+      <ul class="runs grid2">
+        <li>A guided application in the borrower&#39;s language, resumable if they stop</li>
+        <li>Aadhaar eKYC, PAN, DigiLocker and CKYC, with Aadhaar masked at rest</li>
+        <li><em>Video KYC in the app</em> to RBI&#39;s V-CIP rules: your officer on the call, liveness and location checks, no auto-pass</li>
+        <li>Journeys built from ready-made blocks, with no software release</li>
+        <li>Consent captured by purpose, with opt-outs enforced at the gate</li>
+        <li>AML and sanctions screening, and GSTIN checks for business borrowers</li>
+      </ul>
+    </div>
+
+    <div class="band" style="margin-top: 14px;">
+      <p>The identity rails are built in. <span>No middleware to buy.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span><span class="rail"><b class="on"></b><b></b><b></b><b></b><b></b><b></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 8 · UNDERWRITING (light) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Stage 02 · Underwriting &amp; decision</div>
+    <div class="display-md-l" style="max-width: 620px;">Your underwriter opens a complete file.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 24px; max-width: 620px;">
+      Bureau, bank statements, employment and policy arrive on one screen, with the reasoning shown.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="stage-cols">
+      <div class="scol gcard-l">
+        <div class="scol-h">What runs here</div>
+        <ul class="runs">
+          <li>CIBIL, Experian and CRIF, soft at eligibility and hard at sanction</li>
+          <li>Bank statements via Account Aggregator, read for income and obligations</li>
+          <li>EPFO employment history as an income signal</li>
+          <li>Knockout rules, scoring and risk bands in a visual editor</li>
+          <li>Exposure, concentration and affordability checked at sanction and again at disbursal</li>
+        </ul>
+      </div>
+      <div class="scol gcard-l hot-l">
+        <div class="scol-h">What changes</div>
+        <div class="stat">
+          <div class="stat-fig">5–10% → 60%</div>
+          <div class="stat-txt">of files clear policy with no manual touch</div>
+        </div>
+        <div class="stat">
+          <div class="stat-fig">12 → 25</div>
+          <div class="stat-txt">files per underwriter a day, all judgement calls</div>
+        </div>
+        <div class="stat">
+          <div class="stat-fig">3–6 days → same day</div>
+          <div class="stat-txt">sanction to disbursal, personal loans</div>
+        </div>
+        <div class="stat hold">
+          <div class="stat-fig">On the record</div>
+          <div class="stat-txt">every override records who, why and what was recommended</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band-l" style="margin-top: 16px;">
+      <p>The credit decision stays with you. <span>Kovida is building towards a safe AI underwriter that shows its evidence, adopted at your pace.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span><span class="rail"><b></b><b class="on"></b><b></b><b></b><b></b><b></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 9 · DOCUMENTATION & DISBURSAL (evidence layout) ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Stage 03 · Documentation &amp; disbursal</div>
+    <div class="display-md" style="max-width: 664px;">Every document generated from the approved decision.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 24px; max-width: 620px;">Nothing is retyped, so the letter, KFS and agreement can&#39;t disagree.</p>
+    <div class="breathe"></div>
+
+    <div class="scol gcard" style="margin-bottom: 15px;">
+      <div class="scol-h">What runs here</div>
+      <ul class="runs grid2">
+        <li>Key Facts Statement with charges, APR and schedule, in the borrower&#39;s language</li>
+        <li>Sanction letter and agreement from the approved decision, <em>every figure the one your credit team signed off</em></li>
+        <li>Aadhaar e-sign, anchored to the document text</li>
+        <li>eNACH registration and the full mandate lifecycle</li>
+        <li>Your letterhead and authorised signature on every document</li>
+        <li>Disbursal by IMPS, NEFT or RTGS; repayment by UPI, card and net banking</li>
+        </ul>
+    </div>
+
+    <div class="scol-h" style="margin-bottom: 4px;">Controls no setting can waive</div>
+    <div class="ctrl">
+      <div class="ctrl-k">Two signatures</div>
+      <p class="ctrl-b">One person initiates, another approves, and <em>they can never be the same person</em>.</p>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-k">The figures must match</div>
+      <p class="ctrl-b">If the amount, rate or tenure on any document disagrees with the approved decision, <em>it is blocked before it is sent</em>.</p>
+    </div>
+    <div class="ctrl" style="border-bottom: 1px solid #3C4472;">
+      <div class="ctrl-k">The mandate is live before the money is</div>
+      <p class="ctrl-b">Registered at e-signing, taking mandate coverage from 45&ndash;60% to <em>94%</em> and first-EMI bounces from 12&ndash;18% to <em>4%</em>.</p>
+    </div>
+
+    <div class="band" style="margin-top: 10px;">
+      <p>A bounce you never have <span>is a collections case you never work.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span><span class="rail"><b></b><b></b><b class="on"></b><b></b><b></b><b></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 10 · SERVICING (light, one hero number) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Stage 04 · Servicing</div>
+    <div class="display-md-l" style="max-width: 640px;">Most servicing questions never reach your queue.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 24px; max-width: 620px;">Most servicing calls are the same few questions. Borrowers now get the answer in the app.</p>
+    <div class="breathe"></div>
+
+    <div class="stage-cols" style="grid-template-columns: 1.2fr 1fr;">
+      <div class="scol gcard-l hot-l" style="display: flex; flex-direction: column;">
+        <div class="scol-h">What changes</div>
+        <div class="stat hero-stat">
+          <div class="stat-fig">2 in 3</div>
+          <div class="stat-txt">servicing contacts resolved with no human touch, in the app or by Kira</div>
+        </div>
+        <div class="pair">
+          <div class="stat">
+            <div class="stat-fig">12 sec</div>
+            <div class="stat-txt">to answer, down from 95; abandons from 11% to under 3%</div>
+          </div>
+          <div class="stat">
+            <div class="stat-fig">78<span class="x">%</span></div>
+            <div class="stat-txt">first-contact resolution when a person takes the call, up from 61%</div>
+          </div>
+        </div>
+      </div>
+      <div class="scol gcard-l">
+        <div class="scol-h">What runs here</div>
+        <ul class="runs">
+          <li>Balance, schedule, statements, payment history and prepayment maths, self-serve in the app</li>
+          <li>Kira answers by voice or text in the borrower's language, <em>quoting your servicing record</em></li>
+          <li>Hardship, settlement and grievance raised without reaching a queue</li>
+          <li>Auto-debit with return-code handling and policy-driven retries</li>
+          <li>Fees, waivers and reversals, each with a reason and an approver</li>
+          <li>Borrower and agent see <em>one balance</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band-l" style="margin-top: 16px;">
+      <p>Kira acts inside your limits. <span>Every payment needs the borrower&#39;s own confirmation.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span><span class="rail"><b></b><b></b><b></b><b class="on"></b><b></b><b></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 11 · COLLECTIONS & HARDSHIP (two panels over a ladder) ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Stage 05 · Collections &amp; hardship</div>
+    <div class="display-md" style="max-width: 630px;">More borrowers reached, every contact inside the rules.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 24px; max-width: 620px;">
+      From a pre-due reminder to a legal referral, with the conduct rules enforced at the moment of contact.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="stage-cols">
+      <div class="scol gcard">
+        <div class="scol-h">What runs here</div>
+        <ul class="runs">
+          <li>A treatment ladder by days past due, from pre-due nudge to legal referral</li>
+          <li>Campaigns reviewed for compliance before launch</li>
+          <li>Promises, hardship plans and settlements, inside bands you set</li>
+          <li>Field visits <em>count against the same contact caps</em> as calls</li>
+          <li>Calling windows set per loan and per purpose</li>
+        </ul>
+      </div>
+      <div class="scol gcard hot">
+        <div class="scol-h">What changes</div>
+        <div class="stat">
+          <div class="stat-fig">&minus;18<span class="x">%</span></div>
+          <div class="stat-txt">roll rate, DPD 1&ndash;30 to 31&ndash;60, whatever your base</div>
+        </div>
+        <div class="stat">
+          <div class="stat-fig">95<span class="x">%</span></div>
+          <div class="stat-txt">of DPD 1&ndash;90 accounts get three or more compliant contacts</div>
+        </div>
+        <div class="stat hold">
+          <div class="stat-fig">Deferred</div>
+          <div class="stat-txt">out-of-hours attempts held until the window opens</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gcard ladder">
+      <div class="lad"><i></i><div class="lad-k">Pre-due</div><div class="lad-t">Prevent the miss</div></div>
+      <div class="lad"><i></i><div class="lad-k">DPD 1–30</div><div class="lad-t">Cure without a&nbsp;call</div></div>
+      <div class="lad"><i></i><div class="lad-k">DPD 31–60</div><div class="lad-t">Negotiate a plan</div></div>
+      <div class="lad"><i></i><div class="lad-k">DPD 61–90</div><div class="lad-t">Settle or escalate</div></div>
+      <div class="lad"><i></i><div class="lad-k">DPD 91+</div><div class="lad-t">Notice and write&#8209;off</div></div>
+    </div>
+
+    <div class="band" style="margin-top: 14px;">
+      <p>Collections is where KrimOS goes deepest. <span>Ask for the collections overview.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span><span class="rail"><b></b><b></b><b></b><b></b><b class="on"></b><b></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 12 · CLOSURE (light, tiles over a wide list) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Stage 06 · Closure &amp; re-engagement</div>
+    <div class="display-md-l" style="max-width: 620px;">A clean closure, and the offer for the next loan.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 24px; max-width: 620px;">
+      A borrower who has just repaid is the credit risk you know best, and the cheapest one to reach.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="scol-h" style="margin-bottom: 10px;">What changes</div>
+    <div class="tiles">
+      <div class="gcard-l hot-l tile">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="tile-f">No-dues in the app</div>
+        <div class="tile-t">issued at closure and kept in the borrower&#39;s vault</div>
+      </div>
+      <div class="gcard-l tile">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="tile-f">No re&#8209;application</div>
+        <div class="tile-t">returning borrowers keep their verified identity</div>
+      </div>
+      <div class="gcard-l tile">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="tile-f">One tap</div>
+        <div class="tile-t">next-loan eligibility checked before they&#39;re asked anything</div>
+      </div>
+      <div class="gcard-l tile">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="tile-f">Reported apart</div>
+        <div class="tile-t">post-write-off recovery tracked apart from the live book</div>
+      </div>
+    </div>
+
+    <div class="gcard-l wide">
+      <div class="scol-h">What runs here</div>
+      <ul class="runs grid2">
+        <li>Foreclosure quote, closure workflow and the no-dues certificate</li>
+        <li>Security release and mandate retirement, per your policy</li>
+        <li>Bureau updated on closure</li>
+        <li>Write-off under an approval matrix</li>
+        <li>The next offer, priced by your policy, when they qualify</li>
+        <li>Closure letters on your letterhead</li>
+      </ul>
+    </div>
+
+    <div class="band-l" style="margin-top: 14px;">
+      <p>Closing one loan and opening the next conversation <span>happen on the same record.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span><span class="rail"><b></b><b></b><b></b><b></b><b></b><b class="on"></b></span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 13 · WHO USES IT ══ -->
+<div class="page dark">
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Who uses it</div>
+    <div class="display-md" style="max-width: 640px;">Every team works in its own view of the same book.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 22px; max-width: 625px;">Each team gets its own view, on one record underneath.</p>
+    <div class="breathe"></div>
+
+    <div class="who">
+      <div class="who-c gcard">
+        <div class="who-r">Chief Lending Officer</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">The Kula command centre</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">The book and the pipeline by product, segment and geography, down to the account.</p>
+      </div>
+      <div class="who-c gcard">
+        <div class="who-r">Chief Risk Officer</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">The governance console and decision traces</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">What was checked, allowed or blocked on every action, and why, years later.</p>
+      </div>
+      <div class="who-c gcard">
+        <div class="who-r">Head of Compliance</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">Krim-Ledger, the decision record</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">Each decision recorded as it happens, so an examiner&#39;s request is answered from the system.</p>
+      </div>
+      <div class="who-c gcard">
+        <div class="who-r">Head of Operations</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">The credit pipeline and review queues</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">Standard files clear on their own. Exceptions reach an underwriter with an owner and an SLA.</p>
+      </div>
+      <div class="who-c gcard">
+        <div class="who-r">Head of Collections</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">Strategy Studio and the collections portfolio</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">Accounts ranked by likelihood to pay, and treatment changed without an IT release.</p>
+      </div>
+      <div class="who-c gcard">
+        <div class="who-r">Head of Servicing</div>
+        <div class="who-l">Uses</div>
+        <div class="who-u">Kira in your app, and the agent desktop</div>
+        <div class="who-l">Gets</div>
+        <p class="who-g">Routine queries handled in the app. Calls that reach an agent arrive with the full picture on screen.</p>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top: 15px;">
+      <p>The credit decision stays with your institution. <span>KrimOS runs the work around it.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 14 · STUDIOS (light) ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">The studios</div>
+    <div class="display-md-l" style="max-width: 620px;">Your teams change it without a software release.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 22px; max-width: 630px;">Your AI coworkers, strategies, messages and policies each have a studio. Every change is versioned and reversible.</p>
+    <div class="breathe"></div>
+
+    <div class="chan dense">
+      <div class="gcard-l hot-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Agent Studio</div>
+        <p class="chan-b">Set each AI coworker&#39;s instructions, actions, limits and channels. Replay sessions, compare versions, roll back.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Strategy Studio</div>
+        <p class="chan-b">Credit rules and collections treatment in a visual editor, tested in a sandbox and with champion-challenger.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Campaign Builder</div>
+        <p class="chan-b">Segment, choose a strategy, write the messages, clear compliance and launch.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Payload Studio</div>
+        <p class="chan-b">Every message for every channel in one versioned library, checked before it can be sent.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Journey builder</div>
+        <p class="chan-b">Application journeys built from ready-made blocks.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Kriya Studio</div>
+        <p class="chan-b">See what each action needs and costs, and retry failures with full context.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Knowledge base</div>
+        <p class="chan-b">Your policies and product documents, approved and versioned, so answers rest on your rules.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Policy upload</div>
+        <p class="chan-b">Upload a policy or circular and the platform proposes its rules, for someone else to approve.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar" style="background:#00794A;"></div>
+        <div class="chan-t">Templates</div>
+        <p class="chan-b">Letters, notices and certificates on your letterhead.</p>
+      </div>
+    </div>
+
+    <div class="band-l" style="margin-top: 14px;">
+      <p>Your business teams make the change. <span>The approval stays on the record.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 15 · INSIGHT & REPORTING (dark) ══ -->
+<div class="page dark">
+  <div class="dark-inner airy">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Insight &amp; reporting</div>
+    <div class="display-md" style="max-width: 640px;">Every number your board and your regulator ask for.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 24px; max-width: 630px;">Built from the record the work runs on. Nothing is rekeyed at month end.</p>
+    <div class="breathe"></div>
+
+    <div class="stage-cols" style="grid-template-columns: 1fr 1fr;">
+      <div class="scol gcard">
+        <div class="scol-h">For your management</div>
+        <ul class="runs">
+          <li>The book by product, segment and bucket, <em>down to the account</em></li>
+          <li>Vintage curves and a bucket-to-bucket roll-rate matrix</li>
+          <li><em>Early warning</em> on segments before they roll</li>
+          <li>Cohort analysis that exposes shifts in acquisition quality</li>
+          <li>Scheduled MIS in lakh and crore</li>
+          <li>Contact-centre scorecards by agent, team and campaign</li>
+        </ul>
+      </div>
+      <div class="scol gcard hot">
+        <div class="scol-h">For your regulator</div>
+        <ul class="runs">
+          <li>Bureau furnishing to CIBIL, Experian and CRIF</li>
+          <li>DNBS returns <em>populated from the book</em></li>
+          <li>STR and CTR reports for FIU-IND</li>
+          <li>Grievance and ombudsman statistics</li>
+          <li>A filing calendar for every statutory deadline</li>
+          <li>The <em>inspection file</em>: the policy in force on any date, and every decision it governed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top: 16px;">
+      <p>The board pack is ready on working day 2, <span>down from day 12 to 18.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-d"></div>
+        <div class="foot foot-d"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 16 · RBI READINESS ══ -->
+<div class="page light">
+  <div class="light-inner reg">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">RBI model-risk draft · June 2026</div>
+    <div class="display-md-l" style="max-width: 640px;">Every action carries the reason it was allowed.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 22px; max-width: 630px;">It reaches every bank and NBFC, and asks you to explain model decisions, keep people reviewing them, and answer for models you buy.</p>
+    <div class="breathe"></div>
+
+    <div class="row" style="border-top: none;">
+      <div class="row-tag para">¶ 54(1)(ii)</div>
+      <div class="row-k" style="flex-basis: 218px;">Corroborate before use</div>
+      <p class="row-b"><strong>Krim-Nyāya checks every action</strong> and records pass, amber or fail with the reason. Compliance testing moves from a <em>1% sample to 100%</em>.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag para">¶ 60</div>
+      <div class="row-k" style="flex-basis: 218px;">Human in command</div>
+      <p class="row-b"><strong>Nothing outside policy commits.</strong> It goes to a review queue with a named owner, and where policy is silent, a person decides.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag para">¶ 57</div>
+      <div class="row-k" style="flex-basis: 218px;">Traceable and reproducible</div>
+      <p class="row-b"><strong>Krim-Ledger records every verdict as it happens,</strong> append-only and tamper-evident. Breaches are blocked the same day instead of found in an audit.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag para">¶ 8 · 45 · 46</div>
+      <div class="row-k" style="flex-basis: 218px;">You own what you bought</div>
+      <p class="row-b"><strong>Validation logic you own,</strong> inside your perimeter, on models from any source. The record lets you answer for them.</p>
+    </div>
+    <div class="row">
+      <div class="row-tag para">¶ 52</div>
+      <div class="row-k" style="flex-basis: 218px;">The floor never moves</div>
+      <p class="row-b"><strong>You extend autonomy as confidence grows.</strong> Irreversible actions always keep a named approver.</p>
+    </div>
+    <div class="row" style="border-bottom: 1px solid #D8D6CF;">
+      <div class="row-tag para">¶ 48</div>
+      <div class="row-k" style="flex-basis: 218px;">Audit rights and documentation</div>
+      <p class="row-b"><strong>Sovereign deployment.</strong> Runtime, models and record in your infrastructure, open to your inspection.</p>
+    </div>
+
+    <p class="basis" style="margin-top: 14px;">Our reading of RBI&#39;s June 2026 draft on model risk management. Krim-Nyāya supports, but does not replace, the independent validation in paragraph 29. Nothing here implies RBI endorsement.</p>
+
+    <div style="flex: 1;"></div>
+    <div class="pquote-l">When the final guidance lands, <span class="g">the evidence is already on file.</span></div>
+
+    <div class="foot-rule-l"></div>
+    <div class="foot foot-l"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 17 · WHAT IT COSTS, AND WHO CAN REACH IT ══ -->
+<div class="page light">
+  <div class="light-inner">
+    <img class="logo-b" src="../../public/brand/logo/KRIM-stacked-black.svg" alt="Krim">
+    <div class="eyebrow eb-deep">Running it</div>
+    <div class="display-md-l" style="max-width: 650px;">What it costs to run, and who can reach the data.</div>
+    <p class="sub-l" style="margin-top: 14px; margin-bottom: 22px; max-width: 640px;">
+      The two questions your CFO and your IT security lead will ask before anyone signs anything.
+    </p>
+    <div class="breathe"></div>
+
+    <div class="chan tall">
+      <div class="gcard-l">
+        <div class="tbar"></div>
+        <div class="chan-t">Billed for work, not seats</div>
+        <p class="chan-b">Metered by what the system actually does: agent sessions, actions, voice minutes, messages and
+        documents, each mapped to a named operation on the ledger. <em>Ask what the AI did last month and what it cost, and
+        the answer is one list.</em></p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar"></div>
+        <div class="chan-t">Where it runs</div>
+        <p class="chan-b">Sovereign, hybrid or managed, in-region. On a sovereign deployment the models, the speech and the
+        record all sit in your data centre, and <em>no borrower data leaves your perimeter</em>.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar"></div>
+        <div class="chan-t">Who can reach it</div>
+        <p class="chan-b">Your own single sign-on, with joiners and leavers handled by your directory. Role-based access with
+        separation of duties, and isolation between tenants at the database.</p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar"></div>
+        <div class="chan-t">What the AI may do</div>
+        <p class="chan-b">An AI coworker acts with the authority of the person it works for. <em>Revoke a team leader on
+        Friday and the coworkers acting for them lose that authority mid-task.</em></p>
+      </div>
+      <div class="gcard-l">
+        <div class="tbar"></div>
+        <div class="chan-t">What stays yours</div>
+        <p class="chan-b">Your core, LOS and LMS remain the books of record. The borrower applications carry your name, your
+        colours and your domain, and your letterhead appears on every document they generate.</p>
+      </div>
+      <div class="gcard-l hot-l">
+        <div class="tbar"></div>
+        <div class="chan-t">What it asks of your team</div>
+        <p class="chan-b">One owner from the business for the policy, one from IT for the data feed, and a two-week
+        integration and security review before the pilot starts.</p>
+      </div>
+    </div>
+
+    <div class="band-l" style="margin-top: 15px;">
+      <p>Bring your CFO and your IT security lead to the second meeting. <span>This page is their agenda.</span></p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="foot-rule-l"></div>
+        <div class="foot foot-l"><span>KrimOS — Capabilities</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+<!-- ══ 18 · WHERE YOU START ══ -->
+<div class="page dark">
+  <div class="cover-art baked"><img src="../../public/images/pitch/close-panel-baked.jpg" alt=""></div>
+  <div class="dark-inner">
+    <img class="logo-w" src="../../public/brand/logo/KRIM-stacked-mint.svg" alt="Krim">
+    <div class="eyebrow eb-green">Where you start</div>
+    <div class="display-md" style="max-width: 600px;">Start with one use case, judged on your own numbers.</div>
+    <p class="sub-d" style="margin-top: 14px; margin-bottom: 26px; max-width: 610px;">Every engagement begins with a single use case, measured against the baseline you already have.</p>
+    <div class="breathe"></div>
+
+    <div class="step gcard">
+      <div class="step-n">01</div>
+      <div>
+        <div class="step-t">Technical deep-dive</div>
+        <p class="step-b">Two weeks of architecture, security and integration review. <em>You leave with a scoped pilot.</em></p>
+      </div>
+    </div>
+    <div class="step gcard">
+      <div class="step-n">02</div>
+      <div>
+        <div class="step-t">Proof of value</div>
+        <p class="step-b">Thirty days on one use case, usually collections or servicing. <em>You leave with measured results.</em></p>
+      </div>
+    </div>
+    <div class="step gcard hot">
+      <div class="step-n" style="color:#00FF87;">03</div>
+      <div>
+        <div class="step-t">Pilot to go-live</div>
+        <p class="step-b">Sixty to ninety days to production, with governance live from day one.</p>
+      </div>
+    </div>
+
+    <div class="band" style="margin-top: 14px;">
+      <p>Send us the objection your last vendor could not answer. <span>That is the conversation we want.</span></p>
+      <p class="cta-mail" style="margin-top: 13px;">Book a working session &nbsp;·&nbsp; sales@krim.ai</p>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div class="pquote-d">The AI <span class="g">your regulator can read.</span></div>
+
+    <div class="foot-rule-d"></div>
+    <div class="foot foot-d"><span>Bangalore · Patna · New York</span><span>krim.ai</span></div>
+  </div>
+</div>
+
+</body>
+</html>

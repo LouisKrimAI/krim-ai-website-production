@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Krim SSI Labs Private Limited — Response to RBI Draft Guidance on Model Risk Management, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Page size and margins are supplied by scripts/print_submission.js via the
+     DevTools protocol, so the running footer can be composited into the bottom
+     margin. Do not set @page margins here or they compound. */
+  @page { size: A4; }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.6;
+    color: #14151A;
+    background: #fff;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- letterhead ---------- */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #0A0A0C;
+    margin-bottom: 3px;
+  }
+  .letterhead img { height: 30px; width: auto; display: block; }
+  .entity-block {
+    text-align: right;
+    font-size: 7.2pt;
+    line-height: 1.5;
+    color: #5A5F6B;
+    letter-spacing: 0.01em;
+    max-width: 62mm;
+  }
+  .entity-block .ename {
+    font-weight: 600;
+    color: #14151A;
+    font-size: 7.8pt;
+    letter-spacing: 0.02em;
+  }
+  .rule-mint {
+    height: 2px;
+    background: linear-gradient(to right, #00C88E 0%, #00C88E 34%, transparent 34%);
+    margin-bottom: 26px;
+  }
+
+  /* ---------- document head ---------- */
+  h1 {
+    font-size: 15.5pt;
+    line-height: 1.24;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin-bottom: 16px;
+    max-width: 30em;
+  }
+  .refblock {
+    border-left: 2px solid #D9DBE0;
+    padding-left: 14px;
+    margin-bottom: 26px;
+    font-size: 8.6pt;
+    line-height: 1.72;
+    color: #3A3E48;
+  }
+  .refblock b { font-weight: 600; color: #14151A; }
+  .fill {
+    background: #FFF6D6;
+    border-bottom: 1px solid #C9A227;
+    padding: 0 3px;
+    font-style: italic;
+    color: #7A5E00;
+  }
+
+  /* ---------- headings ---------- */
+  h2 {
+    font-size: 11pt;
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    margin: 26px 0 11px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #E4E6EA;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 9.9pt;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    letter-spacing: -0.005em;
+    page-break-after: avoid;
+  }
+  h3 .num {
+    color: #00A578;
+    font-weight: 700;
+    margin-right: 7px;
+  }
+
+  p { margin-bottom: 9px; text-align: left; }
+  /* .letterhead / .entity-block / .rule-mint removed: the wordmark now sits in the
+     page header and the entity details in the page footer (scripts/print_submission.js),
+     so both repeat on every page as real letterhead. */
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  /* ---------- ladder ---------- */
+  .ladder {
+    border-left: 2.5px solid #00C88E;
+    background: #F7FBF9;
+    padding: 12px 16px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .ladder div { margin-bottom: 4.5px; font-size: 9.2pt; }
+  .ladder div:last-child { margin-bottom: 0; }
+  .ladder b { font-weight: 600; }
+
+  /* ---------- table ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.6pt;
+    margin: 12px 0 8px;
+    page-break-inside: avoid;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 7.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #5A5F6B;
+    border-bottom: 1.2px solid #14151A;
+    padding: 0 8px 5px 0;
+    vertical-align: bottom;
+  }
+  td {
+    padding: 7px 8px 7px 0;
+    border-bottom: 1px solid #EBEDF0;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  td:first-child, th:first-child { width: 26px; font-weight: 600; }
+  td:last-child, th:last-child { width: 20%; color: #5A5F6B; }
+  tr:last-child td { border-bottom: none; }
+
+  .tnote {
+    font-size: 8.5pt;
+    color: #3A3E48;
+    margin-top: 6px;
+    text-align: left;
+  }
+
+  /* ---------- signature ---------- */
+  .signoff {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #E4E6EA;
+    page-break-inside: avoid;
+    font-size: 9pt;
+    line-height: 1.7;
+  }
+  .signoff .sname { font-weight: 600; margin-top: 22px; }
+  .signoff .smeta { color: #5A5F6B; font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<h1>Response to the Draft Guidance on Regulatory Principles for Model Risk Management, 2026</h1>
+
+<div class="refblock">
+  <div><b>To:</b> The Chief General Manager, Operational Risk Group<br>Department of Regulation, Central Office<br>Reserve Bank of India<br>Shahid Bhagat Singh Marg, Fort, Mumbai 400 001</div>
+  <div><b>Re:</b> Press Release 2026-2027/528: Draft Guidance on Regulatory Principles for Model Risk Management (24 June 2026)</div>
+  <div><b>Consultation closes:</b> 24 July 2026</div>
+  <div><b>Respondent:</b> Krim SSI Labs Private Limited (&ldquo;Krim&rdquo;)</div>
+  <div><b>Submitted by:</b> Om Mishra, Director &middot; hello@krim.ai</div>
+  <div><b>Date:</b> 24 July 2026</div>
+</div>
+
+<h2>Summary of recommendations</h2>
+<table><thead><tr><th>#</th><th>Recommendation</th><th>Paragraph</th></tr></thead><tbody>
+<tr><td>1</td><td>Confirm that independent validation may be discharged through external, pooled or group-level validators, and that outcome-based validation satisfies it where a model cannot be opened at source</td><td>29, 46, 48, 51</td></tr>
+<tr><td>2</td><td>Specify what a decision record must contain, and put its retention on a legal footing that engages the statutory retention exception</td><td>23&ndash;25, 57</td></tr>
+<tr><td>3</td><td>Require deterministic checks before an irreversible customer-facing action, and evidence that oversight is real</td><td>54(1)(ii), 60, 61, 63</td></tr>
+<tr><td>4</td><td>State the minimum obligation that attaches at the lowest risk tier</td><td>7(3), 17&ndash;20</td></tr>
+<tr><td>5</td><td>Publish the implementation sequence, with use-restrictions binding from commencement</td><td>3</td></tr>
+</tbody></table>
+<p class="tnote">The Overall position below also offers an autonomy taxonomy (A0 to A4), which recommendation 3 uses, and three drafting points: aligning the explainability definition in paragraph 7(2) with the standard applied in paragraph 54(1), calibrating the confidence measures required by paragraph 54(6), and permitting a parent-model and child-use structure in the inventory under paragraphs 21 and 22.</p>
+<h2>About the respondent</h2>
+<p>Krim is a safe superintelligence research company, working to build trustworthy, explainable and tractable AI systems for regulated industries.</p>
+<p>Our first product, KrimOS, is an all-in-one agent solution for lending services. It deploys AI co-workers across the loan lifecycle, from origination and underwriting through servicing and collections. Every action they propose passes first through Krim-Nyāya, a pre-execution validation gate that tests it against the institution&rsquo;s policy and regulatory constraints before it executes, and leaves an audit trail a supervisor can read.</p>
+<p>We build controls of the kind recommendation 3 describes, and so have a commercial interest in it. We would not support any requirement that presumes a particular implementation, including ours.</p>
+<h2>Overall position</h2>
+<p>We support the draft Guidance, and would be concerned to see three of its provisions weakened.</p>
+<p><strong>Accountability that cannot be outsourced (paragraphs 8 and 45).</strong> Holding an entity accountable for the outcomes of all models it uses, however they are sourced, closes the door on transferring risk through procurement. It is the load-bearing provision of the draft.</p>
+<p><strong>Explainability applied where it matters (paragraph 54(1)).</strong> Requiring thresholds that rise with materiality, and prescribing enhanced controls rather than prohibition where full explainability is not achievable, is the framing most likely to survive contact with modern AI systems. It also goes further than the comparable frameworks: SR 26-2 (April 2026, superseding SR 11-7) places generative and agentic AI outside its scope altogether, and the UK&rsquo;s SS1/23, though technology-neutral and applicable to AI models, sets no AI-specific standard.</p>
+<p>A drafting note. Paragraph 7(2) defines explainability as a property of the model, while paragraph 54(1)(i) requires that outputs be explainable to the extent required for the business process. Aligning the two would remove any ambiguity about where the threshold applies. The output-level reading is the one our own products are built around, and we raise it in that knowledge.</p>
+<p>A second point on the same paragraph. Sub-paragraph (6) requires that variability in outputs, stochastic behaviour and model uncertainty be managed through measures such as confidence scores and probability outputs, which is right. We would suggest adding that those measures be calibrated against realised outcomes and tested periodically. An uncalibrated score is a number the model emits rather than a measure of how often it is correct, and a requirement met by emitting one would not reduce the risk the sub-paragraph is aimed at.</p>
+<p><strong>Autonomy priced as risk (paragraph 52).</strong> Tying an AI model&rsquo;s risk tier to the extent of reliance and the level of autonomy placed on its outputs anticipates the systems now entering lending operations. Because autonomy is a property of a deployment and not of a model, the same model may sit at different levels in different uses. A working taxonomy, which RBI is free to adopt, adapt or discard:</p>
+<div class="ladder"><div><strong>A0 Informational.</strong> The output is displayed; no decision attaches to it.</div><div><strong>A1 Advisory.</strong> A human decides and records the decision.</div><div><strong>A2 Propose and authorise.</strong> The model proposes an action; a human must positively authorise it before it executes.</div><div><strong>A3 Execute with veto.</strong> The model executes unless a human intervenes within a defined window.</div><div><strong>A4 Autonomous.</strong> The model executes; human review is after the fact and on a sample.</div></div>
+<p>Paragraph 22 requires the inventory to record risk tier and intended use. Where one model is deployed at several autonomy levels, an express parent-model and child-use structure would let an entity register it once under paragraph 21 and tier each deployment; without that, tiering by autonomy multiplies inventory entries for no supervisory gain.</p>
+<p>Among the entities and fintechs reporting AI use in the survey underlying the FREE-AI Committee report (August 2025), 15% used interpretability tooling, 18% maintained audit logs and 21% monitored for drift. For much of the sector these obligations are not an increment; they are a rebuild.</p>
+<h2>Recommendations</h2>
+<h3><span class="num">1.</span>Make independent validation achievable</h3>
+<p>Paragraph 29 requires all models, including third-party models, to be subject to independent validation by the regulated entity, and paragraph 46(i) applies that to third-party models notwithstanding any vendor certification. Paragraph 7(8) already defines the validator functionally, as independent of model development, ownership or use, which is the right test. Two problems remain.</p>
+<p>The first is capacity. The number of people in India who can independently validate a machine-learning model is small relative to the entities that will now need one, and paragraph 29&rsquo;s formulation, &ldquo;independent validation by the RE&rdquo;, can be read as requiring that capability in-house. The predictable outcome of that reading is a template validation report with a different logo on each entity&rsquo;s copy, which satisfies the obligation and tests nothing. We suggest the Guidance confirm that an entity may discharge paragraph 29 through external, pooled or group-level validators, including a utility operated by an industry body, while remaining accountable for the outcome under paragraph 8.</p>
+<p>The second is that some models cannot be opened by the entity required to validate them. Paragraph 51 anticipates this and requires the entity to identify the resulting risks and apply mitigants, such as limiting usage. For most AI procurement that is a workable answer. It is not workable for credit information company scores: they are used in the great majority of credit decisions in this market, cannot practically be limited, and their scorecards are not disclosable to the entities that rely on them. The same difficulty arises with closed foundation models. No contract drafted under paragraph 48 cures it, because the constraint is structural rather than commercial.</p>
+<p>We therefore suggest the Guidance state that outcome-based validation satisfies paragraph 46(i) where a model cannot be opened at source: back-testing the third-party output on the entity&rsquo;s own portfolio, benchmarking against an internal challenger, and testing stability, rank-ordering and outcomes across segments. Without it, entities choose between technical non-compliance and dropping a better third-party model for a worse internal one they can document. Expect a good deal of the latter.</p>
+<p>Credit information companies are themselves regulated entities under this Guidance, at paragraph 4(xi), so RBI can address this within the same instrument by requiring them to let an entity score its own portfolio through the model on terms it sets. No bilateral contract under paragraph 48 could achieve that. It also indicates what paragraph 48 should require generally: the most valuable disclosure is not a document but test access, which needs no disclosure of weights, source code or training data.</p>
+<h3><span class="num">2.</span>Specify what a decision record must contain, and on what legal basis it is kept</h3>
+<p>Paragraph 57 requires enhanced documentation for AI models to enable traceability, reproducibility and auditability, and paragraph 25 requires the grievance redressal mechanism to address grievances arising from consumer-facing models. Both depend on being able to produce the record of an individual decision, months later, to someone who was not there. The recurring failure is not the absence of logs but their non-comparability: nobody can establish which model and policy version produced the decision, so the entity cannot show what the decision was tested against.</p>
+<p>We suggest RBI specify the minimum contents of a decision record where a model&rsquo;s output materially affects a customer: the model and policy versions in force, a timestamp, the inputs presented to the model or an immutable reference to them, the checks applied and their outcomes, the output and the action taken, the reason communicated to the customer, and any human override with its author. The record should be committed contemporaneously rather than reconstructed afterwards from application logs, tamper-evident thereafter, and retrievable against a customer identifier within the timelines that apply to the entity&rsquo;s grievance redressal mechanism.</p>
+<p>Paragraphs 23 and 24 already set a ten-year inventory retention for decommissioned models and align the documentation period to it. Decision records should carry a stated period on the same footing, and in a form that engages section 8(7) of the Digital Personal Data Protection Act, 2023, which preserves data retained for compliance with law. A decision record holding decision-time inputs is in substance a retained copy of personal data, and entities will receive erasure requests for records they are obliged to keep. Left unstated, every entity will resolve that conflict differently and none can rely cleanly on the exception.</p>
+<h3><span class="num">3.</span>Require checks to run before an irreversible action, and evidence that oversight is real</h3>
+<p>Paragraph 54(1)(ii) allows verification of outputs prior to use, but only as a compensating control where full explainability is not achievable. That leaves a gap, and we suggest closing it within 54(1)(ii) itself. A model that <em>is</em> explainable attracts no such control, yet may still drive an action against a customer that cannot be undone. Paragraph 60(iii) provides for periodic review, but review examines actions that have already happened.</p>
+<p>Where a model at A3 or A4 drives a customer-facing action the entity cannot itself undo, constraints capable of deterministic expression should be evaluated before the action executes. The threshold sits at A3 because below it a human authorises each action in advance and supplies the check; at A3 the veto window may simply lapse, and at A4 there is no human in the path at all. By deterministic constraints we mean permitted contact hours, consent and do-not-call status, sanctioned amounts, board-approved pricing bands, required disclosures and elapsed notice periods.</p>
+<p>We do not mean questions of judgement, such as whether a decision is fair or a price appropriate; those are properties of a population of decisions and remain a matter for the fairness assessment paragraph 54(3) already requires. Rather than classify the actions itself, the Guidance should require each entity to record which of its model-driven action types meet this test. Reporting to a credit information company belongs on that list alongside disbursement, rejection communications and formal notices: correction takes weeks and the borrower&rsquo;s access to credit elsewhere is impaired throughout.</p>
+<p>A manual maker-checker queue already satisfies this, and nothing here requires automation. The Guidance should, however, say what is expected when the check is unavailable, because left unstated, entities will implement checks that permit the action whenever the check cannot run, which meets the letter of the requirement and prevents nothing.</p>
+<p>Paragraph 61 rightly requires the oversight mechanism to consider automation bias, over-reliance on model outputs and decision fatigue. Those risks are invisible unless oversight is measured, and we suggest paragraphs 60 and 63 call for evidence that oversight is effective, not merely that it exists: override and modification rates, time taken per item, and the outcomes of reviewed against unreviewed actions. A queue that is not measured will pass almost everything while appearing to be a control, and auto-approval on the expiry of a timer should be treated as the absence of one. Such evidence would also catch the likeliest way of gaming the tier: keeping a nominal authorisation step to sit at A2 while the human authorises in name only.</p>
+<h3><span class="num">4.</span>State the minimum obligation at the lowest risk tier</h3>
+<p>Paragraphs 17 to 20 already establish risk-based tiering, and paragraph 18 scales validation intensity, approval, monitoring and inventory detail to the tier. We support that structure and are not asking for another one. The gap is at the bottom of it.</p>
+<p>Paragraph 7(3) is right that a tool should not escape governance because an entity declines to call it a model, and the spreadsheet illustration is well chosen. Read with paragraph 21, which prohibits use of any model outside the inventory, it means a large population of end-user tools must be inventoried. What the draft does not say is what is then required of them. In the absence of a stated floor, &ldquo;risk-based&rdquo; will be read conservatively by internal audit, and the entities least able to absorb the cost will apply near-full treatment to tools that cannot cause material harm. The result is specialist time spent documenting low-consequence spreadsheets rather than the models that can hurt customers.</p>
+<p>SR 26-2 handles this by providing that for immaterial models, risk management may consist of identifying them and monitoring the conditions under which they could become material. We suggest a comparable floor: for the lowest tier, a register entry recording owner, purpose, input source, downstream consumer and last review date, with annual attestation by the business owner and sample-based assurance by the model risk function, and validation intensity at the minimum paragraph 18(i) allows. Classification should attach to the use rather than the object, consistent with paragraph 22&rsquo;s requirement to record intended use: the same pricing spreadsheet feeding an internal estimate and feeding a Key Fact Statement are not the same risk.</p>
+<h3><span class="num">5.</span>Publish the implementation sequence</h3>
+<p>The draft sets no implementation timeline, which leaves the proportionality principle in paragraph 3 without a mechanism.</p>
+<p>Restrictions on <em>use</em> should bind from commencement, so higher-autonomy customer-facing deployment does not proceed without the controls the Guidance requires. Obligations to <em>build</em> should be sequenced, and the whole schedule published at the outset. A published end-to-end schedule lets an entity fund a multi-year programme in a single board approval; an unpublished one forces annual instalments contingent on announcements not yet made, which is how build programmes stall. Phasing should follow model risk tier combined with entity category rather than size alone, since a smaller entity running an autonomous collections agent carries more model risk than a large bank running scorecards under human review.</p>
+<h2>Closing</h2>
+<p>We would be glad to discuss any of the above further if that would assist.</p>
+
+<div class="signoff">
+  <div>Yours faithfully,</div>
+  <div class="sname">Om Mishra</div>
+  <div class="smeta">Director</div>
+  <div class="smeta">For and on behalf of Krim SSI Labs Private Limited</div>
+</div>
+
+</body>
+</html>

@@ -8,7 +8,7 @@ export default function AgentHarness() {
   return (
     <Section hairline id="harness">
       {/* centered header — the homepage convention */}
-      <Reveal>
+      <Reveal ground>
         <div className="mx-auto max-w-[760px] text-center">
           <Eyebrow>Safe agent harness</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-[26ch] font-serif text-display-1 text-ink">

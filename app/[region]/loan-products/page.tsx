@@ -13,7 +13,7 @@ import type { Metadata } from 'next'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import LoanProductsBody from '@/components/loan-products/LoanProductsBody'
-import { LIVE_REGIONS, REGION_LABELS, type LiveRegion } from '@/lib/regions'
+import { LIVE_REGIONS, REGION_IN_PROSE, REGION_LABELS, regionAlternates, type LiveRegion } from '@/lib/regions'
 import { LOAN_PRODUCTS_REGION_CONTENT } from './content'
 
 const BASE = 'https://www.krim.ai'
@@ -25,17 +25,13 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { region: LiveRegion } }): Metadata {
   const label = REGION_LABELS[params.region]
-  const description = `KrimOS runs one validated engine under every ${label} loan product — only the signal, rulebook, cadence and cure path change.`
+  const description = `Loan products in ${REGION_IN_PROSE[params.region]}: KrimOS puts one engine under every loan you write. Each product keeps its own pricing, collections and write-off rules, and every action a co-worker takes clears the same validation gate before it runs.`
   return {
     title: `Loan Products — ${label}`,
     description,
     alternates: {
       canonical: `${BASE}/${params.region}/loan-products`,
-      languages: {
-        'en-IN': `${BASE}/in/loan-products`,
-        'en-US': `${BASE}/us/loan-products`,
-        'x-default': `${BASE}/loan-products`,
-      },
+      languages: regionAlternates('/loan-products'),
     },
     openGraph: {
       images: ['/opengraph-image'],
@@ -69,6 +65,8 @@ export default function RegionalLoanProductsPage({ params }: { params: { region:
         families={content.families}
         heroExample={content.heroExample}
         sectionHeading={content.sectionHeading}
+        complianceLine={content.complianceLine}
+        complianceHref={content.complianceHref}
       />
       <SiteFooter />
     </>

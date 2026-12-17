@@ -47,16 +47,16 @@ export default function UpdateBanner() {
       aria-live="polite"
       className="fixed bottom-6 left-1/2 z-[9999] flex -translate-x-1/2 items-center gap-4 rounded-full px-5 py-3 text-sm shadow-2xl"
       style={{
-        background: 'rgba(10,11,15,0.96)',
+        background: 'rgb(var(--pane-rgb) / 0.96)',
         backdropFilter: 'blur(16px) saturate(120%)',
         WebkitBackdropFilter: 'blur(16px) saturate(120%)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        border: '1px solid var(--ctl-brd)',
       }}
     >
       <span className="font-sans text-[13px] text-ink-2">A newer version is available.</span>
       <button
         onClick={() => window.location.reload()}
-        className="rounded-full bg-mint px-4 py-1.5 font-sans text-[12px] font-semibold text-black transition-opacity hover:opacity-85"
+        className="rounded-full bg-cta px-4 py-1.5 font-sans text-[12px] font-semibold text-on-cta ring-1 ring-[color:var(--cta-ring)] transition-opacity hover:opacity-85"
       >
         Refresh
       </button>

@@ -6,7 +6,7 @@
  * Interactive: clicking a tab swaps the deep-dive card below with an
  * AnimatePresence cross-fade. Each pillar has its own colour identity.
  * Facts grounded in docs/krim-content.md (Krim-Nyāya, Krim-Ledger,
- * Kupa, deployment). No invented metrics.
+ * Kupa Desk, deployment). No invented metrics.
  */
 
 import { useState } from 'react'
@@ -23,14 +23,14 @@ const PILLARS = [
     label: 'Explainable',
     hint: 'Ask why, get a reason',
     // mint
-    rgb: '0,255,178',
-    gradOrb: 'radial-gradient(ellipse at 20% 40%, rgba(0,255,178,0.18) 0%, transparent 60%)',
+    rgb: 'var(--mint-rgb)',
+    gradOrb: 'radial-gradient(ellipse at 20% 40%, rgb(var(--c-mint) / 0.18) 0%, transparent 60%)',
     headline: 'Every decision, in plain words.',
     body: 'The reasoning is recorded as the action happens, readable without a data scientist in the room.',
     points: [
       { title: 'The reasoning behind the result.', detail: 'The policy it ran, the validator that cleared it, the logic behind it.' },
       { title: 'Readable by compliance.', detail: 'Plain language your examiner follows directly.' },
-      { title: 'Inspections answered same-day.', detail: 'The evidence exists because the validation did.' },
+      { title: 'Answered from evidence already written.', detail: 'The evidence exists because the validation did.' },
     ],
   },
   {
@@ -38,14 +38,14 @@ const PILLARS = [
     label: 'Auditable',
     hint: 'Proof by construction',
     // cyan
-    rgb: '57,214,255',
-    gradOrb: 'radial-gradient(ellipse at 80% 25%, rgba(57,214,255,0.18) 0%, transparent 60%)',
+    rgb: 'var(--cyan-rgb)',
+    gradOrb: 'radial-gradient(ellipse at 80% 25%, rgb(var(--c-cyan) / 0.18) 0%, transparent 60%)',
     headline: 'The proof builds as the work runs.',
     body: 'Every action streams to a sealed, append-only trail the moment it happens.',
     points: [
       { title: 'Sealed before the next action.', detail: 'Append-only, verifiable, complete by construction.' },
       { title: 'Replayable, any moment.', detail: 'Action, rule, verdict, exactly as it ran.' },
-      { title: 'Days to minutes.', detail: 'A three-day audit response, answered in minutes.' },
+      { title: 'Answered from the record.', detail: 'Any co-worker decision, traced to the rule and the reason that cleared it.' },
     ],
   },
   {
@@ -53,29 +53,29 @@ const PILLARS = [
     label: 'Trustworthy',
     hint: 'Cleared before it fires',
     // gold token — the page's boundary/scrutiny colour
-    rgb: '200,161,74',
-    gradOrb: 'radial-gradient(ellipse at 15% 75%, rgba(200,161,74,0.18) 0%, transparent 60%)',
+    rgb: 'var(--gold-rgb)',
+    gradOrb: 'radial-gradient(ellipse at 15% 75%, rgb(var(--c-gold) / 0.18) 0%, transparent 60%)',
     headline: 'Nothing moves unchecked.',
-    body: 'Every action clears 33 validators before it can fire.',
+    body: 'Every action a co-worker takes clears 33 validators before it can fire.',
     points: [
       { title: '33 validators, pre-execution.', detail: 'Grounding, soundness and permission, on every action.' },
-      { title: 'No route around the gate.', detail: 'The validation path is the execution path.' },
+      { title: 'No co-worker route around the gate.', detail: 'For a co-worker, the validation path is the execution path.' },
       { title: 'Edge cases reach a human.', detail: 'What doesn\'t clear comes to a person, with the rule that stopped it.' },
     ],
   },
   {
     id: 'controllable',
     label: 'Controllable',
-    hint: 'Stop it in one click',
+    hint: 'Nothing resumes without a person',
     // azure — command as steady blue: blends with the cyan family but
     // reads unmistakably as its own colour, never grey, never purple.
-    rgb: '96,165,250',
-    gradOrb: 'radial-gradient(ellipse at 75% 70%, rgba(96,165,250,0.18) 0%, transparent 60%)',
+    rgb: 'var(--azure-rgb)',
+    gradOrb: 'radial-gradient(ellipse at 75% 70%, rgb(var(--c-azure) / 0.18) 0%, transparent 60%)',
     headline: 'The runtime answers to you.',
     body: 'Every co-worker runs inside authority limits you set.',
     points: [
       { title: 'Authority per co-worker.', detail: 'What it decides, escalates, or never touches, set by you.' },
-      { title: 'Live oversight in Kupa.', detail: 'Halt, modify or escalate any action in real time.' },
+      { title: 'Live oversight in Kupa Desk.', detail: 'Review queues with role-based approval, and nothing resumes without a person.' },
       { title: 'Rule changes, no downtime.', detail: 'Tighten policy without restarting the runtime.' },
     ],
   },
@@ -90,7 +90,7 @@ export default function TrustPillars() {
   return (
     <Section hairline>
       {/* ---- section header ---- */}
-      <Reveal>
+      <Reveal ground>
         <div className="mx-auto max-w-[640px] text-center">
           <Eyebrow>The answer</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
@@ -127,24 +127,24 @@ export default function TrustPillars() {
                 onMouseEnter={() => setActive(i as Idx)}
                 onFocus={() => setActive(i as Idx)}
                 onClick={() => setActive(i as Idx)}
-                className="group relative h-full w-full overflow-hidden rounded-[20px] p-px text-left outline-none focus-visible:!outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                className="group relative h-full w-full overflow-hidden rounded-xl p-px text-left outline-none focus-visible:!outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus)]"
                 style={{
                   background: isActive
-                    ? `linear-gradient(145deg, rgba(${pillar.rgb},0.65) 0%, rgba(${pillar.rgb},0.18) 55%, rgba(255,255,255,0.07) 100%)`
-                    : `linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)`,
+                    ? `linear-gradient(145deg, rgba(${pillar.rgb},0.65) 0%, rgba(${pillar.rgb},0.18) 55%, var(--hair-weak) 100%)`
+                    : `linear-gradient(145deg, var(--ctl-brd) 0%, var(--hair-weak) 100%)`,
                 }}
               >
                 {/* hover sheen overlay */}
-                <div className="pointer-events-none absolute inset-0 rounded-[20px] bg-white/0 transition-colors duration-300 group-hover:bg-white/[0.03]" />
+                <div className="pointer-events-none absolute inset-0 rounded-xl bg-ink/0 transition-colors duration-300 group-hover:bg-ink/[0.03]" />
 
                 <div
-                  className="relative h-full overflow-hidden rounded-[19px] p-6 md:p-7"
+                  className="relative h-full overflow-hidden rounded-xl p-6 md:p-7"
                   style={{
                     // aligned to the sitewide .glass base (0.80) — the ring
                     // reads as a hint through every card, never a wall
                     background: isActive
-                      ? `${pillar.gradOrb}, rgba(9,11,16,0.84)`
-                      : `rgba(9,11,16,0.8)`,
+                      ? `${pillar.gradOrb}, rgb(var(--pane-rgb) / 0.84)`
+                      : `rgb(var(--pane-rgb) / 0.8)`,
                     backdropFilter: 'blur(22px) saturate(135%)',
                     WebkitBackdropFilter: 'blur(22px) saturate(135%)',
                   }}
@@ -166,7 +166,7 @@ export default function TrustPillars() {
                   <p
                     className="mt-5 font-serif text-display-2 leading-none"
                     style={{
-                      color: isActive ? `rgb(${pillar.rgb})` : 'rgba(255,255,255,0.68)',
+                      color: isActive ? `rgb(${pillar.rgb})` : 'rgb(var(--c-text) / 0.68)',
                       transition: 'color 0.4s ease',
                     }}
                   >
@@ -203,16 +203,16 @@ export default function TrustPillars() {
       <Reveal delay={0.16}>
         {/* gradient border wrapper — updates colour with active pillar */}
         <div
-          className="relative mt-3 overflow-hidden rounded-[22px] p-px"
+          className="relative mt-3 overflow-hidden rounded-xl p-px"
           style={{
-            background: `linear-gradient(145deg, rgba(${p.rgb},0.60) 0%, rgba(${p.rgb},0.14) 45%, rgba(255,255,255,0.06) 100%)`,
+            background: `linear-gradient(145deg, rgba(${p.rgb},0.60) 0%, rgba(${p.rgb},0.14) 45%, var(--hair-weak) 100%)`,
             transition: 'background 0.6s ease',
           }}
         >
           <div
             className="relative overflow-hidden rounded-[21px]"
             style={{
-              background: `${p.gradOrb}, rgba(9,11,16,0.84)`,
+              background: `${p.gradOrb}, rgb(var(--pane-rgb) / 0.84)`,
               backdropFilter: 'blur(22px) saturate(135%)',
               WebkitBackdropFilter: 'blur(22px) saturate(135%)',
               transition: 'background 0.6s ease',
@@ -246,7 +246,7 @@ export default function TrustPillars() {
                 <div className="flex flex-col">
                   <p
                     className="font-mono text-[11px] uppercase tracking-[0.24em]"
-                    style={{ color: `rgba(${p.rgb},0.65)` }}
+                    style={{ color: `rgba(${p.rgb}, var(--accent-dim))` }}
                   >
                     {p.label}
                   </p>

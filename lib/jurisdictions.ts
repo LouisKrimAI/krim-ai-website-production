@@ -26,3 +26,55 @@ export function jurisdictionsLeadingWith(short?: string): Jurisdiction[] {
   if (idx <= 0) return JURISDICTIONS
   return [JURISDICTIONS[idx], ...JURISDICTIONS.slice(0, idx), ...JURISDICTIONS.slice(idx + 1)]
 }
+
+/**
+ * Markets KrimOS is DESIGNED AROUND, not encoded in: the /sea and /mena page
+ * variants. Deliberately kept out of JURISDICTIONS (which renders as
+ * "Encoded & enforced", mint) so a designed-around country can never be
+ * shown as encoded. Rendered by JurisdictionTabs' neutral 'designed' tone.
+ * Facts: docs/krim-content.md · "Southeast Asia — regulatory facts" and
+ * "MENA — regulatory facts" (compiled 2026-09-17, updated 2026-09-22 with
+ * sources). Chip labels are kept short so each fits on one line at 320px.
+ */
+export const DESIGNED_AROUND: Record<'sea' | 'mena', Jurisdiction[]> = {
+  sea: [
+    {
+      region: 'Singapore', short: 'Singapore', status: 'designed', regulator: 'MAS',
+      frameworks: ['Moneylenders Act 2008', 'PDPA 2012', 'Payment Services Act', 'MAS credit rules', 'BNPL Code of Conduct', 'Pawnbrokers Act 2015', 'MAS TRM Guidelines'],
+    },
+    {
+      region: 'Indonesia', short: 'Indonesia', status: 'designed', regulator: 'OJK · BI',
+      frameworks: ['P2SK Law 4/2023', 'POJK 40/2024 (P2P)', 'POJK 22/2023 (conduct)', 'POJK 32/2025 (BNPL)', 'UU PDP 27/2022', 'Fiduciary Security Law'],
+    },
+    {
+      region: 'Thailand', short: 'Thailand', status: 'designed', regulator: 'BOT',
+      frameworks: ['PDPA B.E. 2562', 'Debt Collection Act 2558', 'BOT responsible lending', 'Nano & Pico Finance', 'BOT hire-purchase rules', 'BOT AI risk guidelines'],
+    },
+    {
+      region: 'Philippines', short: 'Philippines', status: 'designed', regulator: 'SEC · BSP',
+      frameworks: ['FCPA (RA 11765)', 'Lending Company Act', 'Financing Company Act', 'Data Privacy Act 2012', 'SEC online lending rules', 'SEC collection guidance'],
+    },
+    {
+      region: 'Vietnam', short: 'Vietnam', status: 'designed', regulator: 'SBV',
+      frameworks: ['Law on Credit Institutions', 'PDP Law 91/2025', 'Cybersecurity Law 2025', 'AI Law 2025', 'Decree 94 sandbox'],
+    },
+    {
+      region: 'Malaysia', short: 'Malaysia', status: 'designed', regulator: 'BNM · SC',
+      frameworks: ['PDPA 2010 (amended 2024)', 'Consumer Credit Act 2025', 'Financial Services Act', 'BNM responsible financing', 'Hire-Purchase Act 1967', 'CMSA 2007 (P2P)', 'BNM RMiT'],
+    },
+  ],
+  mena: [
+    {
+      region: 'United Arab Emirates', short: 'UAE', status: 'designed', regulator: 'CBUAE · DFSA · FSRA',
+      frameworks: ['CBUAE Consumer Protection', 'Finance Companies Reg.', 'Bank Loans Reg. 29/2011', 'Credit Information Law', 'PDPL 45/2021', 'DIFC Data Protection Law', 'ADGM Data Protection'],
+    },
+    {
+      region: 'Saudi Arabia', short: 'Saudi Arabia', status: 'designed', regulator: 'SAMA · SDAIA',
+      frameworks: ['Finance Companies Law', 'SAMA Responsible Lending', 'SAMA BNPL Rules', 'Real Estate Finance Law', 'Finance Lease Law', 'PDPL (SDAIA)', 'SAMA Cyber Security'],
+    },
+    {
+      region: 'Egypt', short: 'Egypt', status: 'designed', regulator: 'CBE · FRA',
+      frameworks: ['Banking Law 194/2020', 'Consumer Finance Law 18/2020', 'Microfinance Law 141/2014', 'FinTech Law 5/2022', 'Leasing Law 176/2018', 'Data Protection Law 151/2020'],
+    },
+  ],
+}

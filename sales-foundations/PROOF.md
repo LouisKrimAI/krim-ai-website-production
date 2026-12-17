@@ -13,7 +13,7 @@ The site's credibility signals are deliberately modest and precisely bounded. Kr
 **250+ validated, credit-native primitives** in ten categories. Named on /platform/kriya: "Every action a co-worker can take is one of 250+ validated, credit-native primitives." The kriya page notes: "Counts are approximate; the library passed 250+ primitives and keeps growing." krim-content.md flags: "[DECISION] Kriya primitives: 250+ (ten categories) — the deck said '20+.' Set to 250+ here as the more current/authoritative figure." (/platform/kriya, krim-content.md)
 
 ### Connector count
-**40+ connectors.** Homepage: "Sits on top of your core, LOS and LMS. No rip, no replace. 40+ connectors." Also stated in platform JSON-LD featureList: "40+ connectors; nothing to tear out, nothing to migrate." (/homepage section 8, /platform JSON-LD, krim-content.md)
+**Integrations.** ~12 direct adapters inside the regulated credit workflow: CIBIL, Experian, CRIF Highmark, Finvu, Perfios, DigiLocker, Signzy, Razorpay, NACH, Digio, Leegality, DocuSign. A lender’s own bureau/PAN/Aadhaar credentials go live only after a second person approves that exact configuration. Bulk data by secure SFTP. **RETRACTED 2026-12-16 — do NOT use on a technical call:** the figure "40+ connectors" had no basis in the code, there are ZERO core/LOS/LMS adapters, no link to the lender’s telephony, and no write-back to a lender system of record. Previously stated in platform JSON-LD featureList: "40+ connectors; nothing to tear out, nothing to migrate." (/homepage section 8, /platform JSON-LD, krim-content.md)
 
 ### Language count (Kira)
 **50+ Indian languages.** Kira page: "Kira speaks the customer's language, including 50+ Indian languages." (/platform/kira)
@@ -103,15 +103,25 @@ This prior work does not appear on the Krim site — Krim is a distinct company,
 
 ## Named integrations and technology partners
 
-The site names representative systems in krim-content.md as "works with, not endorsements":
-- Core banking/LMS: Finacle, Flexcube, BaNCS, in-house
-- LOS: Lentra, Tavant, Newgen, Nucleus
-- Voice: Genesys, NICE CXone, Avaya, Cisco, Exotel
-- Channels: WhatsApp Business, mobile, web, IVR, SMS
-- Data: Snowflake, BigQuery, on-prem DWH, Hadoop
-- Security: OAuth 2.0, SAML, RBAC, customer-held keys
+The systems with a real adapter (corrected 2026-12-16 against the platform's `origin/GTM`):
+- Credit & identity: CIBIL, Experian, CRIF Highmark, Finvu, Perfios, DigiLocker, Signzy
+- Payments & rails: Razorpay, NACH
+- E-sign: Digio, Leegality, DocuSign
+- Channels & CRM: Salesforce, HubSpot, Zendesk, Twilio
+- Data in: typed borrower, repayment, contact and prospect feeds by secure SFTP or file upload
+- Access control: role-based access across 57 permission modules, quorum approval on privileged
+  change, per-tenant isolation enforced in the data model, customer-held keys
 
-These are not displayed as logos or named as partners on the public site. The homepage's integrations section uses an IntegrationsMarquee component but the specific names shown are in a separate component file not read for this analysis. [ASSUMPTION: the marquee shows some subset of the above systems]
+**RETRACTED — these were listed here and are NOT real. Never state any of them on a call:**
+- Core banking / LMS (Finacle, Flexcube, BaNCS) and LOS (Lentra, Tavant, Newgen, Nucleus):
+  **zero adapters exist.** Exhaustive vendor search found no match for any of them.
+- Voice (Genesys, NICE CXone, Avaya, Cisco, Exotel): **the lender's own telephony is not
+  connected.** Telephony is Twilio, which is Krim's own.
+- **SAML** (and SSO, OIDC, SCIM, Okta, Azure AD, directory sync): **no implementation and no
+  library.** This is the single costliest thing on this page to repeat — a security
+  questionnaire will ask, and the answer today is no.
+
+The homepage marquee was corrected on 2026-12-16 and now shows only brands with a real adapter, in two labelled groups. **Connects to** — Credit & identity: TransUnion, Experian, CRIF High Mark, Perfios; CRM & payments: Salesforce, HubSpot, Zendesk, Razorpay. **Runs on** — Cloud & data and Models & AI (where KrimOS itself runs, not lender systems). Removed: the entire 18-logo core/LOS/LMS row, Equifax, Genesys/Five9/NICE, Twilio and DocuSign (the last two are Krim's own accounts, not bring-your-own).
 
 ---
 

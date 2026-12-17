@@ -5,7 +5,7 @@
  * — hero: the promise
  * — what is an agent harness? plain definition + the three things it does
  * — the problem: why a bare agent is a liability (consequence-led descent)
- * — how it works: the three controls in depth (Kriya · Krim-Nyāya · Kupa)
+ * — how it works: the three controls in depth (Kriya · Krim-Nyāya · Kupa Desk)
  * — the distinction: why a better model is not enough
  * — regulatory ledger table, further reading, close
  */
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   // the old "· Krim Research" suffix double-branded the tab.
   title: 'Safe Agent Harness',
   description:
-    'A safe agent harness is the control layer around an autonomous AI agent: a constrained action vocabulary, a pre-execution validation gate, and a human command surface, so every action is checked before it can fire.',
+    'A safe agent harness is the control layer around an autonomous AI agent, so every action is checked against policy and law before it can fire.',
   alternates: { canonical: 'https://www.krim.ai/research/safe-agent-harness' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -57,18 +57,18 @@ type Tint = 'mint' | 'cyan'
 const HARNESS_PARTS = [
   {
     k: 'Constrain', tint: 'mint' as Tint,
-    title: 'It limits what the agent can do.',
+    title: 'Only the actions you approved.',
     body: 'The agent can only take actions you have approved in advance. Anything outside that set is not possible.',
   },
   {
     k: 'Check', tint: 'mint' as Tint,
-    title: 'It checks every action first.',
+    title: 'Every action tested before it happens.',
     body: 'Each action is tested against your policy and the law before it happens. If it breaks a rule, it is stopped before it can fire.',
   },
   {
     k: 'Command', tint: 'cyan' as Tint,
-    title: 'It keeps a person in command.',
-    body: 'Your team watches every action live and can pause or overrule any agent in one click.',
+    title: 'Your team holds the authority.',
+    body: 'Your team watches every action live, and no co-worker runs outside the authority your team has set.',
   },
 ]
 
@@ -85,17 +85,17 @@ const LAYERS = [
   },
   {
     n: '02', name: 'Pre-execution gate', label: 'Krim-Nyāya', tint: 'mint' as Tint,
-    verdict: 'Every action clears the gate before it executes, or it does not execute.',
+    verdict: 'A co-worker\u2019s action clears the gate, or it does not happen.',
     points: [
-      '33 validators clear every action before it fires: policy compliance, consent, regulatory context, and data quality.',
+      '33 validators clear every action a co-worker proposes, before it fires: policy compliance, consent, regulatory context, and data quality.',
       'A violated rule blocks outright, with no retry and no warn-through.',
       'Uncertainty escalates to a human with the rule and reason in plain language.',
     ],
-    insight: 'Built on Navya-Nyāya predicate logic. Whatever the model proposes, an action that fails the gate does not execute on the Krim action path.',
+    insight: 'Built on Navya-Nyāya predicate logic. Whatever the model proposes, the gate decides what a co-worker may actually do.',
   },
   {
-    n: '03', name: 'Human always in command', label: 'Kupa', tint: 'cyan' as Tint,
-    verdict: 'Your risk and compliance teams hold the authority, and can pause any agent in one click.',
+    n: '03', name: 'Human always in command', label: 'Kupa Desk', tint: 'cyan' as Tint,
+    verdict: 'Your risk and compliance teams hold the authority, and decide which co-workers are live.',
     points: [
       'Live view of every in-flight action across the workforce.',
       'Set policies, contact strategies, and escalation rules. Change them without redeploying.',
@@ -119,7 +119,7 @@ const FAILURES = [
   {
     title: 'Emergent strategy harm',
     consequence: 'Fair-lending finding',
-    body: 'A collections agent optimises for fastest cure rate. Over six months it under-contacts borrowers in minority neighbourhoods. Every individual action is compliant; the population-level pattern is not. That is what Kupa\'s workforce view catches.',
+    body: 'A collections agent optimises for fastest cure rate. Over six months it under-contacts borrowers in minority neighbourhoods. Every individual action is compliant; the population-level pattern is not. No per-action check can see that. Catching it needs a view of the whole workforce\'s behaviour over time, which is why we treat it as an open problem rather than a solved one.',
   },
 ]
 
@@ -132,12 +132,12 @@ const REGS = [
   {
     reg: 'ECOA / Reg B', region: 'US',
     meaning: '"The model said no" is not a reason a regulator accepts.',
-    point: 'CFPB Circular 2022-03 is explicit that complexity is no defence for a missing reason. Krim-Ledger carries structured decision rationale — policy applied and features used — with every decline.',
+    point: 'CFPB Circular 2022-03 is explicit that complexity is no defence for a missing reason. Krim-Ledger carries the structured rationale with every decline: the policy applied and the features used.',
   },
   {
     reg: 'FDCPA / TCPA', region: 'US',
     meaning: 'Contact rules must clear before the call is placed.',
-    point: 'Contact hours, consent status, and DNC compliance must be confirmed before the call is placed. Pre-execution is the architecture best aligned with this requirement — the check happens before the call, not as an after-the-fact audit.',
+    point: 'Contact hours, consent status, and DNC compliance must be confirmed before the call is placed. Pre-execution validation is the architecture best aligned with that: the check happens before the dial, not in an audit afterwards.',
   },
   {
     reg: 'FCA Consumer Duty', region: 'UK',
@@ -176,13 +176,13 @@ export default function SafeAgentHarnessPage() {
         {/* ── 1 · Hero ── */}
         <Section className="!pt-24">
           <div className="mx-auto max-w-[820px] text-center">
-            <Reveal>
-              <Eyebrow>Research — Safe Agent Harness</Eyebrow>
+            <Reveal ground>
+              <Eyebrow>Research · Safe Agent Harness</Eyebrow>
               <h1 className="mt-5 font-serif text-display-hero text-ink">
                 The harness that makes AI agents <span className="text-grad-carved">provable</span> to deploy.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[48ch] font-sans text-body-lg text-ink-2">
                 Constrains what agents can do, gates every action before it fires, and keeps{' '}
                 <span className="text-mint">your risk team in command</span>.
@@ -200,13 +200,13 @@ export default function SafeAgentHarnessPage() {
         {/* ── 2 · What is an agent harness? — the ease-in definition ── */}
         <Section hairline>
           <div className="mx-auto max-w-[760px] text-center">
-            <Reveal>
-              <Eyebrow>Start here</Eyebrow>
+            <Reveal ground>
+              <Eyebrow>The control layer</Eyebrow>
               <h2 className="mt-4 font-serif text-display-1 text-ink">
-                First, what is an agent harness?
+                An agent that can act needs something that decides what it may do.
               </h2>
             </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} ground>
               <p className="mx-auto mt-7 max-w-[60ch] font-sans text-body-lg text-ink-2">
                 An AI agent does not just answer questions. It takes actions on its own.
                 It pulls a credit file, messages a borrower, places a call, records a
@@ -214,7 +214,7 @@ export default function SafeAgentHarnessPage() {
                 to put inside a regulated bank.
               </p>
             </Reveal>
-            <Reveal delay={0.16}>
+            <Reveal delay={0.16} ground>
               <p className="mx-auto mt-6 max-w-[60ch] font-sans text-body-lg text-ink-2">
                 An agent harness is the{' '}
                 <span className="text-mint">control layer around that agent</span>. The
@@ -228,22 +228,22 @@ export default function SafeAgentHarnessPage() {
           <Reveal delay={0.22}>
             <div className="mx-auto mt-16 grid max-w-[980px] gap-4 md:grid-cols-3">
               {HARNESS_PARTS.map((h) => {
-                const rgb = h.tint === 'mint' ? '0,255,178' : '57,214,255'
+                const rgb = h.tint === 'mint' ? 'var(--mint-rgb)' : 'var(--cyan-rgb)'
                 return (
                   <div
                     key={h.k}
-                    className="rounded-2xl border border-white/[0.07] p-7 md:p-8"
+                    className="rounded-lg border border-ink/[0.07] p-7 md:p-8"
                     style={{
-                      background: `radial-gradient(ellipse at 15% 0%, rgba(${rgb},0.06) 0%, transparent 60%), rgba(10,11,15,0.55)`,
+                      background: `radial-gradient(ellipse at 15% 0%, rgba(${rgb},0.06) 0%, transparent 60%), rgb(var(--pane-rgb) / 0.55)`,
                       backdropFilter: 'blur(16px)',
                       WebkitBackdropFilter: 'blur(16px)',
                     }}
                   >
                     <div className="flex items-center gap-3">
                       <span aria-hidden className="block h-3 w-[2px] shrink-0 rounded-full" style={{ background: `rgb(${rgb})` }} />
-                      <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${h.tint === 'mint' ? 'text-mint/70' : 'text-cyan/70'}`}>{h.k}</p>
+                      <p className={`font-mono text-label-micro uppercase tracking-[0.2em] ${h.tint === 'mint' ? 'text-mint/70' : 'text-cyan/70'}`}>{h.k}</p>
                     </div>
-                    <p className="mt-5 font-serif text-[1.3rem] leading-tight text-ink">{h.title}</p>
+                    <p className="mt-5 font-serif text-display-4 text-ink">{h.title}</p>
                     <p className="mt-3 font-sans text-[14px] leading-relaxed text-ink-2">{h.body}</p>
                   </div>
                 )
@@ -254,7 +254,7 @@ export default function SafeAgentHarnessPage() {
 
         {/* ── 3 · The problem — full-width consequence-led descent ── */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>The problem</Eyebrow>
             <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
               A bare agent in a regulated bank is a liability before it is a feature.
@@ -271,11 +271,11 @@ export default function SafeAgentHarnessPage() {
           {/* Failure bands — consequence FIRST, staggered descent */}
           <div className="mt-14 space-y-4">
             {FAILURES.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.1}>
+              <Reveal key={f.title} delay={i * 0.1} ground>
                 <div
-                  className="rounded-xl border border-white/[0.07] p-7 md:p-9"
+                  className="rounded-xl border border-ink/[0.07] p-7 md:p-9"
                   style={{
-                    background: 'rgba(10,11,15,0.6)',
+                    background: 'rgb(var(--pane-rgb) / 0.6)',
                     backdropFilter: 'blur(12px)',
                     marginLeft: `${i * 4}%`,
                   }}
@@ -286,7 +286,7 @@ export default function SafeAgentHarnessPage() {
                     {f.consequence}
                   </p>
                   {/* Title */}
-                  <h3 className="mt-4 font-serif text-[1.35rem] leading-tight text-ink">{f.title}</h3>
+                  <h3 className="mt-4 font-serif text-display-4 text-ink">{f.title}</h3>
                   {/* Body */}
                   <p className="mt-3 max-w-[70ch] font-sans text-[15px] leading-relaxed text-ink-2">{f.body}</p>
                 </div>
@@ -299,16 +299,16 @@ export default function SafeAgentHarnessPage() {
         <Section hairline>
           {/* Section intro + gate image */}
           <div className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow>How it works</Eyebrow>
                 <h2 className="mt-4 max-w-[22ch] font-serif text-display-1 text-ink">
-                  The three controls, up close.
+                  Take one away and the other two stop working.
                 </h2>
                 <p className="mt-6 max-w-[50ch] font-sans text-body-lg text-ink-2">
                   Each control is a working part of KrimOS. Kriya sets what an agent can
-                  do, Krim-Nyāya clears every action before it fires, and Kupa keeps your
-                  team in command. Remove any one and the other two stop working.
+                  do, Krim-Nyāya clears every action before it fires, and Kupa Desk keeps your
+                  team in command.
                 </p>
               </div>
             </Reveal>
@@ -317,7 +317,7 @@ export default function SafeAgentHarnessPage() {
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0"
-                  style={{ background: 'radial-gradient(50% 50% at 50% 50%, rgba(57,214,255,0.10) 0%, rgba(0,255,178,0.04) 42%, transparent 72%)' }}
+                  style={{ background: 'radial-gradient(50% 50% at 50% 50%, rgb(var(--c-cyan) / 0.10) 0%, rgb(var(--c-mint) / 0.04) 42%, transparent 72%)' }}
                 />
                 <Image
                   src="/images/harness/harness-gate.webp"
@@ -329,7 +329,7 @@ export default function SafeAgentHarnessPage() {
                   sizes="(max-width: 768px) 88vw, 460px"
                   className="relative w-full"
                   style={{
-                    filter: 'drop-shadow(0 0 28px rgba(57,214,255,0.28))',
+                    filter: 'drop-shadow(0 0 28px rgb(var(--c-cyan) / 0.28))',
                     maskImage: 'radial-gradient(ellipse 82% 80% at 48% 50%, black 48%, transparent 86%)',
                     WebkitMaskImage: 'radial-gradient(ellipse 82% 80% at 48% 50%, black 48%, transparent 86%)',
                   }}
@@ -342,7 +342,7 @@ export default function SafeAgentHarnessPage() {
           <div className="mt-20">
             {LAYERS.map((l, i) => {
               const isFlipped = i === 1
-              const rgb = l.tint === 'mint' ? '0,255,178' : '57,214,255'
+              const rgb = l.tint === 'mint' ? 'var(--mint-rgb)' : 'var(--cyan-rgb)'
 
               const numberEl = (
                 <div className="flex items-start justify-center md:justify-start">
@@ -361,17 +361,17 @@ export default function SafeAgentHarnessPage() {
 
               const contentEl = (
                 <div
-                  className="rounded-xl border border-white/[0.07] p-7 md:p-9"
+                  className="rounded-xl border border-ink/[0.07] p-7 md:p-9"
                   style={{
-                    background: `radial-gradient(ellipse at 10% 0%, rgba(${rgb},0.07) 0%, transparent 55%), rgba(10,11,15,0.78)`,
+                    background: `radial-gradient(ellipse at 10% 0%, rgba(${rgb},0.07) 0%, transparent 55%), rgb(var(--pane-rgb) / 0.78)`,
                     backdropFilter: 'blur(18px)',
                     WebkitBackdropFilter: 'blur(18px)',
                   }}
                 >
                   {/* Identity */}
                   <div className="flex items-baseline gap-3">
-                    <p className="font-serif text-[1.1rem] leading-tight text-ink">{l.name}</p>
-                    <p className={`font-mono text-[10px] uppercase tracking-[0.18em] ${l.tint === 'mint' ? 'text-mint/60' : 'text-cyan/60'}`}>{l.label}</p>
+                    <p className="font-serif text-display-4 text-ink">{l.name}</p>
+                    <p className={`font-mono text-label-micro uppercase tracking-[0.18em] ${l.tint === 'mint' ? 'text-mint/60' : 'text-cyan/60'}`}>{l.label}</p>
                   </div>
 
                   {/* Verdict */}
@@ -405,7 +405,7 @@ export default function SafeAgentHarnessPage() {
               return (
                 <Reveal key={l.n} delay={0}>
                   <div
-                    className={`grid items-start gap-8 border-t border-white/[0.06] py-14 md:gap-12 md:py-16 ${
+                    className={`grid items-start gap-8 border-t border-ink/[0.06] py-14 md:gap-12 md:py-16 ${
                       isFlipped ? 'md:grid-cols-[1fr_0.32fr]' : 'md:grid-cols-[0.32fr_1fr]'
                     }`}
                   >
@@ -419,7 +419,7 @@ export default function SafeAgentHarnessPage() {
 
         {/* ── 5 · The distinction — why a better model is not enough ── */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
               <Eyebrow>The distinction</Eyebrow>
               <h2
@@ -451,7 +451,7 @@ export default function SafeAgentHarnessPage() {
                     <span className="text-mint">controls what the agent can act on</span>.
                     Conflating those two is how AI deployments fail their risk committee.
                   </p>
-                  <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-mint">
+                  <p className="mt-5 font-mono text-label-micro uppercase tracking-[0.18em] text-mint">
                     The layer below the model
                   </p>
                 </GlassCard>
@@ -465,13 +465,13 @@ export default function SafeAgentHarnessPage() {
 
         {/* ── 6 · Regulatory alignment — ledger table ── */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>Regulatory alignment</Eyebrow>
             <h2 className="mt-4 max-w-[26ch] font-serif text-display-1 text-ink">
               The combined regime points toward a harness.
             </h2>
             <p className="mt-6 max-w-[56ch] font-sans text-body-lg text-ink-2">
-              No single rule names one by name. But SR 11-7, ECOA, FCA Consumer Duty,
+              No rule names a harness outright. But SR 11-7, ECOA, FCA Consumer Duty,
               FDCPA, and RBI FREE-AI collectively demand ex-ante control, per-decision
               explainability, and human oversight. Pre-execution validation is the
               discipline that answers all three. Audit after the fact only confesses to
@@ -489,19 +489,19 @@ export default function SafeAgentHarnessPage() {
                 // Region → colour: US=cyan, UK=mint, IN=gold. Ties the card to a
                 // jurisdictional identity without shouting.
                 const rgb =
-                  r.region === 'UK' ? '0,255,178' :
-                  r.region === 'IN' ? '200,161,74' :
-                  '57,214,255'
+                  r.region === 'UK' ? 'var(--mint-rgb)' :
+                  r.region === 'IN' ? 'var(--gold-rgb)' :
+                  'var(--cyan-rgb)'
                 return (
-                  <Reveal key={r.reg} delay={i * 0.05}>
+                  <Reveal key={r.reg} delay={i * 0.05} ground>
                     <li
-                      className="relative overflow-hidden rounded-2xl border p-8 md:p-10"
+                      className="relative overflow-hidden rounded-lg border p-8 md:p-10"
                       style={{
                         borderColor: `rgba(${rgb},0.16)`,
-                        background: `radial-gradient(120% 100% at 0% 0%, rgba(${rgb},0.06) 0%, transparent 45%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)), rgba(10,11,15,0.55)`,
+                        background: `radial-gradient(120% 100% at 0% 0%, rgba(${rgb},0.06) 0%, transparent 45%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)), rgb(var(--pane-rgb) / 0.55)`,
                         backdropFilter: 'blur(20px) saturate(130%)',
                         WebkitBackdropFilter: 'blur(20px) saturate(130%)',
-                        boxShadow: `inset 0 1px 0 0 rgba(255,255,255,0.06), 0 20px 50px -30px rgba(0,0,0,0.55)`,
+                        boxShadow: `inset 0 1px 0 0 var(--glass-thread), 0 20px 50px -30px rgb(var(--shadow-rgb) / 0.55)`,
                       }}
                     >
                       {/* left accent bar — a coloured spine that anchors each card to
@@ -522,7 +522,7 @@ export default function SafeAgentHarnessPage() {
                           {r.reg}
                         </p>
                         <span
-                          className="rounded-full border px-2.5 py-[3px] font-mono text-[10px] tracking-[0.14em] text-ink-3"
+                          className="rounded-full border px-2.5 py-[3px] font-mono text-label-micro tracking-[0.14em] text-ink-3"
                           style={{ borderColor: `rgba(${rgb},0.28)` }}
                         >
                           {r.region}
@@ -537,7 +537,7 @@ export default function SafeAgentHarnessPage() {
 
                       {/* the proof — one line, second-order, for when a reader wants
                           more than the headline */}
-                      <p className="mt-5 max-w-[68ch] font-sans text-[14.5px] leading-relaxed text-ink-2">
+                      <p className="mt-5 max-w-[68ch] font-sans text-body-sm leading-relaxed text-ink-2">
                         {r.point}
                       </p>
                     </li>
@@ -553,11 +553,11 @@ export default function SafeAgentHarnessPage() {
           <Reveal>
             <Eyebrow>Further reading</Eyebrow>
           </Reveal>
-          <div className="mt-8 divide-y divide-white/[0.06]">
+          <div className="mt-8 divide-y divide-ink/[0.06]">
             {ARTICLES.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 0.07}>
+              <Reveal key={a.slug} delay={i * 0.07} ground>
                 <Link href={`/insights/${a.slug}`} className="group block py-6 transition-colors hover:opacity-80">
-                  <h3 className="font-serif text-[1.2rem] leading-snug text-ink">{a.title}</h3>
+                  <h3 className="font-serif text-display-4 text-ink">{a.title}</h3>
                   <p className="mt-2 font-sans text-[13px] leading-relaxed text-ink-3">{a.sub}</p>
                 </Link>
               </Reveal>

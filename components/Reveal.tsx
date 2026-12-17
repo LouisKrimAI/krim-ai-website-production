@@ -16,10 +16,21 @@ export default function Reveal({
   children,
   delay = 0,
   className = '',
+  ground = false,
 }: {
   children: React.ReactNode
   delay?: number
   className?: string
+  /**
+   * Quiet the living backdrop behind this block's copy (HOUSE-STYLE §15).
+   * Nothing is drawn on top of the words: the ring is faded in their shape by
+   * a drop-shadow field on the typographic children — never on this wrapper,
+   * which would create a Backdrop Root and silently disable `backdrop-filter`
+   * on any glass inside it. Use it on header blocks and bare runs of copy —
+   * never on a grid of cards, which hold themselves, and never inside a `well`
+   * Section, which is the same idea at section scale.
+   */
+  ground?: boolean
 }) {
   const reduce = useReducedMotion()
   return (
@@ -33,7 +44,7 @@ export default function Reveal({
       whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={reduce ? { duration: 0 } : { duration: 0.7, ease: EASE, delay }}
-      className={className}
+      className={ground ? `krim-ground ${className}` : className}
     >
       {children}
     </motion.div>

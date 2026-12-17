@@ -159,12 +159,12 @@ These "do" lines are pulled verbatim from the site. The "don't" versions illustr
 ### 6. The integration claim
 
 **DO (homepage, section 8):**
-"Fits the stack you already run. Sits on top of your core, LOS and LMS. No rip, no replace. 40+ connectors."
+"Run the whole operation on KrimOS, or run it on top of what you keep." *(This is the /architecture H2; the homepage H2 is "Works with the systems you already run." The earlier version of this line claimed core/LOS/LMS connectivity and "40+ connectors"; both were retracted 2026-12-16 — see PROOF.md.)*
 
 **DON'T:**
 "KrimOS seamlessly integrates with your existing technology ecosystem through our robust connector library, enabling quick deployment without disrupting your current workflows."
 
-*Why the don't fails: "seamlessly" is banned, "existing technology ecosystem" is corporate padding, "robust" is meaningless, the compression and rhythm of the original are lost*
+*Why the don't fails: "seamlessly" is banned, "existing technology ecosystem" is corporate padding, "robust" is meaningless — and the claim itself is retracted, not merely badly written: there is no "connector library" and no core / LOS / LMS connectivity (verified 2026-12-16), the compression and rhythm of the original are lost*
 
 ---
 

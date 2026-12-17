@@ -69,7 +69,7 @@ No competitors are named anywhere on the site. The site positions against a gap 
 
 **Gap: named systems, no technical detail.**
 
-krim-content.md lists representative systems ("works with, not endorsements") and notes event-driven architecture (webhooks + streaming) with batch/polling fallback for legacy. The integration section on the homepage is a marquee component — logos or names with no technical depth. The /trust page mentions OAuth 2.0, SAML, RBAC, customer-held keys as security primitives.
+krim-content.md lists representative systems ("works with, not endorsements") and notes event-driven architecture (webhooks + streaming) with batch/polling fallback for legacy. The integration section on the homepage is a marquee component — logos or names with no technical depth. The /trust page mentioned OAuth 2.0, SAML, RBAC and customer-held keys as security primitives. **Corrected 2026-12-16: SAML was removed — there is no SAML, SSO, OIDC or SCIM implementation in the platform at all. /trust now claims role-based access across 57 permission modules, quorum approval on privileged change, and per-tenant isolation enforced in the data model.**
 
 No public documentation covers: API specifications, data schemas, authentication flows, latency/throughput specs, or technical integration guides.
 

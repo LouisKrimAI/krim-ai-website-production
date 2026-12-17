@@ -1,10 +1,10 @@
 /**
  * /krimos/karta — Karta, the AI co-workers (a core KrimOS layer).
  *
- * Standard layer-page shape: hero → what they are → the co-workers by surface
- * (contact centre + back office) → Agent Studio → capabilities → impacts →
- * close. Grounded in the canonical eight (docs/krim-content.md), not the
- * deeper platform list. Agent Studio is a real, shipped feature (platform
+ * Shape: hero → what they are → the marketplace → Agent Studio → what holds
+ * them → close. The copy never counts the co-workers (memory:
+ * karta-agent-count-canon); the marketplace shows them instead.
+ * Agent Studio is a real, shipped feature (platform
  * docs: AGENT-STUDIO-MULTI-TENANCY, 4-Studio architecture): the no-code place
  * you build a co-worker — persona, voice, video avatar, flow, skills, limits.
  */
@@ -18,7 +18,7 @@ import { Section, Eyebrow, GlassCard, CTA } from '@/components/ui'
 export const metadata: Metadata = {
   title: 'Karta — the co-workers',
   description:
-    'Karta are the autonomous co-workers of KrimOS. They run the lending operation across the contact centre and the back office, in the customer’s own language, with every action cleared by the validation gate before it fires.',
+    'Karta are the autonomous co-workers of KrimOS. They run the lending operation with every action cleared by the validation gate before it fires.',
   alternates: { canonical: 'https://www.krim.ai/krimos/karta' },
   openGraph: {
     images: ['/opengraph-image'],
@@ -39,24 +39,6 @@ const breadcrumbLd = {
   ],
 }
 
-// what every co-worker can do — [title, body, highlighted word]
-const CAPABILITIES: [string, string, string][] = [
-  ['Take action', 'They complete the task itself: calls answered, documents produced, payments taken and reconciled.', 'action'],
-  ['Across channels', 'Voice, SMS, WhatsApp, email and chat, in one thread that remembers.', 'channels'],
-  ['In the customer’s language', 'They meet people in their own language.', 'language'],
-  ['Within the rules', 'Every action clears the validation gate before it fires.', 'rules'],
-  ['Hand off to a person', 'A warm transfer with full context, the moment it’s needed.', 'person'],
-  ['At any scale', 'Contact-centre scale, around the clock, without a queue.', 'scale'],
-]
-
-// the outcomes — qualitative, not promised numbers — [title, body, highlighted word]
-const IMPACTS: [string, string, string][] = [
-  ['Scale without the headcount', 'The book can grow without the cost line growing with it.', 'Scale'],
-  ['Faster, every time', 'Applications, queries and resolutions move at digital speed.', 'Faster'],
-  ['Consistent and compliant', 'The same standard on every contact, and on the record.', 'compliant'],
-  ['Better recovery', 'More right-party contact and more cures, always within the rules.', 'recovery'],
-]
-
 // what you set in Agent Studio — build and tune a co-worker, no code. Grounded
 // in the platform's Agent Studio (persona, voice + video avatar, flow, skills,
 // authority); generalised for a global audience (no vendor names).
@@ -69,19 +51,6 @@ const STUDIO: string[] = [
   'Set its authority: how far it can act on its own before it hands to a person.',
 ]
 
-// highlight one key word in a heading (the classy replacement for the accent dots)
-function hl(title: string, word: string) {
-  const i = title.indexOf(word)
-  if (i < 0) return title
-  return (
-    <>
-      {title.slice(0, i)}
-      <span className="text-mint">{word}</span>
-      {title.slice(i + word.length)}
-    </>
-  )
-}
-
 export default function KartaPage() {
   return (
     <>
@@ -90,16 +59,16 @@ export default function KartaPage() {
         {/* ---- Hero ---- */}
         <Section className="!pt-10">
           <div className="mx-auto max-w-[820px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow>The co-workers</Eyebrow>
               <h1 className="mt-4 font-serif text-display-hero text-ink">
-                A workforce for the <span className="text-grad-carved">whole loan</span>.
+                Hand over the hours your <span className="text-grad-carved">cost line</span> is made of.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[44ch] font-sans text-body-lg text-ink-2">
-                They run the lending operation end to end, in the{' '}
-                <span className="text-mint">customer&rsquo;s own language</span>.
+                Repeatable lending work, run end to end, with{' '}
+                <span className="text-mint">your policy checked at every step</span>.
               </p>
             </Reveal>
           </div>
@@ -108,7 +77,7 @@ export default function KartaPage() {
         {/* ---- What they are ---- */}
         <Section hairline>
           <div className="mx-auto max-w-[760px] text-center">
-            <Reveal>
+            <Reveal ground>
               <Eyebrow>What they are</Eyebrow>
               <h2 className="mt-4 font-serif text-display-1 text-ink">
                 Autonomous co-workers. <span className="text-mint">You set the limits.</span>
@@ -116,8 +85,10 @@ export default function KartaPage() {
               <p className="mx-auto mt-6 max-w-[62ch] font-sans text-body-lg text-ink-2">
                 Karta are the autonomous co-workers of KrimOS, composed from validated primitives and
                 configured in plain language, never coded by hand. You set how far each one runs on
-                its own, in one of four modes: autonomous, oversight, copilot or human-in-the-loop,
-                per workflow and per segment. A workflow shifts toward autonomy only as measured
+                its own: <span className="text-ink">Acts alone</span> inside the limits you set,{' '}
+                <span className="text-ink">Proposes</span> where a person approves, or{' '}
+                <span className="text-ink">Reserved</span> where the work stays with people — per
+                workflow and per segment. You can let a workflow move toward autonomy as its
                 outcomes earn it.
               </p>
             </Reveal>
@@ -127,7 +98,7 @@ export default function KartaPage() {
         {/* ---- The agent marketplace — the hiring floor: filterable specialist
                 profiles with persona avatars; ends on "Compose your own" ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <div className="mx-auto max-w-[760px] text-center">
               <Eyebrow>The agent marketplace</Eyebrow>
               <h2 className="mt-4 font-serif text-display-1 text-ink">
@@ -150,7 +121,7 @@ export default function KartaPage() {
         {/* ---- Agent Studio — build and tune your own co-workers, no code ---- */}
         <Section hairline id="agent-studio">
           <div className="grid items-center gap-12 md:grid-cols-[0.95fr_1.05fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow>Agent Studio</Eyebrow>
                 <h2 className="mt-4 max-w-[16ch] font-serif text-display-1 text-ink">
@@ -158,15 +129,15 @@ export default function KartaPage() {
                 </h2>
                 <p className="mt-6 max-w-[48ch] font-sans text-body-lg text-ink-2">
                   Your team builds and tunes every co-worker in{' '}
-                  <span className="text-mint">Agent Studio</span> — its persona, its voice, even a
-                  video avatar, its workflow and its limits. No engineering ticket, no release cycle.
+                  <span className="text-mint">Agent Studio</span>, with no engineering ticket and
+                  no release cycle.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.12}>
               <GlassCard className="p-8 md:p-9">
                 <span aria-hidden className="block h-[3px] w-12 rounded-full bg-mint/70" />
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+                <p className="mt-5 font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3">
                   In Agent Studio
                 </p>
                 <ul className="mt-6 space-y-5 border-t border-soft pt-6">
@@ -189,66 +160,51 @@ export default function KartaPage() {
           </div>
         </Section>
 
-        {/* ---- Capabilities ---- */}
+        {/* ---- What holds them ----
+                Replaces two grids that were cut: a generic capability list
+                ("Take action", "At any scale") a sceptic could not price, and an
+                impact grid that duplicated /lending and the homepage. Breadth of
+                workforce reads as risk to a CRO unless the control is stated
+                immediately after it. */}
         <Section hairline>
-          <Reveal>
-            <div className="mx-auto max-w-[640px] text-center">
-              <Eyebrow>Capabilities</Eyebrow>
-              <h2 className="mt-4 font-serif text-display-1 text-ink">Every co-worker takes real action.</h2>
-              <p className="mx-auto mt-6 font-sans text-body-lg text-ink-2">
-                The same core abilities, whichever co-worker you put to work.
+          <Reveal ground>
+            <div className="mx-auto max-w-[700px] text-center">
+              <Eyebrow tone="mint">What holds them</Eyebrow>
+              <h2 className="mt-4 font-serif text-display-1 text-ink">
+                Nothing commits until your policy says it may.
+              </h2>
+              <p className="mx-auto mt-6 max-w-[56ch] font-sans text-body-lg text-ink-2">
+                A co-worker proposes; the gate decides. Every premise checked, every authority
+                checked, and the action tested against the ways this kind of action goes wrong, all
+                before it commits, and{' '}
+                <span className="text-ink">a refusal is recorded as carefully as an execution</span>.
               </p>
             </div>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-3">
-            {CAPABILITIES.map(([title, line, hiWord], i) => (
-              <Reveal key={title} delay={(i % 3) * 0.06} className="h-full">
-                <div className="glass lume flex h-full flex-col rounded-lg p-7">
-                  <h3 className="font-serif text-[1.3rem] leading-tight text-ink">{hl(title, hiWord)}</h3>
-                  <p className="mt-2.5 font-sans text-body text-ink-2">{line}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* ---- Impacts ---- */}
-        <Section hairline>
-          <Reveal>
-            <div className="mx-auto max-w-[640px] text-center">
-              <Eyebrow>The impact</Eyebrow>
-              <h2 className="mt-4 font-serif text-display-1 text-ink">
-                What <span className="text-mint">changes</span> when they run it.
-              </h2>
+          <Reveal delay={0.1}>
+            <div className="mt-10 flex justify-center">
+              <CTA href="/krimos/kendra" variant="secondary">
+                See the engine and the gate
+              </CTA>
             </div>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:auto-rows-fr md:grid-cols-2">
-            {IMPACTS.map(([title, line, hiWord], i) => (
-              <Reveal key={title} delay={(i % 2) * 0.08} className="h-full">
-                <div className="glass lume flex h-full flex-col rounded-lg p-8">
-                  <h3 className="font-serif text-[1.5rem] leading-tight text-ink">{hl(title, hiWord)}</h3>
-                  <p className="mt-3 font-sans text-body-lg text-ink-2">{line}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </Section>
 
         {/* ---- Close ---- */}
         <Section hairline>
           <div className="mx-auto max-w-[720px] text-center">
-            <Reveal>
+            <Reveal ground>
               <h2 className="font-serif text-display-2 text-ink">
-                A workforce that <span className="text-grad">compounds</span>.
+                Give the work away. <span className="text-grad">Keep the authority.</span>
               </h2>
-              <p className="mx-auto mt-5 max-w-[50ch] font-sans text-body-lg text-ink-2">
-                Configured by you, governed by the runtime, and sharper with every interaction, so
-                the operation improves the more it runs.
+              <p className="mx-auto mt-5 max-w-[52ch] font-sans text-body-lg text-ink-2">
+                You set how far each one runs on its own, and you can see every move it made and
+                every one it was stopped from making.
               </p>
-              <div className="mt-8 flex justify-center">
-                <CTA href="/research/safe-agent-harness" variant="secondary">
-                  Explore the safe agent harness
-                </CTA>
+              {/* one CTA here: the harness link already sits two sections up,
+                  and LayerShell adds its own nav and close below. */}
+              <div className="mt-9 flex justify-center">
+                <CTA href="/contact">Book a demo</CTA>
               </div>
             </Reveal>
           </div>

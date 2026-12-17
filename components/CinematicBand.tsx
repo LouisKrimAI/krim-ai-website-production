@@ -5,7 +5,7 @@
  * reading as a pasted rectangle: object-cover at a controlled height, a slow
  * GPU push-in (krim-band-img, reduced-motion-safe), a palette wash to unify the
  * shot with the mint/cyan grammar, top/bottom/side feathers that melt it into
- * the #09090C canvas, and an optional centred caption over a legibility scrim.
+ * the page canvas, and an optional centred caption over a legibility scrim.
  *
  * Server component — the motion is pure CSS. Place it directly between Sections
  * (not inside one) so it runs full-bleed.
@@ -36,7 +36,7 @@ export default function CinematicBand({
   caption,
 }: Props) {
   const wash =
-    tint === 'mint' ? 'rgba(0,255,178,0.12)' : 'rgba(57,214,255,0.12)'
+    tint === 'mint' ? 'rgb(var(--c-mint) / 0.12)' : 'rgb(var(--c-cyan) / 0.12)'
   return (
     <div className="relative w-full overflow-hidden" role="img" aria-label={alt}>
       <div className={`relative ${heightClass}`}>
@@ -56,7 +56,7 @@ export default function CinematicBand({
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: `rgba(9,9,12,${eyebrow || caption ? 0.48 : 0.3})` }}
+          style={{ background: `rgb(var(--c-bg) / ${eyebrow || caption ? 0.48 : 0.3})` }}
         />
         {/* text scrim — only when there is a caption: darken the centre behind the
             words so the type always reads (the earlier vignette darkened the edges,
@@ -65,20 +65,20 @@ export default function CinematicBand({
           <div
             aria-hidden
             className="absolute inset-0"
-            style={{ background: 'radial-gradient(60% 66% at 50% 50%, rgba(9,9,12,0.68) 0%, rgba(9,9,12,0.22) 52%, rgba(9,9,12,0) 80%)' }}
+            style={{ background: 'radial-gradient(60% 66% at 50% 50%, rgb(var(--c-bg) / 0.68) 0%, rgb(var(--c-bg) / 0.22) 52%, rgb(var(--c-bg) / 0) 80%)' }}
           />
         )}
         {/* feather top + bottom into the canvas */}
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, #09090C 0%, rgba(9,9,12,0) 24%, rgba(9,9,12,0) 68%, #09090C 100%)' }}
+          style={{ background: 'linear-gradient(180deg, rgb(var(--c-bg)) 0%, rgb(var(--c-bg) / 0) 24%, rgb(var(--c-bg) / 0) 68%, rgb(var(--c-bg)) 100%)' }}
         />
         {/* feather the sides */}
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(90deg, #09090C 0%, rgba(9,9,12,0) 18%, rgba(9,9,12,0) 82%, #09090C 100%)' }}
+          style={{ background: 'linear-gradient(90deg, rgb(var(--c-bg)) 0%, rgb(var(--c-bg) / 0) 18%, rgb(var(--c-bg) / 0) 82%, rgb(var(--c-bg)) 100%)' }}
         />
         {(eyebrow || caption) && (
           <div className="absolute inset-0 flex items-center justify-center">

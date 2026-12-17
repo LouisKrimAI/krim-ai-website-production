@@ -4,7 +4,8 @@
  * /insights/audit-after-the-fact-is-a-confession: EU AI Act classifies AI used to
  * evaluate creditworthiness / produce credit scores as high-risk (Annex III 5(b);
  * Art. 6(2)); Art. 10 data governance; Art. 12 record-keeping/logging; Art. 14
- * meaningful human oversight; obligations SET to apply from 2 August 2026 — with the
+ * meaningful human oversight; Annex III obligations apply from 2 December 2027, deferred
+ * from 2 August 2026 by the Digital Omnibus on AI (verified Dec 2026) — with the
  * MANDATORY caveat, already gated on that article, that a pending proposal could
  * defer it. Treat the date as the current plan, not a certainty.
  * Claim floor: no deployments/customers/metrics; pre-execution validation is the
@@ -19,7 +20,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-eu-ai-act-high-risk-clock')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Credit scoring sits in the EU AI Act’s high-risk tier. Data governance, logging and human oversight obligations apply from 2 December 2027.",
+})
 
 export default function Page() {
   return (
@@ -39,6 +43,7 @@ export default function Page() {
       related={['audit-after-the-fact-is-a-confession', 'rbi-model-risk-management-2026-ai-lending']}
       sources={[
         { label: 'EU AI Act: Annex III (high-risk: creditworthiness)', href: 'https://artificialintelligenceact.eu/annex/3/' },
+        { label: 'Digital Omnibus on AI: Annex III obligations deferred to 2 December 2027', href: 'https://artificialintelligenceact.eu/implementation-timeline/' },
         { label: 'EU AI Act: Article 10 (data and data governance)', href: 'https://artificialintelligenceact.eu/article/10/' },
         { label: 'EU AI Act: Article 12 (record-keeping)', href: 'https://artificialintelligenceact.eu/article/12/' },
         { label: 'EU AI Act: Article 14 (human oversight)', href: 'https://artificialintelligenceact.eu/article/14/' },
@@ -61,14 +66,14 @@ export default function Page() {
           that this is one of the places where the machinery of the Act comes fully to bear.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          Those obligations are set to apply from <span className="text-gold">2 August 2026</span>.
-          One honest caveat before anyone builds a programme around that date: a pending proposal
-          could defer it. Treat the date as the current plan rather than a certainty. But treat the{' '}
-          <span className="text-ink">obligations</span> as certain, because the argument about them
-          is over. Only the calendar is in play.
+          Those obligations now apply from <span className="text-gold">2 December 2027</span>,
+          deferred from the original August 2026 date by the Digital Omnibus on AI. Treat the
+          calendar as settled and the{' '}
+          <span className="text-ink">obligations</span> as immovable, because the argument about
+          them was over before the date moved.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The articles that reach into the architecture
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -101,19 +106,19 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
-              The Act is not asking whether your model is good. It is asking whether a person could
+            <p className="font-serif text-article leading-snug text-ink">
+              The Act asks one question: whether a person could
               have stopped it in time.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Why the calendar matters less than the lead time
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
-          Here is why the deferral debate is a distraction. Suppose the date moves a year. Nothing
-          in that year changes the nature of what has to be built.
+          The deferral bought sixteen months. Nothing in those sixteen months changes the nature
+          of what has to be built.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           Documenting your data governance is a quarter of work. Standing up a genuine oversight
@@ -134,9 +139,8 @@ export default function Page() {
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           That is not the letter of any single one of these laws. It is the architecture that
-          answers all of them at once — and it is the reason the institutions treating 2 August as a
-          filing deadline will spend the next two years catching up with the ones who read it as a
-          specification.
+          answers all of them at once, and it is the reason the institutions treating the date as a
+          filing deadline will spend it catching up with the ones who read it as a specification.
         </p>
       </Reveal>
     </ArticleShell>

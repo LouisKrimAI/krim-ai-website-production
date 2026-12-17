@@ -12,7 +12,19 @@
 - **Match the homepage's craft exactly** — its glass (`glass lume` cards with the small accent bar; `GlassCard` callouts; real images framed in glass), its type scale, its restraint. `app/page.tsx` is the literal pattern to emulate, not just admire.
 
 ## 1 · Canvas & atmosphere
-- One deep dark ground, always: `#09090C` page / `#04060C` deepest. No light mode, no theme switch.
+- **Two canvases, one design (added 2026-10-01).** Dark is the primary ground:
+  `#09090C` page / `#04060C` deepest. Light is `#F2F5F9` page / `#FFFFFF` card, reached
+  by the header toggle. The light theme is **not** an inversion: it is built on
+  **contrast-ratio parity** — each ink tier is chosen to sit at the same ratio its dark
+  counterpart holds, so the hierarchy is identical in both. Accents deepen but keep their
+  grammar (mint `#0A6B4E`, cyan `#0E7295`, gold `#8A6718`); the dark accents are unusable
+  on paper (`#00FFB2` is 1.2:1 on white). The one exception is the **primary action**,
+  which keeps the brand fill `#00FFB2` in both themes — a filled button only needs its
+  label to clear its own fill — with a `#0A9B72` ring for the 3:1 boundary.
+  On light, **depth comes from a shadow ladder, never a glow**, and glass models itself
+  with an ink ramp rather than a white sheen. Graphics built from light emission are
+  framed as deliberate dark stages (`.krim-stage`). Full spec and the measured ratios:
+  `docs/LIGHT-THEME-PLAN.md` §§3–4; the token mechanics are in `app/globals.css`.
 - **The orb is the brand's living ground.** A faint, centred, slowly-drifting WaveOrb sits behind every page (`OrbBackdrop`, ~0.18–0.34 opacity). It is the *only* ambient graphic and must never compete with content. A radial well + soft vignette keep text legible over it.
 
 ## 2 · Colour grammar (load-bearing, never decorative)
@@ -95,7 +107,7 @@ These are hard rules added after repeated, avoidable misses. The agent is expect
 - **Highlight the load-bearing words in every section** with the colour grammar (mint = validated/proof/brand · cyan = thinking/proposed · bright `ink` = emphasis). A content section with *zero* inline highlights is almost always under-styled. Aim for a few tasteful, deliberate highlights per section — enough that the key points land at a glance. Never rainbow, never every other word.
 
 ### Naming — be straightforward
-- Pick one clear name for a thing and use it consistently across breadcrumb, page title, nav, hero and body (e.g. decide "Kira" vs "Krimkar & Kira" once). No drift, no ambiguity.
+- Pick one clear name for a thing and use it consistently across breadcrumb, page title, nav, hero and body (e.g. the customer seat is "Kira" everywhere — one name per thing, never two). No drift, no ambiguity.
 
 ### Mandatory self-QA before declaring anything done
 Render every changed view at desktop width (and check mobile) and confirm, fixing anything that fails **without waiting to be told**:
@@ -155,3 +167,222 @@ Added after copy shipped that the user rightly called "dumb / weird / try-hard":
 5. **True + concrete.** It states a real Krim fact with a concrete noun; no invented capability, no abstraction filler.
 6. **Strip the colour** highlight mentally — the sentence still reads clean and complete.
 7. **Boardroom test.** Would a CRO repeat this line to their board without wincing? If it sounds like a word game, rewrite it as a fact.
+
+---
+
+## 14 · Card sets — equal heights need equal line counts (added 2026-11-25)
+
+A grid of cards stretches every cell to the height of the tallest in its row. The
+cell doesn't know it's over-tall; it just leaves a pocket of dead space under the
+text. One long card quietly taxes every sibling, and the set reads ragged along
+the bottom even though nothing is misaligned.
+
+**The rule.** Any set of cells rendered at equal height must hold items of equal
+**line count**, at every breakpoint. The quantum is a line, not a character —
+check at the *narrowest* column the set ever renders in, because that is where a
+body flips from four lines to five.
+
+Write bodies to a character budget and state it in the component's docblock, the
+way `components/home-v2/ProofBand.tsx` does. A budget is checkable in review;
+"roughly the same length" is not.
+
+**Four things break this even when the bodies are equal:**
+- **A ringer cell.** One card carries a badge, a tag or an extra line the others
+  don't. Take it out of flow (`absolute`) rather than letting two cards pay for
+  it — see the "Default" badge in `components/trust/TrustBody.tsx`.
+- **A title that wraps differently.** Equal bodies under a 1-line and a 2-line
+  heading still rag. Either equalise the headings or floor them with a
+  `min-h` of their maximum line count, which holds at every width where tuning
+  characters does not.
+- **`mt-auto` footers.** These relocate the void to mid-card; they do not remove it.
+- **`flex-1` bodies.** The void becomes invisible to element measurement and
+  perfectly visible to the reader.
+
+**If the items genuinely can't be equalised, don't use an equal-height grid.**
+Two-column *rows* whose heights vary freely carry zero trapped space by
+construction — `/loan-products` is the reference.
+
+**768 is the breakpoint that bites,** not mobile. At 375 almost every grid
+collapses to one column and the defect disappears. A three-abreast grid at 768
+gives ~216px columns, which is 13–18 characters a line.
+
+**So: `md:grid-cols-3` is only for cards whose content is a short label.** A card
+with a paragraph in it goes `lg:grid-cols-3` — one column until 1024, three
+above it. A short-label set that correctly stays at `md:grid-cols-3` is
+`components/home-v2/LifecycleSection.tsx`.
+
+`components/home-v2/ObjectionsAndPillars.tsx` was listed here too until
+2026-12-16 and was the counter-example: its cells carried three sentences
+each, not a short label, so four abreast wrapped 8 of 12 lines at 1440 and
+11 of 12 at 1024. It is now one hairline-divided band over one two-column
+shell. The test is the CONTENT of a cell, never the number of cells.
+
+**Trimming card sets will not shorten a page.** Recoverable height is zero unless
+*every* cell in a row is short. "Trim and beautiful" and "too long" are separate
+levers: page length is item count and section count, not trapped space.
+
+**One token for in-card titles.** `text-display-4` is the size for a title inside
+a card, everywhere. It was being improvised as 1.2 / 1.25 / 1.3 / 1.35 / 1.4 /
+1.45 / 1.5 / 1.55 / 1.6rem across thirty call sites, which read as several
+different systems in one scroll; all of them are now the token. It carries its
+own `line-height`, so don't add `leading-tight` beside it. A `text-[Xrem]` on an
+`<h3>` inside a card is a bug. (The two exceptions are prose headings inside an
+article body, which are not card titles.)
+
+**Section headlines are `display-1`.** `/insights` was running its section
+headline at `display-2`, two registers below the identical slot on every peer
+page. `display-2` is for a card-level or close-panel headline, not a section.
+
+**One deliberate exception to protect:** `/krimos/kendra` "Many engines, one
+mind" is a 3×3 whose centre tile is branded and intentionally sparse. It measures
+as a defect and is not one.
+
+---
+
+## 15 · Copy on a living backdrop: quiet the backdrop, don't cover the words
+
+A living backdrop (the woven ring, the platform canvas, the research render)
+runs behind the copy on every route it covers. Where a run of copy stands
+straight on it — no `well`, no glass card — **the backdrop is quieted in the
+shape of the words.** Nothing is drawn on top of them: no panel, no plate, no
+edge.
+
+**Owner-chosen, 2026-12-01, after four rejected attempts:** *"fade the ring
+itself wherever copy sits. No panels anywhere — the backdrop steps back for the
+words,"* at a strength that *"clearly covers the backdrop behind the words, but
+with no detectable edge."*
+
+### Read this before changing anything here
+
+Four builds were rejected in a row, and the reason each one failed is not what
+it looks like. The framing "box vs halo" is wrong and produced three rounds of
+swinging between extremes. **The two axes that actually govern this are:**
+
+**1 · Continuous vs perforated.** A field only reads as a background once it
+*fuses* — the solid reach must exceed half the inter-letter gap **and** half the
+ink gap between lines. Below that the field is perforated, the eye integrates
+across the holes, and a strand visibly runs behind the word and out the other
+side. The rejected build measured **~10:1 contrast** at the glyphs while the
+owner correctly reported "there is no background." Contrast was never the
+failing metric.
+
+**2 · Locatable edge vs unlocatable falloff.** The rejected panel held a
+dead-flat plateau across ~1200px and then snapped back over ~4px — the eye
+finds that boundary instantly. The `well` extends **much further** and nobody
+has ever objected, because its falloff is spread over hundreds of px. **Extent
+is not the defect. A findable edge is.** So: never a border, radius, hairline
+or inset shadow in this treatment.
+
+### The mechanism
+
+**`filter: drop-shadow()`, never `text-shadow`.** `text-shadow` always re-blurs
+the *original glyph*, so N stops at radius r never produce a solid region wider
+than ~r/2 — stacking stops buys density, never reach. That is the trap the
+third build fell into. `drop-shadow` works on the element's *rendered alpha*, so
+each pass dilates the previous one and the opaque region genuinely grows.
+
+It settles three old problems for free: the filter never sees the element's box,
+so a `text-wrap: balance` heading with a 760px box and 550px lines yields a
+550px field; filter output is **ink** overflow, so it cannot create the
+horizontal scrollbar a negative inset did; and it paints *behind* clipped
+gradient text instead of over it, so `.text-grad` needs no exception.
+
+**The ramp is wide-and-opaque first, feather last.** The previous build had it
+backwards — a 3.7px solid core against 8–15px letter gaps, with its reach spent
+on a wide faint aureole that could never close them.
+
+**The em ratio is LARGER for smaller text, not smaller.** This reverses what
+this section said before. Fusion is governed by **line-height and tracking**,
+not font-size: loose-leading body copy (1.6) needs a proportionally wider field
+than tight display type (1.05), and uppercase mono labels at 0.14–0.18em
+tracking need the widest of all despite being the smallest type. Hence three
+variants, not one scaled rule.
+
+**Light needs more solid reach than dark.** The canvas composites `multiply`
+onto 0.91-luminance paper, so a strand can only darken and there is almost no
+headroom; dark has the whole range to fall into. Light therefore carries its own
+overrides. This asymmetry is why every earlier attempt looked defensible on dark
+and failed on light.
+
+**It goes on the typographic children, never on the `Reveal` wrapper.** Three
+reasons, all real: framer sets `transform`/`will-change` on that wrapper; a
+`filter` on an ancestor creates a **Backdrop Root** that silently disables
+`backdrop-filter` on any `.glass` inside it; and a wrapper filter would halo the
+CTA pill, which a `filter: none` on the child **cannot** undo — a descendant
+cannot escape an ancestor's filtered subtree. Putting it on the children also
+excludes CTAs structurally, since they are `<a>` and match no selector.
+
+**Tag-scope the label rule.** `filter` does not inherit, but an unscoped
+`.font-mono` matches the 29 inline mono spans in the codebase, stacking a second
+filter on a span inside an already-filtered paragraph — a visibly heavier halo
+mid-sentence. There is also an explicit `filter: none` guard on inline children.
+
+### The backdrop does most of the work
+
+Before touching the copy treatment, check the source. Two sitewide settings
+matter more than anything local:
+
+- **`WovenRingBackdrop` `opSettled`.** Light ran at **0.88 against dark's 0.51**
+  — nearly twice as hot on the theme with a tenth of the headroom. Now 0.72
+  (phone 0.68). This single change did more than any of the four copy
+  treatments, and it adds no edges anywhere.
+- **`.krim-ring-scrim` middle band.** It was tuned for nav and footer (0.55–0.62
+  at the ends) and dropped to 0.16/0.12 across 26–64% of viewport height —
+  exactly the band all the copy sits in. Now 0.22 light / 0.17 dark.
+
+### What must not take it
+
+- **Copy already held.** A `well` is the same idea at section scale; a glass card
+  brings its own ground. Never both — `#proof` and `#start` carried `well` *and*
+  `ground` and were double-washed.
+- **Display type in genuine negative space**, such as the homepage hero inside
+  the ring's open centre, and **grids of cards**, which hold themselves.
+
+### How to verify — and what not to trust
+
+**Do not gate on AA contrast at the glyph mask.** It reads ~10:1 on a state the
+owner rejected as having no background. Keep it as a floor, never as the target.
+
+**Ground continuity** is the metric that matches the perceptual problem: of the
+non-ink pixels inside the text's own line boxes (`Range.getClientRects()` on the
+*text nodes*, not the element box — the element box dilutes a balanced heading
+by ~38%), what fraction is clear of the backdrop? Two traps, both of which
+produced confidently wrong numbers here:
+- **It must be directional.** The ring composites `multiply` on light and
+  `lighter` on dark, and the ground is deliberately whiter/deeper than the page.
+  A symmetric "within ΔL of the page" band scores the intended clearing as a
+  failure — it reported 8–43% on a state that was fine.
+- **It is unreliable below ~20px.** Most pixels in a 13px text rect are
+  antialiased glyph edges; a strict ink mask counts them as ground and as dark,
+  so small type scores far worse than it looks. Use it to find outliers against
+  a known-good reference, not as an absolute floor.
+
+**Settle the scroll before reading any rect.** The site sets
+`html { scroll-behavior: smooth }`, so `scrollIntoView` is still animating when a
+naive probe calls `getBoundingClientRect`; the clip lands on empty backdrop and
+the run reports nonsense. Force `scroll-behavior: auto` and poll until two
+consecutive reads agree. **Treat any isolated extreme outlier as a measurement
+bug until proven otherwise** — real failures here are marginal, not catastrophic.
+
+Also sweep every route at 375/768/1440 for console errors **and horizontal
+overflow**, and check for nested filters and for any `.glass` whose
+`backdrop-filter` is disabled by a filtered ancestor.
+
+### Animating a filter to zero does not remove it (fixed 2026-12-02)
+
+`/research`'s strand cards animated `filter: 'blur(6px)' -> 'blur(0px)'`.
+**`blur(0px)` is still a filter**, so the wrapper stayed a Backdrop Root for the
+life of the page and every `.glass` inside it lost its `backdrop-filter`: the
+cards computed `backdrop-filter: blur(22px)` while rendering as flat panels.
+Verified by walking each card's ancestor chain for a non-`none` `filter`, which
+is the only reliable way to catch this — the property on the card itself looks
+correct.
+
+Animating to the keyword `'none'` is not a fix either: framer cannot interpolate
+to a keyword, and the element is a Backdrop Root for as long as the property is
+set at all. **Remove `filter` from the variants.** A slide and a fade carry an
+entrance perfectly well.
+
+The same rule applies anywhere a filter is used for an entrance. Before shipping
+one, check whether any `.glass` sits inside it.
+

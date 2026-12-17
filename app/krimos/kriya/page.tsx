@@ -1,5 +1,7 @@
 /**
- * /krimos/kriya — Kriya, the vocabulary (a core KrimOS layer).
+ * /krimos/kriya — Kriya, the action library (a core KrimOS layer).
+ * Named to match components/nav.ts and the deck; "vocabulary" stays in the
+ * body prose, where it explains rather than labels (2026-12-02).
  * Content-first, homepage glass, no devices (HOUSE-STYLE §7).
  * Shape: what it is (hero) → what a primitive is → the breadth →
  *        how they compose → the boundary → impact.
@@ -12,15 +14,15 @@ import Reveal from '@/components/Reveal'
 import { Section, Eyebrow, GlassCard } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'Kriya — the vocabulary',
+  title: 'Kriya — the action library',
   description:
-    'Kriya is the vocabulary of KrimOS: 500+ validated, credit-native primitives, atomic operations that ship with their own checks, metered in KWUs and logged by construction. A finite vocabulary, endless combinations.',
+    'Kriya is the vocabulary of KrimOS: 500+ validated, credit-native primitives that ship with their own checks, metered in KWUs and logged by construction.',
   alternates: { canonical: 'https://www.krim.ai/krimos/kriya' },
   openGraph: {
     images: ['/opengraph-image'],
-    title: 'Kriya — the vocabulary',
+    title: 'Kriya — the action library',
     description:
-      'Kriya is the vocabulary of KrimOS: 500+ validated, credit-native primitives, atomic operations that ship with their own checks, metered in KWUs and logged by construction. A finite vocabulary, endless combinations.',
+      'Kriya is the vocabulary of KrimOS: 500+ validated, credit-native primitives that ship with their own checks, metered in KWUs and logged by construction.',
     url: 'https://www.krim.ai/krimos/kriya',
   },
 }
@@ -73,13 +75,13 @@ export default function KriyaPage() {
         {/* ---- Hero: what it is ---- */}
         <Section className="!pt-10">
           <div className="mx-auto max-w-[820px] text-center">
-            <Reveal>
-              <Eyebrow>The vocabulary</Eyebrow>
+            <Reveal ground>
+              <Eyebrow>The action library</Eyebrow>
               <h1 className="mt-4 font-serif text-display-hero text-ink">
                 The actions of lending, with the <span className="text-grad-carved">rules built in</span>.
               </h1>
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} ground>
               <p className="mx-auto mt-7 max-w-[44ch] font-sans text-body-lg text-ink-2">
                 A finite set of validated actions, and{' '}
                 <span className="text-mint">endless ways to combine them</span>.
@@ -90,7 +92,7 @@ export default function KriyaPage() {
 
         {/* ---- What a primitive is ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>What Kriya is</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
               The smallest action that already knows the rules.
@@ -101,13 +103,13 @@ export default function KriyaPage() {
               and carries its own safety inside it, so everything built from them inherits it.
             </p>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {PROPERTIES.map((p, i) => (
               <Reveal key={p.title} delay={(i % 3) * 0.08}>
                 <div className="glass lume h-full p-7">
                   <span aria-hidden className="block h-[3px] w-12 rounded-full bg-mint/70" />
-                  <h3 className="mt-6 font-serif text-[1.4rem] leading-tight text-ink">{p.title}</h3>
-                  <p className="mt-3 font-sans text-body text-ink-2">{p.body}</p>
+                  <h3 className="mt-6 font-serif text-display-4 text-ink">{p.title}</h3>
+                  <p className="mt-3 max-w-[68ch] font-sans text-body text-ink-2">{p.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -116,7 +118,7 @@ export default function KriyaPage() {
 
         {/* ---- The breadth ---- */}
         <Section hairline>
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>The library</Eyebrow>
             <h2 className="mt-4 max-w-[24ch] font-serif text-display-1 text-ink">
               Bureau pulls, payments, notices, calls. The real work, ready to run.
@@ -132,7 +134,7 @@ export default function KriyaPage() {
               <Reveal key={c.name} delay={(i % 3) * 0.07}>
                 <div className="glass lume h-full p-6">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-serif text-[1.3rem] leading-tight text-ink">{c.name}</h3>
+                    <h3 className="font-serif text-display-4 text-ink">{c.name}</h3>
                     <span className="shrink-0 font-mono text-[15px] tabular-nums text-mint/85">{c.count}</span>
                   </div>
                   <p className="mt-3 font-sans text-[14px] leading-relaxed text-ink-2">{c.body}</p>
@@ -140,8 +142,8 @@ export default function KriyaPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.1}>
-            <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">
+          <Reveal delay={0.1} ground>
+            <p className="mt-7 font-mono text-label-micro uppercase tracking-[0.18em] text-ink-3">
               A representative ten of the twenty-plus domains · counts approximate
             </p>
           </Reveal>
@@ -150,7 +152,7 @@ export default function KriyaPage() {
         {/* ---- How they compose ---- */}
         <Section hairline>
           <div className="grid items-center gap-12 md:grid-cols-[1fr_1fr]">
-            <Reveal>
+            <Reveal ground>
               <div>
                 <Eyebrow>How they compose</Eyebrow>
                 <h2 className="mt-4 max-w-[20ch] font-serif text-display-1 text-ink">

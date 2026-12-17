@@ -45,7 +45,7 @@ match `flywheel-clear.png`. Save as `harness-clear.png` in `public/images/krimos
   ring of light turning through validate → act → record → learn, cyan warming to
   mint as the cycle compounds. The aesthetic anchor; match it.
 - `public/images/krimos/layers-clear.png` — the stacked KrimOS layers cutout.
-- `public/images/krimos/control-room.png` — the Kupa command surface.
+- `public/images/krimos/control-room.png` — the Kula command surface.
 
 ---
 
@@ -103,3 +103,35 @@ optimised → webp + LQIP blur + wired into `lib/image-manifest.ts` and `_posts.
 ## Fallback
 Any file in `public/images/cinematic/` is a safe placeholder; the article ships either way and the
 hero swaps in later with zero code churn.
+
+---
+
+## Outstanding — bespoke heroes for the September 2026 articles
+
+Five articles shipped 1 Sep 2026 for the LinkedIn 20-day series. Two got their own
+unused art; **three currently share a hero with an older piece** and want a bespoke
+image so the /insights grid doesn't show visual twins.
+
+| Article | Hero now | Shared with | Needed |
+|---|---|---|---|
+| five-questions-for-your-automation-vendor | harness-command.webp | — | ✅ own art |
+| meaningful-human-oversight | harness-control-room.webp | — | ✅ own art |
+| anatomy-of-a-validated-action | harness-gate.webp | rbi-model-risk-management | ☐ bespoke |
+| the-autonomy-dial | held-action.webp | your-compliance-team-is-right | ☐ bespoke |
+| lending-ai-compounds | insight-wave.webp | the-cost-of-being-wrong | ☐ bespoke |
+
+Prompts, in the established house look (deep near-black canvas, mint/cyan/gold accent
+system, volumetric light, no text, no literal UI):
+
+- **anatomy-of-a-validated-action** — a single thread of light entering a narrow
+  aperture and emerging changed; the aperture is the subject, the thread is incidental.
+  Portrait, mint-into-cyan, deep shadow either side. The feeling is *one action, checked.*
+- **the-autonomy-dial** — a continuous luminous arc with a travelling point of light
+  somewhere along it, the arc brighter behind the point than ahead of it. Not a switch,
+  not a gauge face, no numerals. Mint core, gold at the far end.
+- **lending-ai-compounds** — concentric rings of light accruing outward from a small
+  bright centre, each ring fainter but wider, over dark water. Cyan into deep teal. The
+  feeling is *small start, widening consequence.*
+
+Run `npm run images:optimize` after adding sources, and add each to the MANIFEST in
+`scripts/optimize_images.py` so dimensions + LQIP are recorded.

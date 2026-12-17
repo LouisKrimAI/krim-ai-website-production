@@ -10,8 +10,8 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 
-const MINT = '#00FFB2'
-const CYAN = '#39D6FF'
+const MINT = 'var(--mint-rgb)'
+const CYAN = 'var(--cyan-rgb)'
 
 const STRANDS = [
   {
@@ -35,7 +35,7 @@ const STRANDS = [
   {
     n: '03',
     title: 'Proof before action',
-    body: 'Treating pre-execution validation as its own discipline: proving an action against law, policy, consent and context before it can fire — not explaining it after.',
+    body: 'Treating pre-execution validation as its own discipline: proving an action against law, policy, consent and context while it can still be stopped.',
     href: '/krimos/kendra',
     label: 'In the runtime',
     sub: 'Kendra',
@@ -52,14 +52,21 @@ const STRANDS = [
   },
 ]
 
+// NO `filter` IN THESE VARIANTS. `filter: blur(0px)` is still a filter, so the
+// wrapper stays a Backdrop Root permanently and every `.glass` inside it loses
+// its `backdrop-filter` — the strand cards computed `blur(22px)` while
+// rendering as flat panels, verified by walking the ancestor chain. Animating
+// to `'none'` does not help either: framer cannot interpolate to a keyword, and
+// the element is a Backdrop Root for as long as the property is set at all.
+// The x-slide and the fade carry the entrance on their own.
 const CARD_VARIANTS = {
   left: {
-    hidden: { opacity: 0, x: -72, filter: 'blur(6px)' },
-    visible: { opacity: 1, x: 0, filter: 'blur(0px)' },
+    hidden: { opacity: 0, x: -72 },
+    visible: { opacity: 1, x: 0 },
   },
   right: {
-    hidden: { opacity: 0, x: 72, filter: 'blur(6px)' },
-    visible: { opacity: 1, x: 0, filter: 'blur(0px)' },
+    hidden: { opacity: 0, x: 72 },
+    visible: { opacity: 1, x: 0 },
   },
 }
 
@@ -77,7 +84,7 @@ function StrandCard({ strand, side }: { strand: typeof STRANDS[0]; side: 'left' 
     >
       <Link href={strand.href} className="group block h-full">
         <div
-          className="glass lume relative h-full overflow-hidden rounded-2xl p-8 transition-all duration-500 group-hover:-translate-y-0.5 md:p-10"
+          className="glass lume relative h-full overflow-hidden rounded-lg p-8 transition-all duration-500 group-hover:-translate-y-0.5 md:p-10"
           style={{
             boxShadow: 'none',
           }}
@@ -88,7 +95,7 @@ function StrandCard({ strand, side }: { strand: typeof STRANDS[0]; side: 'left' 
             className="pointer-events-none absolute select-none font-serif leading-none"
             style={{
               fontSize: 'clamp(7rem, 14vw, 10rem)',
-              color: 'rgba(255,255,255,0.025)',
+              color: 'rgb(var(--c-text) / 0.04)',
               right: '1.25rem',
               top: '-0.75rem',
               lineHeight: 1,
@@ -101,7 +108,7 @@ function StrandCard({ strand, side }: { strand: typeof STRANDS[0]; side: 'left' 
           <div
             aria-hidden
             className="h-[3px] w-14 rounded-full"
-            style={{ background: `linear-gradient(to right, ${color}, ${color}50)` }}
+            style={{ background: `linear-gradient(to right, rgb(${color}), rgba(${color},0.31))` }}
           />
 
           {/* Title */}
@@ -121,13 +128,13 @@ function StrandCard({ strand, side }: { strand: typeof STRANDS[0]; side: 'left' 
           <div className="mt-8 flex items-center gap-2">
             <div>
               <span
-                className="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-60"
+                className="block font-mono text-label-micro uppercase tracking-[0.18em] opacity-60"
                 style={{ color }}
               >
                 {strand.label}
               </span>
               <span
-                className="mt-0.5 block font-sans text-[14.5px] underline-offset-4 group-hover:underline"
+                className="mt-0.5 block font-sans text-body-sm underline-offset-4 group-hover:underline"
                 style={{ color }}
               >
                 {strand.sub}
@@ -158,8 +165,8 @@ function SpineNode({ tint, n, cardOnLeft }: { tint: 'mint' | 'cyan'; n: string; 
           height: '1px',
           width: '100%',
           background: cardOnLeft
-            ? `linear-gradient(to left, transparent, ${color}60)`
-            : `linear-gradient(to right, transparent, ${color}60)`,
+            ? `linear-gradient(to left, transparent, rgba(${color},0.38))`
+            : `linear-gradient(to right, transparent, rgba(${color},0.38))`,
           originX: cardOnLeft ? 1 : 0,
         }}
         initial={{ scaleX: 0 }}
@@ -183,13 +190,13 @@ function SpineNode({ tint, n, cardOnLeft }: { tint: 'mint' | 'cyan'; n: string; 
         >
           <div
             className="absolute inset-0 rounded-full"
-            style={{ border: `1px solid ${color}`, opacity: 0.22 }}
+            style={{ border: `1px solid rgb(${color})`, opacity: 0.22 }}
           />
           <div
             className="absolute rounded-full"
             style={{
               width: '20px', height: '20px',
-              border: `1px solid ${color}`,
+              border: `1px solid rgb(${color})`,
               opacity: 0.12,
             }}
           />
@@ -198,15 +205,15 @@ function SpineNode({ tint, n, cardOnLeft }: { tint: 'mint' | 'cyan'; n: string; 
             className="relative h-2.5 w-2.5 rounded-full"
             style={{
               background: color,
-              boxShadow: `0 0 8px ${color}, 0 0 18px ${color}80`,
+              boxShadow: `0 0 8px rgb(${color}), 0 0 18px rgba(${color},0.5)`,
             }}
           />
         </div>
 
         {/* Number below */}
         <span
-          className="font-mono text-[9px] uppercase tracking-[0.22em]"
-          style={{ color: `${color}70` }}
+          className="font-mono text-label-micro uppercase tracking-[0.22em]"
+          style={{ color: `rgba(${color},0.44)` }}
         >
           {n}
         </span>
@@ -217,14 +224,18 @@ function SpineNode({ tint, n, cardOnLeft }: { tint: 'mint' | 'cyan'; n: string; 
 
 export default function ResearchSpine() {
   return (
-    <div className="relative">
+    /* overflow-x clipped: the strand cards enter from x: ±72, and a transform
+       still contributes to scroll width, so before the reveal fires the page
+       gained a horizontal scrollbar at 375 and 768. `clip` (not `hidden`) so
+       nothing becomes a scroll container and sticky children keep working. */
+    <div className="relative overflow-x-clip">
       {/* Full-height spine line (desktop only) */}
       <div
         aria-hidden
         className="absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 md:block"
         style={{
           background:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,255,178,0.18) 20%, rgba(57,214,255,0.18) 80%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 0%, rgb(var(--c-mint) / 0.18) 20%, rgb(var(--c-cyan) / 0.18) 80%, transparent 100%)',
         }}
       />
 

@@ -75,7 +75,7 @@ export default function ResearchBackdrop() {
           if (el && el.complete && el.naturalWidth > 0) setBgLoaded(true)
         }}
         onLoad={() => setBgLoaded(true)}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="krim-art-plate absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: '50% 74%', opacity: 0.42 }}
       />
 
@@ -87,6 +87,7 @@ export default function ResearchBackdrop() {
           (centring vs scale) never collide. */}
       <div className="absolute left-1/2 top-[calc(51%_-_1cm)] -translate-x-1/2 -translate-y-1/2">
         <motion.div
+          className="krim-orb-blend"
           style={{ mixBlendMode: 'screen' }}
           // initial must not branch on `reduce` (SSR false vs RM-client true = React #418)
           initial={{ opacity: 0, scale: 0.18 }}
@@ -98,12 +99,15 @@ export default function ResearchBackdrop() {
       </div>
 
       {/* scrim — keeps the nav, hero copy and footer legible over the render
-          while leaving the scene readable through the middle */}
+          while leaving the scene readable through the middle. The mid-band stays
+          deliberately light: copy that sits on this backdrop carries its own
+          <GroundScrim />, so the scene does not have to be flattened to make the
+          words readable. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(9,9,12,0.6) 0%, rgba(9,9,12,0.28) 24%, rgba(9,9,12,0.28) 60%, rgba(9,9,12,0.72) 100%)',
+            'linear-gradient(180deg, rgb(var(--c-bg) / 0.6) 0%, rgb(var(--c-bg) / 0.28) 24%, rgb(var(--c-bg) / 0.28) 60%, rgb(var(--c-bg) / 0.72) 100%)',
         }}
       />
 
@@ -112,7 +116,7 @@ export default function ResearchBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 82% at 50% 44%, rgba(9,9,12,0) 48%, rgba(9,9,12,0.34) 100%)',
+            'radial-gradient(120% 82% at 50% 44%, rgb(var(--c-bg) / 0) 48%, rgb(var(--c-bg) / 0.34) 100%)',
         }}
       />
     </div>

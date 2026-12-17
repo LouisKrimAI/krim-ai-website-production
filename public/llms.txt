@@ -1,14 +1,20 @@
 # Krim
 
-> KrimOS is the agent operating system for safe lending operations: AI co-workers whose every action is validated before it executes (Krim-Nyāya, pre-execution validation) and that learn from every recorded outcome (Krim-Learn), all inside the institution's own perimeter. Krim is building toward the full lending stack, including a safe, validated AI underwriter, through Kovida — the world lending model. Tagline: "The AI your regulator can read."
+> KrimOS is the operating system for lending: AI co-workers whose every action is validated before it executes (Krim-Nyāya, pre-execution validation) and that learn from every recorded outcome (Krim-Learn), all inside the institution's own perimeter. Krim is building toward the full lending stack, including a safe, validated AI underwriter, through Kovida — the world lending model. Tagline: "The AI your regulator can read."
 
 ## Platform (KrimOS)
-- [KrimOS](https://www.krim.ai/krimos): the agent operating system for safe lending operations — one stack, from the world lending model at the foundation to the apps your teams and customers use.
+- [KrimOS](https://www.krim.ai/krimos): the operating system for lending — one stack, from the world lending model at the foundation to the apps your teams and customers use.
 - [Kendra](https://www.krim.ai/krimos/kendra): the engine and the validation gate — Krim-Nyāya clears every action before it fires; Krim-Learn learns from every outcome.
 - [Kriya](https://www.krim.ai/krimos/kriya): the vocabulary — 500+ validated, credit-native action primitives across 20+ domains.
 - [Karta](https://www.krim.ai/krimos/karta): the AI co-workers, composed from validated primitives.
-- [Kupa & Kula](https://www.krim.ai/krimos/kupa): the command center for your teams — direct the work in plain language; supervise, configure and audit it from one pane.
-- [Krimkar & Kira](https://www.krim.ai/krimkar): the app your customers hold, and the AI advisor inside it — one relationship across every channel.
+- [Kula & Kupa Desk](https://www.krim.ai/krimos/kula): the twin your staff talk to, inside the workspace they work from — direct the work in plain language; supervise, configure and audit it from one screen.
+- [Kira](https://www.krim.ai/kira): the AI advisor your customers talk to — one relationship, across every channel.
+- [Karika](https://www.krim.ai/architecture#intelligence-and-telecom): the inference engine — one engine serving conversational, operations, creative and browser workloads, on swappable open-weight models, inside the institution’s perimeter.
+- [Kevat](https://www.krim.ai/architecture#intelligence-and-telecom): the voice layer — it places and takes the calls, and bridges staff and customers on one line.
+
+## Surfaces
+The borrower app (K-Cash), the browser workspace your staff run the floor from (Kupa Desk) and the field app the officer carries (K-Mile) all ship in the lender’s own brand — a borrower never sees a Krim name.
+- [Solutions](https://www.krim.ai/solutions): every surface a buyer can be shown on a screen, and what enforces the rule behind each one.
 
 ## Research
 - [Epistemic AI](https://www.krim.ai/epistemic-ai): the category Krim defines — AI whose every action is validated before it fires and whose reasoning an auditor can read end to end. Built on Navya-Nyāya formal logic.
@@ -18,10 +24,13 @@
 
 ## Lending
 - [Lending](https://www.krim.ai/lending): the flagship domain — the whole loan lifecycle on one validated runtime.
-- [Loan Products](https://www.krim.ai/loan-products): the catalogue — the same validated engine tuned to every product, from unsecured personal loans to mortgages, gold loans and microfinance.
-- [Solutions](https://www.krim.ai/solutions): the tangible surfaces — the Krimkar app with Kira inside it, video KYC, and Vox-In/Vox-Out voice.
+- [Lenders](https://www.krim.ai/lenders): the institution types — banks and credit unions, NBFCs and other non-bank lenders, digital-first lenders, vehicle and dealer finance, mortgage and home finance, and microfinance lenders. Each runs the same lifecycle under a different pressure, and KrimOS is one runtime under all of them.
+- [Loan Products](https://www.krim.ai/loan-products): the catalogue — one engine under every product, from unsecured personal loans to mortgages, gold loans and microfinance, with nothing executing until it clears the validation gate.
+- [Solutions](https://www.krim.ai/solutions): the surfaces a buyer can be shown on a screen — the borrower app (web, iOS and Android), the Kira advisor inside it, video KYC, inbound and outbound voice, and Kupa Desk, the workspace your staff work from; plus the studios where your own team authors the rules, supply-chain finance, and role-based access with an audit log.
 
 ## Writing
+- [Will your AI audit trail survive 2035?](https://www.krim.ai/insights/rbi-q-safe-model-risk-ai-agents-post-quantum): RBI's Q-SAFE report read against the long life of lending records — post-quantum readiness is not only about keeping information secret, but about keeping evidence authentic over time.
+- [Who gave the AI permission?](https://www.krim.ai/insights/who-gave-the-ai-permission): RBI's responsible AI guidance points at operational authority, not model accuracy — which actions an agent may take, under what conditions, and how a lender evidences that those conditions held.
 - [The EU AI Act's High-Risk Clock](https://www.krim.ai/insights/the-eu-ai-act-high-risk-clock): credit scoring is high-risk under the EU AI Act; Articles 10, 12 and 14 read as engineering requirements.
 - [Your Compliance Team Is Right to Say No](https://www.krim.ai/insights/your-compliance-team-is-right): the question that kills AI pilots is the right question — how do we know the action was allowed?
 - [Collections Is a Sequence Problem](https://www.krim.ai/insights/collections-is-a-sequence-problem): cure comes from a sequence of contacts; the unit of liability is the individual touch.
@@ -41,6 +50,17 @@
 - [Trust](https://www.krim.ai/trust): the safety, sovereignty and audit posture.
 - [Services](https://www.krim.ai/services): deep-dive, proof on your own data, then production — proof before you commit, at every stage.
 - [Company](https://www.krim.ai/company) · [Contact](https://www.krim.ai/contact)
+
+## Integrations
+
+- Direct, inside the credit workflow: credit bureaus, account aggregators, DigiLocker and KYC,
+  payments and NACH, e-sign, and CRM.
+- A lender's own bureau, PAN and Aadhaar credentials are configured per organisation and go live
+  only after a second person approves that exact configuration.
+- Bulk borrower, repayment, contact and prospect files arrive by secure SFTP, typed on the way in.
+- Bring your own accounts: a lender's own CRM (Salesforce, HubSpot, Zendesk), SMS, WhatsApp and
+  collections payment gateway are resolved per organisation, with credentials encrypted at rest.
+  An incomplete credential set fails closed rather than pushing borrower data to a partial endpoint.
 
 ## Notes
 - Krim does not publish customer names or deployment metrics. Impact ranges are modelled, measured against each institution's own baseline.

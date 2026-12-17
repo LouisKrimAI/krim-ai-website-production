@@ -11,7 +11,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('sovereignty-is-not-optional')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Regulated AI has to run inside the institution’s own perimeter. Shipping customer data to a third-party model fails on the rules and on the risk.",
+})
 
 export default function Page() {
   return (
@@ -40,7 +43,7 @@ export default function Page() {
           to be negotiated. It is the first thing that fails the review.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The rules draw a perimeter
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -55,7 +58,7 @@ export default function Page() {
           jurisdiction the data was supposed to stay in.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The risk math agrees
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -74,14 +77,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               Don’t send the data to the model. Bring the model to the data, and keep both
               inside the institution’s walls.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Why the constraint is also the capability
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">

@@ -16,7 +16,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-world-model-moment')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "AI’s frontier is moving from predicting the next word to the next state of a world. A lending operation is a world too. Where is its record?",
+})
 
 export default function Page() {
   return (
@@ -48,7 +51,7 @@ export default function Page() {
     >
       <Reveal>
         <p className="font-sans text-body-lg text-ink-2">
-          On 29 June, the Beijing Academy of Artificial Intelligence released{' '}
+          On 29 June 2026, the Beijing Academy of Artificial Intelligence released{' '}
           <span className="text-ink">Orca</span>, a research system with an unusually
           philosophical title: <span className="text-ink">The World is in Your Mind</span>. Behind
           the title sits a serious engineering claim. Orca is a{' '}
@@ -57,7 +60,7 @@ export default function Page() {
           representation of a world&rsquo;s state, and learns how that state changes. The authors
           are direct about the ambition. Intelligence, they argue, is not
           next-token, next-frame or next-action prediction alone; it is the ability to model world
-          states — to <span className="text-ink">understand, predict, and act upon the
+states: to <span className="text-ink">understand, predict, and act upon the
           world</span>.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
@@ -71,7 +74,7 @@ export default function Page() {
           <span className="text-cyan">in imagination</span>, before taking it in reality.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           How a world gets learned
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -91,11 +94,11 @@ export default function Page() {
           toward modelling the state of the world beneath its surfaces.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The worlds without footage
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
-          Here is the question that matters for banking. Some of the most consequential worlds AI
+          Some of the most consequential worlds AI
           will ever act in are not physical at all. A lending operation is a world in exactly the
           technical sense: it has <span className="text-ink">states</span> (a borrower, a
           portfolio, a macro backdrop), <span className="text-ink">actions</span> (approve at this
@@ -117,22 +120,22 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               A lending operation is a world: it has states, actions and consequences. What it
               doesn&rsquo;t have is footage.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The record comes first
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
           The order is everything, and it is why you cannot get to an institutional world model
           by pointing a bigger network at a bank&rsquo;s data warehouse.
           The footage has to be <span className="text-ink">produced</span>, and producing it takes
-          one runtime running the whole lifecycle — origination through servicing, collections,
-          disputes — writing every action to <span className="text-ink">one ledger</span> with the
+          one runtime running the whole lifecycle, origination through servicing, collections and
+          disputes, writing every action to <span className="text-ink">one ledger</span> with the
           choice set it was selected from, the reasoning, and the outcome. And because the world in
           question is a regulated lender, that record has to be produced under discipline: every
           action <span className="text-mint">validated before it executes</span>, so the runtime
@@ -142,14 +145,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               The model of how your lending operation behaves can only be built on a record of how
               it behaved. We&rsquo;re building the record.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Kovida: a world model with a jurisdiction
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -172,9 +175,9 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               We don&rsquo;t claim to know what the applicant you declined would have done. We
-              claim the only architecture that could ever responsibly find out.
+              claim the architecture that could responsibly find out.
             </p>
           </GlassCard>
         </Reveal>

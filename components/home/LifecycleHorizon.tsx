@@ -33,41 +33,41 @@ export default function LifecycleHorizon() {
             className="absolute -inset-x-10 -inset-y-8"
             style={{
               background:
-                'radial-gradient(64% 66% at 50% 52%, rgba(4,6,12,0.84) 0%, rgba(4,6,12,0.56) 52%, rgba(4,6,12,0.2) 74%, transparent 90%)',
+                'radial-gradient(64% 66% at 50% 52%, rgb(var(--pane-rgb) / 0.84) 0%, rgb(var(--pane-rgb) / 0.56) 52%, rgb(var(--pane-rgb) / 0.2) 74%, transparent 90%)',
             }}
           />
 
           <svg aria-hidden viewBox="0 30 1040 300" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <linearGradient id="lc-current" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#39D6FF" />
-                <stop offset="1" stopColor="#00FFB2" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-cyan))' }} />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-mint))' }} />
               </linearGradient>
               <linearGradient id="lc-current-glow" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#39D6FF" stopOpacity="0.16" />
-                <stop offset="0.55" stopColor="#12E9CE" stopOpacity="0.42" />
-                <stop offset="1" stopColor="#00FFB2" stopOpacity="0.8" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-cyan))' }} stopOpacity="0.16" />
+                <stop offset="0.55" style={{ stopColor: 'var(--grad-mid)' }} stopOpacity="0.42" />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.8" />
               </linearGradient>
               <radialGradient id="lc-dawn-glow">
-                <stop offset="0" stopColor="#00FFB2" stopOpacity="0.55" />
-                <stop offset="0.35" stopColor="#00FFB2" stopOpacity="0.22" />
-                <stop offset="1" stopColor="#00FFB2" stopOpacity="0" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.55" />
+                <stop offset="0.35" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.22" />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0" />
               </radialGradient>
               <radialGradient id="lc-sun">
-                <stop offset="0" stopColor="#FFE9B0" stopOpacity="0.82" />
-                <stop offset="0.18" stopColor="#00FFB2" stopOpacity="0.9" />
-                <stop offset="0.6" stopColor="#00FFB2" stopOpacity="0.24" />
-                <stop offset="1" stopColor="#00FFB2" stopOpacity="0" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-gold))' }} stopOpacity="0.82" />
+                <stop offset="0.18" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.9" />
+                <stop offset="0.6" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.24" />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0" />
               </radialGradient>
               <radialGradient id="lc-west-glow">
-                <stop offset="0" stopColor="#39D6FF" stopOpacity="0.3" />
-                <stop offset="0.4" stopColor="#39D6FF" stopOpacity="0.1" />
-                <stop offset="1" stopColor="#39D6FF" stopOpacity="0" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-cyan))' }} stopOpacity="0.3" />
+                <stop offset="0.4" style={{ stopColor: 'rgb(var(--c-cyan))' }} stopOpacity="0.1" />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-cyan))' }} stopOpacity="0" />
               </radialGradient>
               <linearGradient id="lc-haze" x1="0" y1="0" x2="1040" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#39D6FF" stopOpacity="0.05" />
-                <stop offset="0.6" stopColor="#12E9CE" stopOpacity="0.07" />
-                <stop offset="1" stopColor="#00FFB2" stopOpacity="0.1" />
+                <stop offset="0" style={{ stopColor: 'rgb(var(--c-cyan))' }} stopOpacity="0.05" />
+                <stop offset="0.6" style={{ stopColor: 'var(--grad-mid)' }} stopOpacity="0.07" />
+                <stop offset="1" style={{ stopColor: 'rgb(var(--c-mint))' }} stopOpacity="0.1" />
               </linearGradient>
               <filter id="lc-soft">
                 <feGaussianBlur stdDeviation="6" />
@@ -76,24 +76,24 @@ export default function LifecycleHorizon() {
 
             {/* the dawn at Closure */}
             <g>
-              <ellipse className="dawn-bloom" cx="980" cy="204" rx="150" ry="168" fill="url(#lc-dawn-glow)" style={{ mixBlendMode: 'screen' }} />
-              <ellipse className="dawn-band" cx="966" cy="230" rx="238" ry="9" fill="url(#lc-dawn-glow)" opacity="0.85" style={{ mixBlendMode: 'screen', filter: 'blur(6px)' }} />
-              <circle className="dawn-core" cx="980" cy="230" r="30" fill="url(#lc-sun)" style={{ mixBlendMode: 'screen' }} />
+              <ellipse className="dawn-bloom lc-blend" cx="980" cy="204" rx="150" ry="168" fill="url(#lc-dawn-glow)"  style={{ mixBlendMode: 'screen' }} />
+              <ellipse className="dawn-band lc-blend" cx="966" cy="230" rx="238" ry="9" fill="url(#lc-dawn-glow)" opacity="0.85"  style={{ mixBlendMode: 'screen', filter: 'blur(6px)' }} />
+              <circle className="dawn-core lc-blend" cx="980" cy="230" r="30" fill="url(#lc-sun)"  style={{ mixBlendMode: 'screen' }} />
             </g>
 
             {/* cold first light in the west */}
-            <ellipse cx="60" cy="214" rx="78" ry="86" fill="url(#lc-west-glow)" style={{ mixBlendMode: 'screen' }} />
-            <ellipse cx="74" cy="230" rx="122" ry="7" fill="url(#lc-west-glow)" opacity="0.7" style={{ mixBlendMode: 'screen', filter: 'blur(6px)' }} />
+            <ellipse cx="60" cy="214" rx="78" ry="86" fill="url(#lc-west-glow)" className="lc-blend" style={{ mixBlendMode: 'screen' }} />
+            <ellipse cx="74" cy="230" rx="122" ry="7" fill="url(#lc-west-glow)" opacity="0.7" className="lc-blend" style={{ mixBlendMode: 'screen', filter: 'blur(6px)' }} />
 
             {/* atmospheric haze in the basin */}
-            <ellipse cx="520" cy="234" rx="420" ry="46" fill="url(#lc-haze)" opacity="0.55" style={{ mixBlendMode: 'screen', filter: 'blur(8px)' }} />
+            <ellipse cx="520" cy="234" rx="420" ry="46" fill="url(#lc-haze)" opacity="0.55" className="lc-blend" style={{ mixBlendMode: 'screen', filter: 'blur(8px)' }} />
 
             {/* the return curve + its pulse */}
             <path d="M980 230 A1246 1246 0 0 1 60 230" stroke="url(#lc-current)" strokeWidth="2.5" opacity="0.14" filter="url(#lc-soft)" fill="none" />
             <path d="M980 230 A1246 1246 0 0 1 60 230" stroke="url(#lc-current)" strokeWidth="1" opacity="0.3" fill="none" />
             <g className="horizon-return">
               <path
-                className="horizon-return-glint"
+                className="horizon-return-glint lc-blend"
                 d="M980 230 A1246 1246 0 0 1 60 230"
                 stroke="url(#lc-current)"
                 strokeWidth="1.5"
@@ -101,7 +101,7 @@ export default function LifecycleHorizon() {
                 strokeDasharray="36 908"
                 opacity="0.7"
                 fill="none"
-                style={{ mixBlendMode: 'screen', filter: 'blur(0.5px)' }}
+                 style={{ mixBlendMode: 'screen', filter: 'blur(0.5px)' }}
               />
             </g>
 
@@ -112,9 +112,9 @@ export default function LifecycleHorizon() {
 
             {/* the comet — three layers of line-light surging into the dawn */}
             <g className="horizon-comet">
-              <path className="horizon-glint-tail" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="7" strokeLinecap="round" strokeDasharray="64 880" opacity="0.2" fill="none" style={{ mixBlendMode: 'screen', filter: 'blur(3px)' }} />
-              <path className="horizon-glint-mid" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="4.5" strokeLinecap="round" strokeDasharray="52 892" opacity="0.55" fill="none" style={{ mixBlendMode: 'screen', filter: 'blur(1.8px)' }} />
-              <path className="horizon-glint" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="3" strokeLinecap="round" strokeDasharray="44 900" opacity="1" fill="none" style={{ mixBlendMode: 'screen', filter: 'blur(0.4px)' }} />
+              <path className="horizon-glint-tail lc-blend" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="7" strokeLinecap="round" strokeDasharray="64 880" opacity="0.2" fill="none"  style={{ mixBlendMode: 'screen', filter: 'blur(3px)' }} />
+              <path className="horizon-glint-mid lc-blend" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="4.5" strokeLinecap="round" strokeDasharray="52 892" opacity="0.55" fill="none"  style={{ mixBlendMode: 'screen', filter: 'blur(1.8px)' }} />
+              <path className="horizon-glint lc-blend" d="M60 230 A1246 1246 0 0 1 980 230" stroke="url(#lc-current)" strokeWidth="3" strokeLinecap="round" strokeDasharray="44 900" opacity="1" fill="none"  style={{ mixBlendMode: 'screen', filter: 'blur(0.4px)' }} />
             </g>
           </svg>
 
@@ -150,9 +150,9 @@ export default function LifecycleHorizon() {
           })}
 
           {/* the compounding tag */}
-          <div className="lc-chip absolute left-1/2 top-[96%] flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 px-4 py-2.5" style={{ ['--rgb' as string]: '0,255,178' } as React.CSSProperties}>
+          <div className="lc-chip absolute left-1/2 top-[96%] flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 px-4 py-2.5" style={{ ['--rgb' as string]: 'var(--mint-rgb)' } as React.CSSProperties}>
             <span aria-hidden className="text-[12px] leading-none text-mint/90">↺</span>
-            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.24em] text-mint/90">every loan teaches the next</span>
+            <span className="whitespace-nowrap font-mono text-label-micro uppercase tracking-[0.24em] text-mint/90">every loan teaches the next</span>
           </div>
         </div>
       </Reveal>
@@ -163,7 +163,7 @@ export default function LifecycleHorizon() {
           <div
             aria-hidden
             className="absolute -inset-x-6 -inset-y-6"
-            style={{ background: 'radial-gradient(70% 60% at 50% 50%, rgba(4,6,12,0.78) 0%, rgba(4,6,12,0.42) 60%, transparent 88%)' }}
+            style={{ background: 'radial-gradient(70% 60% at 50% 50%, rgb(var(--pane-rgb) / 0.78) 0%, rgb(var(--pane-rgb) / 0.42) 60%, transparent 88%)' }}
           />
           <div aria-hidden className="absolute bottom-16 left-[18px] top-1 w-px opacity-[0.18]" style={{ background: 'linear-gradient(180deg, #39D6FF, #00FFB2)' }} />
           <div aria-hidden className="absolute bottom-16 left-[18px] top-1 w-[3px] -translate-x-[1px] opacity-40 blur-[5px]" style={{ background: 'linear-gradient(180deg, #39D6FF, #00FFB2)' }} />
@@ -184,10 +184,10 @@ export default function LifecycleHorizon() {
             ))}
           </div>
           <div className="relative mt-2 h-14 pl-10">
-            <span aria-hidden className="absolute left-[18px] top-1 h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/3 rounded-full" style={{ background: 'radial-gradient(closest-side, rgba(0,255,178,0.5), rgba(0,255,178,0.14) 45%, transparent 75%)', mixBlendMode: 'screen' }} />
+            <span aria-hidden className="absolute left-[18px] top-1 h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/3 rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(var(--c-mint) / 0.5), rgb(var(--c-mint) / 0.14) 45%, transparent 75%)', mixBlendMode: 'screen' }} />
             <div className="flex items-center gap-2 pt-3">
               <span aria-hidden className="text-[12px] leading-none text-mint/90">↺</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-mint/90">every loan teaches the next</span>
+              <span className="font-mono text-label-micro uppercase tracking-[0.24em] text-mint/90">every loan teaches the next</span>
             </div>
           </div>
         </div>

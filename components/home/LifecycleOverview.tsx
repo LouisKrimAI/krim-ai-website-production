@@ -28,7 +28,7 @@ const OUTCOMES = [
 export default function LifecycleOverview() {
   return (
     <Section hairline id="lifecycle">
-      <Reveal>
+      <Reveal ground>
         <div className="mx-auto max-w-[720px] text-center">
           <Eyebrow>The agent operating system</Eyebrow>
           <h2 className="mt-4 font-serif text-display-1 text-ink">
@@ -71,7 +71,7 @@ export default function LifecycleOverview() {
         <div className="mt-6 flex justify-center">
           <a
             href="#who"
-            className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-mint/25 bg-mint/[0.04] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-mint/90 transition-all duration-300 hover:border-mint/55 hover:bg-mint/[0.10] hover:text-mint hover:shadow-[0_0_26px_-8px_rgba(0,255,178,0.55)]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-mint/25 bg-mint/[0.04] px-5 py-2.5 font-mono text-label-micro uppercase tracking-[0.2em] text-mint/90 transition-all duration-300 hover:border-mint/55 hover:bg-mint/[0.10] hover:text-mint hover:shadow-[0_0_26px_-8px_rgb(var(--c-mint)_/_0.55)]"
           >
             Explore every stage
             <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">

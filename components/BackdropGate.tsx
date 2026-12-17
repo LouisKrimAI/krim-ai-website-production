@@ -46,7 +46,14 @@ export default function BackdropGate() {
     const reveal = () => { if (!done) { done = true; el.setAttribute('data-bg-ready', '') } }
     if (alreadyRevealed || isBackdropReady(cluster)) { reveal(); return }
     const unsub = subscribeBackdropReady(cluster, reveal)
-    const t = window.setTimeout(reveal, 4000) // safety net — never strand the text
+    // Cap the wait at 300ms rather than 4s. The gate waits on a backdrop image
+    // (PlatformBackdrop probes a ~205KB WebP), so on any slow connection the
+    // timeout — not the image — was what revealed the text: measured LCP 5,240ms
+    // on /krimos, 5,076ms on /research/safe-agent-harness, and on /krimos/karta
+    // the LCP element was the decorative backdrop itself rather than the headline.
+    // A cached or fast backdrop still signals first and still leads the text, so
+    // the intended order survives in the common case; this only bounds the bad one.
+    const t = window.setTimeout(reveal, 300)
     return () => { unsub(); window.clearTimeout(t) }
   }, [pathname])
 

@@ -11,11 +11,11 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
   /platform/kendra      The brain — Krim-Nyāya (validation) + Krim-Learn (intelligence) + the runtime modules
   /platform/kriya       The vocabulary — 250+ validated, credit-native primitives
   /platform/karta       The co-workers — operational decisioning today; AI underwriter is the direction
-  /platform/kula        The enterprise interface — natural language; a role-tailored digital twin per user (in Kupa)
-  /platform/kira        The customer advisor — every channel + the consumer app & public site (Krimkar)
+  /platform/kula        The enterprise interface — natural language; a role-tailored digital twin per user, and the command centre
+  /platform/kira        The customer advisor — every channel + the consumer app & public site
 /lending              Flagship — end-to-end lending operations (deeply documented)
 /loan-products        The catalogue — major loan products, how KrimOS approaches each
-/solutions            Tangible capabilities — Krimkar app, Video KYC, Voice
+/solutions            Tangible capabilities — the Kira advisor, Video KYC, Voice
 /epistemic-ai         The category — validation + learning as one epistemology (GEO play)
 /architecture         For engineers — runtime, integration fabric, substrate (GEO-strong)
 /research             The foundations & frontier — formal logic, the lending world model (intellect + GEO)
@@ -35,7 +35,7 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 3. **The three powers** — Validation · Intelligence · Sovereignty as three large glass cards. The heart of the page.
 4. **The flywheel** — one quiet visual: validation lets it act → action becomes record → record becomes intelligence → intelligence proposes better action. Safety and intelligence compounding each other.
 5. **The platform** — the architecture at a glance, one line per element → into /platform.
-6. **Depth into lending** — two doors: Loan Products (the catalogue) and Solutions (tangible capabilities — Krimkar, Video KYC, Voice). One OS, all-in on lending.
+6. **Depth into lending** — two doors: Loan Products (the catalogue) and Solutions (tangible capabilities — Kira, Video KYC, Voice). One OS, all-in on lending.
 7. **Proof & fit** — one condensed exhibit (a cleared action / ledger row, incl. an honest amber refusal) + the **three integration wheels** (Core systems · Channels & voice · Data & security).
 8. **Close** — sovereignty/deployment strip + Book a demo.
 
@@ -49,19 +49,19 @@ Regulated operations couldn't run on AI you can't prove, or risk what leaves you
 
 **/platform/karta** — Hero (co-workers, not bots) · The catalog (the eight, scannable) · Today's line (operations today; the AI underwriter is the direction) · Operating modes (autonomous → human-in-the-loop) · CTA.
 
-**/platform/kula** — Hero (talk to your operation) · The enterprise natural-language interface (ask in words; the brain — Kendra — does the thinking) · A digital twin per role (each user gets one tailored to their function) · From intent to governed action (Ask→Suggest→Act→Learn; every step validated) · The Kupa command centre (one real cockpit surface — visibility, queues, kill switches, human oversight) · CTA.
+**/platform/kula** — Hero (talk to your operation) · The enterprise natural-language interface (ask in words; the brain — Kendra — does the thinking) · A digital twin per role (each user gets one tailored to their function) · From intent to governed action (Ask→Suggest→Act→Learn; every step validated) · The Kula command centre (one real cockpit surface — visibility, queues, kill switches, human oversight) · CTA.
 
-**/platform/kira** — Hero (one relationship, the whole lifecycle) · Always on, every channel (incl. 50+ global languages, 12+ Indian) · Within the rules (consent, contact windows, graceful handoff) · Where it lives (the Krimkar consumer app and the public consumer site) · CTA.
+**/platform/kira** — Hero (one relationship, the whole lifecycle) · Always on, every channel (incl. 50+ global languages, 13+ Indian) · Within the rules (consent, contact windows, graceful handoff) · Where it lives (the consumer app and the public consumer site) · CTA.
 
 **/lending** *(flagship — the deep one)* — Hero (run the whole loan lifecycle; validated, and learning) · The problem (two workforces split by a wall; operations are 40–60% of cost-per-loan; you can't deploy AI you can't explain) · The lifecycle (six stages, customer + back-office, scannable) · Compliance by jurisdiction (India RBI/Fair Practices · UK FCA/CONC · US FDCPA/TCPA/Reg F) · By role (the eight twins, light) · Impact (ranges, not commitments; the learning curve) · Deployment fit (on-prem / hybrid) · CTA.
 
 **/loan-products** *(the catalogue — added 2026-09-16)* — Hero (one engine, every loan product runs on it) · Orienting section (same validated lifecycle; the underwriting signals, compliance checks and servicing cadence differ by product) · The product grid, grouped — Consumer/retail · Asset-backed/secured · Business & institutional · Priority-sector & specialized — each card: product, how KrimOS treats it differently, impact (reusing only the established lifecycle ranges, never a new invented per-product number) · Cross-link to `/lending`'s compliance-by-jurisdiction rather than duplicating it · CTA.
 
-**/solutions** *(tangible capabilities — added 2026-09-16)* — Hero (the concrete things a customer sees, not the architecture) · Krimkar & Kira (teaser; links out to the full `/krimkar` page) · Video KYC (identity/onboarding, grounded in the KYC-turnaround impact stat) · Voice (Vox-In/Vox-Out, servicing & collections calls, 50+ languages) · CTA. Video for Krimkar/Video KYC deferred until footage exists — ships with static visual treatment.
+**/solutions** *(tangible capabilities — added 2026-09-16)* — Hero (the concrete things a customer sees, not the architecture) · Kira (teaser; links out to the full `/kira` page) · Video KYC (identity/onboarding, grounded in the KYC-turnaround impact stat) · Voice (Vox-In/Vox-Out, servicing & collections calls, 50+ languages) · CTA. Video for Kira/Video KYC deferred until footage exists — ships with static visual treatment.
 
 **/epistemic-ai** — Hero (the definition, answer-first) · Not autonomous, not "safe" (the neighbours) · The ceiling · The two tests, one epistemology (justify *and* revise belief) · Krim-Nyāya & the Mithila lineage · In practice (post-hoc vs pre-execution) · FAQ (+ FAQPage schema) · CTA.
 
-**/architecture** — Hero (no rip, no replace) · The runtime, technically · The substrate (memory tiers, durable orchestration, domain model) · Integration fabric (40+ connectors, event + batch) · One architecture, three geographies · FAQ · CTA.
+**/architecture** — Hero (run it whole, or run it on top) · The runtime, technically · The substrate (memory tiers, durable orchestration, domain model) · Integrations (bureaus, AA, KYC, payments, NACH, e-sign, CRM; event + typed SFTP feeds — **no core/LOS/LMS adapters, never give a count**) · One architecture, three geographies · FAQ · CTA.
 
 **/research** — Hero (research at Krim) · Formalising judgment (Navya-Nyāya → 33 validators, told properly) · The lending world model (the research direction, honestly framed) · Validation science (pre-execution as a discipline) · [CONFIRM] real publications/positions, else keep as a positioning statement that can grow · CTA. *Distinct from /epistemic-ai (the buyer-facing category) and /company (the org).*
 

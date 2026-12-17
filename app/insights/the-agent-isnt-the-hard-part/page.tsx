@@ -6,7 +6,7 @@
  * Claim boundary (docs/POSITIONING §10, research/safe-agent-harness):
  *  - The harness CONTROLS what an agent can do; the model supplies intelligence.
  *  - Kriya = the approved action vocabulary; Krim-Nyāya = the pre-execution gate;
- *    Kupa = human command. Do NOT cite "500+ primitives" / "33 validators" as a
+ *    Kupa Desk = human command. Do NOT cite "500+ primitives" / "33 validators" as a
  *    coverage proof — they are brand/IP, not guarantees.
  *  - Say "provable / validated", never "safe". No customers/metrics/deployments.
  *  - Voice: confident, human. No em-dash overuse, no "X, not Y" antithesis frame.
@@ -20,7 +20,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-agent-isnt-the-hard-part')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Every AI agent demo wows the room, then dies in the risk committee. The reason is never the model. It is that nobody can prove what it will do.",
+})
 
 export default function Page() {
   return (
@@ -40,7 +43,7 @@ export default function Page() {
       ]}
       cta={{
         heading: 'See the harness that ships the agent.',
-        body: 'A constrained action vocabulary, a gate that clears every action before it fires, and a human who can pause any agent in one click. That is what turns a demo into a co-worker.',
+        body: 'A constrained action vocabulary, a gate that clears every action before it fires, and people who stay in command of every decision that matters. That is what turns a demo into a co-worker.',
         href: '/research/safe-agent-harness',
         label: 'Explore the Safe Agent Harness',
       }}
@@ -60,7 +63,7 @@ export default function Page() {
           acts, that it will not be?</span>
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The industry is answering the wrong question
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -78,14 +81,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
+            <p className="font-serif text-article leading-snug text-ink">
               A better model is less likely to propose a bad action. A harness stops a bad action
               from executing at all. Only one of those gets you deployed.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           What a harness actually is
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -99,9 +102,9 @@ export default function Page() {
           set is not a mistake it can make, because there is no path to it. It{' '}
           <span className="text-mint">checks</span> every action before the action happens, against
           your policy and the law, and a violation is blocked outright, with no retry and no
-          warn-through. And it <span className="text-cyan">keeps a person in command</span>: your
-          risk and compliance teams watch every in-flight action and can pause or overrule any
-          agent in a single click.
+          warn-through. And it <span className="text-cyan">keeps a person in command</span>: anything
+          the system isn't sure about goes to your risk and compliance teams, with the reason
+          attached, on a review queue with named approvers and deadlines.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           None of that makes the agent smarter. That is the point. The harness is indifferent to
@@ -109,7 +112,7 @@ export default function Page() {
           an act.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Why this is a different layer, and why it matters
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -127,7 +130,7 @@ export default function Page() {
           The harness is not a brake on automation. It is the precondition for it.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The workforce was always within reach
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">

@@ -42,6 +42,11 @@ MANIFEST = [
     {"web": "/images/harness/harness-agent.webp",
      "src_from": "/images/harness/harness-agent.png", "max_w": 1400, "quality": 80},
 
+    # "Meaningful Human Oversight" hero — the supervisor's control room
+    # (6.2MB portrait PNG source → compact webp, matching the other heroes).
+    {"web": "/images/harness/harness-control-room.webp",
+     "src_from": "/images/harness/harness-control-room.png", "max_w": 1000, "quality": 82},
+
     # JPG heroes → webp (smaller at the same quality; the .jpg stays as the
     # committed source, the .webp is what the site references).
     {"web": "/images/cinematic/insight-wave.webp",

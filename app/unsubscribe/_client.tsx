@@ -32,7 +32,7 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
         <div className="mt-8">
           <Link
             href="/contact"
-            className="inline-block rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:bg-mint-bright hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim motion-reduce:hover:translate-y-0"
+            className="inline-block rounded bg-cta px-7 py-3.5 font-sans text-[15px] font-medium text-on-cta transition-all duration-fast ease-standard hover:bg-cta-hover hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim motion-reduce:hover:translate-y-0"
           >
             Book a demo
           </Link>
@@ -67,7 +67,7 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
         <button
           onClick={confirm}
           disabled={status === 'working' || !token}
-          className="inline-block rounded bg-mint px-7 py-3.5 font-sans text-[15px] font-medium text-on-mint transition-all duration-fast ease-standard hover:bg-mint-bright hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:hover:translate-y-0"
+          className="inline-block rounded bg-cta px-7 py-3.5 font-sans text-[15px] font-medium text-on-cta transition-all duration-fast ease-standard hover:bg-cta-hover hover:-translate-y-0.5 active:translate-y-0 active:bg-mint-dim disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:hover:translate-y-0"
         >
           {status === 'working' ? 'Unsubscribing…' : 'Unsubscribe me'}
         </button>

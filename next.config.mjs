@@ -26,12 +26,20 @@ const nextConfig = {
     return [
       { source: '/platform', destination: '/krimos', permanent: true },
       { source: '/platform/:slug', destination: '/krimos/:slug', permanent: true },
-      // Kula merged into Kupa (one enterprise seat); Kira & Krimkar moved to /krimkar.
-      { source: '/krimos/kula', destination: '/krimos/kupa', permanent: true },
-      { source: '/krimos/kira', destination: '/krimkar', permanent: true },
+      // The stack layers are named for the AI you talk to (owner, 2026-10-01):
+      // Krimkar retires into Kira. Kupa returns as Kupa Desk, the staff workspace,
+      // covered on the Kula page — so this redirect is still correct. Every
+      // path either of them has ever lived at redirects to the current one.
+      { source: '/krimos/kupa', destination: '/krimos/kula', permanent: true },
+      { source: '/krimkar', destination: '/kira', permanent: true },
+      { source: '/krimos/kira', destination: '/kira', permanent: true },
       // Site repositioned to lending-only (2026-09-16): Government and Enterprise
       // domains retired, MSME's redirect re-pointed. Preserve any indexed/backlinked
       // URLs rather than letting them 404.
+      // The restructured homepage was promoted from its draft route to / on
+      // 2026-10-28. Not permanent: the previous body is still parked at
+      // /home-v1 and the decision can still go the other way.
+      { source: '/home-v2', destination: '/', permanent: false },
       { source: '/msme', destination: '/lending', permanent: true },
       { source: '/government', destination: '/lending', permanent: true },
       { source: '/enterprise', destination: '/lending', permanent: true },

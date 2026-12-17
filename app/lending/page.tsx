@@ -11,6 +11,7 @@
  */
 
 import type { Metadata } from 'next'
+import { regionAlternates } from '@/lib/regions'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import LendingBody from '@/components/lending/LendingBody'
@@ -19,13 +20,13 @@ import { JURISDICTIONS } from '@/lib/jurisdictions'
 export const metadata: Metadata = {
   title: 'Lending',
   description:
-    'KrimOS runs the whole loan lifecycle: every customer conversation and every back-office task on one system that validates each action before it executes, and learns the operation as it runs. Lending law encoded in the runtime, across every market you lend in.',
-  alternates: { canonical: 'https://www.krim.ai/lending' },
+    'KrimOS runs the whole loan lifecycle on one system that validates each action before it executes, with lending law encoded in the runtime.',
+  alternates: { canonical: 'https://www.krim.ai/lending', languages: regionAlternates('/lending') },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'Lending — Krim',
     description:
-      'KrimOS runs the whole loan lifecycle: every customer conversation and every back-office task on one system that validates each action before it executes, and learns the operation as it runs. Lending law encoded in the runtime, across every market you lend in.',
+      'KrimOS runs the whole loan lifecycle on one system that validates each action before it executes, with lending law encoded in the runtime.',
     url: 'https://www.krim.ai/lending',
   },
 }

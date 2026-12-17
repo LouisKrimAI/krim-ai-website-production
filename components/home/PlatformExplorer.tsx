@@ -51,20 +51,20 @@ const LAYERS: Layer[] = [
     href: '/krimos/karta',
   },
   {
-    key: 'kupa',
-    name: 'Kupa & Kula',
+    key: 'kula',
+    name: 'Kula',
     tag: 'For your teams',
     summary: 'Direct the operation in plain language, and hold every control.',
     points: [
-      'Ask in plain language: Kula builds the plan, you sign off.',
+      'Ask in plain language; the plan comes back for your sign-off.',
       'Live dashboards and analytics: every queue, call and SLA.',
-      'One-click pause or rollback; everything on the record.',
+      'Review queues with role-based approval; everything on the record.',
     ],
-    href: '/krimos/kupa',
+    href: '/krimos/kula',
   },
   {
     key: 'kira',
-    name: 'Krimkar & Kira',
+    name: 'Kira',
     tag: 'For your customers',
     summary: 'The AI your customers talk to.',
     points: [
@@ -72,14 +72,14 @@ const LAYERS: Layer[] = [
       'Speaks their language; acts only within consent.',
       'Hands to a person, with full context, when it matters.',
     ],
-    href: '/krimkar',
+    href: '/kira',
   },
 ]
 
 // The stack reads the way the system is used: the engine, then the ways in.
 const GROUPS = [
   { label: 'The core', keys: ['kendra', 'kriya', 'karta'] },
-  { label: 'The ways in', keys: ['kupa', 'kira'] },
+  { label: 'The ways in', keys: ['kula', 'kira'] },
 ] as const
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -110,7 +110,7 @@ export default function PlatformExplorer() {
                 the tablist owns only tabs. */}
             <p
               aria-hidden="true"
-              className={`px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3 ${gi > 0 ? 'pt-2.5' : ''}`}
+              className={`px-1 font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3 ${gi > 0 ? 'pt-2.5' : ''}`}
             >
               {g.label}
             </p>
@@ -129,16 +129,16 @@ export default function PlatformExplorer() {
                   onClick={() => setActive(l.key)}
                   className="group relative flex flex-1 items-center overflow-hidden rounded-lg border px-4 py-2 text-left transition-[border-color,box-shadow] duration-300"
                   style={{
-                    borderColor: isActive ? 'rgba(0,255,178,0.34)' : 'rgba(255,255,255,0.11)',
+                    borderColor: isActive ? 'rgb(var(--c-mint) / 0.34)' : 'var(--ctl-brd)',
                     // same dark legible base as .glass — the ring stays a hint
                     background: isActive
-                      ? 'linear-gradient(152deg, rgba(0,255,178,0.08) 0%, rgba(0,255,178,0.02) 60%, rgba(255,255,255,0.02) 100%), rgba(9,11,16,0.8)'
-                      : 'linear-gradient(152deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.014) 46%, rgba(255,255,255,0.024) 100%), rgba(9,11,16,0.8)',
+                      ? 'linear-gradient(152deg, rgb(var(--c-mint) / 0.08) 0%, rgb(var(--c-mint) / 0.02) 60%, rgb(var(--glass-sheen) / var(--glass-sheen-3)) 100%), rgb(var(--pane-rgb) / 0.8)'
+                      : 'linear-gradient(152deg, rgb(var(--glass-sheen) / var(--glass-sheen-1)) 0%, rgb(var(--glass-sheen) / var(--glass-sheen-2)) 46%, rgb(var(--glass-sheen) / var(--glass-sheen-3)) 100%), rgb(var(--pane-rgb) / 0.8)',
                     backdropFilter: 'blur(22px) saturate(135%)',
                     WebkitBackdropFilter: 'blur(22px) saturate(135%)',
                     boxShadow: isActive
-                      ? '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 1px 1px 0 rgba(0,255,178,0.16) inset, 0 10px 36px -20px rgba(0,255,178,0.4), 0 10px 30px -18px rgba(2,4,10,0.6)'
-                      : '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 1px 1px 0 rgba(255,255,255,0.12) inset, 0 10px 30px -18px rgba(2,4,10,0.55)',
+                      ? '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 1px 1px 0 rgb(var(--c-mint) / 0.16) inset, 0 10px 36px -20px rgb(var(--c-mint) / 0.4), 0 10px 30px -18px rgb(var(--shadow-rgb) / 0.6)'
+                      : '0 1px 0 0 rgba(255,255,255,0.05) inset, 0 1px 1px 0 rgba(255,255,255,0.12) inset, 0 10px 30px -18px rgb(var(--shadow-rgb) / 0.55)',
                   }}
                 >
                   {/* active mint rail */}
@@ -155,7 +155,7 @@ export default function PlatformExplorer() {
                       {l.name}
                     </span>
                     <span
-                      className="font-mono text-[9px] uppercase tracking-[0.15em] transition-colors duration-300"
+                      className="font-mono text-label-micro uppercase tracking-[0.15em] transition-colors duration-300"
                       style={{ color: isActive ? 'var(--mint)' : 'var(--text-3)' }}
                     >
                       {l.tag}
@@ -178,7 +178,7 @@ export default function PlatformExplorer() {
         <span
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
-          style={{ background: 'radial-gradient(closest-side, rgba(57,214,255,0.10), rgba(57,214,255,0))' }}
+          style={{ background: 'radial-gradient(closest-side, rgb(var(--c-cyan) / 0.10), rgb(var(--c-cyan) / 0))' }}
         />
 
         <AnimatePresence mode="wait">
@@ -192,7 +192,7 @@ export default function PlatformExplorer() {
           >
             {/* tag + name */}
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+              <p className="font-mono text-label-micro uppercase tracking-[0.2em] text-mint">
                 {layer.tag}
               </p>
               <h3 className="mt-2.5 font-serif text-display-3 text-ink">
@@ -220,10 +220,10 @@ export default function PlatformExplorer() {
             </ul>
 
             {/* explore link — anchored to bottom, stylish ghost-mint pill */}
-            <div className="mt-auto border-t border-white/[0.06] pt-6">
+            <div className="mt-auto border-t border-ink/[0.06] pt-6">
               <Link
                 href={layer.href}
-                className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-mint/25 bg-mint/[0.04] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-mint/90 transition-all duration-300 hover:border-mint/55 hover:bg-mint/[0.10] hover:text-mint hover:shadow-[0_0_26px_-8px_rgba(0,255,178,0.55)]"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-mint/25 bg-mint/[0.04] px-5 py-2.5 font-mono text-label-micro uppercase tracking-[0.2em] text-mint/90 transition-all duration-300 hover:border-mint/55 hover:bg-mint/[0.10] hover:text-mint hover:shadow-[0_0_26px_-8px_rgb(var(--c-mint)_/_0.55)]"
               >
                 Explore {layer.name}
                 <span

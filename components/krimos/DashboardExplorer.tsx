@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * DashboardExplorer — the Kupa cockpit's dashboards, shown as an interactive
+ * DashboardExplorer — the Kupa Desk dashboards, shown as an interactive
  * explorer rather than a grid of pill-tagged cards. A quiet text nav on the left
  * (grouped: by lifecycle stage / across the operation); a generous detail panel on
  * the right reveals the selected dashboard's purpose and the instruments it
@@ -54,7 +54,7 @@ export default function DashboardExplorer() {
       <nav className="flex flex-col gap-7">
         {GROUPS.map((g, gi) => (
           <div key={g.group}>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-3">{g.group}</p>
+            <p className="font-mono text-label-micro uppercase tracking-[0.24em] text-ink-3">{g.group}</p>
             <ul className="mt-3.5 flex flex-col">
               {g.items.map((item, j) => {
                 const idx = (gi === 0 ? 0 : OFFSET) + j
@@ -79,7 +79,7 @@ export default function DashboardExplorer() {
                           on ? 'w-7 bg-mint' : 'w-3 bg-ink-3 group-hover:w-5 group-hover:bg-ink-2',
                         ].join(' ')}
                       />
-                      <span className="font-serif text-[1.1rem] leading-tight">{item.name}</span>
+                      <span className="font-serif text-display-4">{item.name}</span>
                     </button>
                   </li>
                 )
@@ -90,7 +90,7 @@ export default function DashboardExplorer() {
       </nav>
 
       {/* detail — the selected dashboard, generous, editorial */}
-      <div className="glass relative overflow-hidden rounded-2xl p-8 md:min-h-[23rem] md:p-10">
+      <div className="glass relative overflow-hidden rounded-lg p-8 md:min-h-[23rem] md:p-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -99,13 +99,13 @@ export default function DashboardExplorer() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduce ? 0 : 0.26, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mint">{d.group}</p>
+            <p className="font-mono text-label-micro uppercase tracking-[0.2em] text-mint">{d.group}</p>
             <h3 className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.4rem)] leading-tight text-ink">
               {d.name}
             </h3>
             <p className="mt-3 max-w-[46ch] font-sans text-body-lg text-ink-2">{d.purpose}</p>
             <div className="mt-8 border-t border-soft pt-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-3">What it surfaces</p>
+              <p className="font-mono text-label-micro uppercase tracking-[0.24em] text-ink-3">What it surfaces</p>
               <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3.5 sm:grid-cols-2">
                 {d.metrics.map((m) => (
                   <li key={m} className="flex items-center gap-3 font-sans text-[15px] leading-snug text-ink-2">

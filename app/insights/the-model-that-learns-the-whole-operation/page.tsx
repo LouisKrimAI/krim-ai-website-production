@@ -24,7 +24,10 @@ import ArticleShell, { articleMetadata, postBySlug } from '@/components/ArticleS
 
 const POST = postBySlug('the-model-that-learns-the-whole-operation')
 
-export const metadata = articleMetadata(POST)
+export const metadata = articleMetadata(POST, {
+  description:
+    "Lending stacks are models that each see one slice: locally smart, globally blind. A world model is the architecture where operational intelligence forms.",
+})
 
 export default function Page() {
   return (
@@ -50,8 +53,7 @@ export default function Page() {
     >
       <Reveal>
         <p className="font-sans text-body-lg text-ink-2">
-          Here is a thing most lenders have stopped noticing, because they have lived with it so
-          long. Your stack is a pile of models, and each one sees a single slice. The origination
+          Your lending stack is a pile of models, and each one sees a single slice. The origination
           model scores an application and forgets it the moment the loan funds. Servicing runs its
           own playbook. Collections starts cold, months later, with no memory of how the loan was
           underwritten or what the borrower was told along the way. Every part is{' '}
@@ -64,7 +66,7 @@ export default function Page() {
           accumulate in. You get a bank that runs, and never a bank that learns.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           A world model is where the picture lives
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -81,7 +83,7 @@ export default function Page() {
           against, instead of a dozen tools each guessing at their own corner of it.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           What changes when one model sees everything
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -100,14 +102,14 @@ export default function Page() {
 
         <Reveal>
           <GlassCard accent className="my-10 p-8 md:p-10">
-            <p className="font-serif text-[1.5rem] leading-snug text-ink">
-              A stack of point tools can be tuned forever and still never learn. No part of it sees
+            <p className="font-serif text-article leading-snug text-ink">
+              A stack of single-stage models can be tuned forever and still never learn. No part of it sees
               the whole, so nothing ever adds up.
             </p>
           </GlassCard>
         </Reveal>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           Why the smart architecture is also the provable one
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -121,15 +123,15 @@ export default function Page() {
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
           This is the direction Krim is building, and we call it{' '}
-          <span className="text-ink">Kovida &mdash; the world lending model</span>. Not a finished
-          product you buy this quarter; an active line of research, built in the open. A model is
-          only ever as good as its accuracy, which is why validation and learning are part of the
-          model rather than bolted on beside it. Every action it proposes is cleared before it acts,
+          <span className="text-ink">Kovida &mdash; the world lending model</span>. It is an
+          active line of Krim research, and the direction every other part of the system is built
+          toward. A model is only as good as the outcomes it is corrected by, which is why validation
+          and learning are part of the model rather than bolted on beside it. Every action it proposes is cleared before it acts,
           and corrected by what actually happens next. That is what it takes for a model to be
           trusted with regulated credit.
         </p>
 
-        <h2 className="mt-12 font-serif text-[1.5rem] leading-tight text-ink">
+        <h2 className="mt-12 font-serif text-article leading-tight text-ink">
           The bank that gets smarter every quarter
         </h2>
         <p className="mt-5 font-sans text-body-lg text-ink-2">
@@ -140,7 +142,8 @@ export default function Page() {
           institution gets smarter every quarter instead of only busier.
         </p>
         <p className="mt-5 font-sans text-body text-ink-2">
-          A pile of point tools was never going to get you there, because none of them was ever
+          Five systems, each good at one stage, were never going to get you there, because none
+          of them was ever
           looking at the whole. One model, learned from the entire operation and kept inside your
           own walls, is. That is the shape of a lender that compounds.
         </p>

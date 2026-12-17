@@ -47,19 +47,19 @@ const START_STEPS = [
     n: '01',
     label: 'Deep-dive',
     detail: 'Your policies, products and systems, mapped with your team.',
-    rgb: '57,214,255',
+    rgb: 'var(--cyan-rgb)',
   },
   {
     n: '02',
     label: 'Proof on your data',
     detail: 'KrimOS runs a real slice of your operation, inside your own walls.',
-    rgb: '29,235,217',
+    rgb: 'var(--mint-rgb)',
   },
   {
     n: '03',
     label: 'In production',
     detail: 'Live with your rules and the full record in force.',
-    rgb: '0,255,178',
+    rgb: 'var(--mint-rgb)',
   },
 ] as const
 
@@ -108,7 +108,7 @@ export default function HomeBody() {
       {/* ---- 6 · Kovida — the world lending model (the flywheel) ---- */}
       <Section hairline id="flywheel">
         {/* centered header — the homepage convention */}
-        <Reveal>
+        <Reveal ground>
           <div className="mx-auto max-w-[760px] text-center">
             <Eyebrow>Kovida — the world lending model</Eyebrow>
             <h2 className="mx-auto mt-4 max-w-[26ch] font-serif text-display-1 text-ink">
@@ -155,7 +155,7 @@ export default function HomeBody() {
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0"
-                style={{ background: 'radial-gradient(50% 50% at 50% 50%, rgba(57,214,255,0.10) 0%, rgba(0,255,178,0.04) 40%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(50% 50% at 50% 50%, rgb(var(--c-cyan) / 0.10) 0%, rgb(var(--c-mint) / 0.04) 40%, transparent 70%)' }}
               />
               <Image
                 src="/images/krimos/flywheel-clear.png"
@@ -173,7 +173,7 @@ export default function HomeBody() {
       {/* ---- 7 · Meet KrimOS — the synthesis: the three powers, shipped as one OS ---- */}
       <Section hairline id="platform">
         <div className="mx-auto max-w-[760px] text-center">
-          <Reveal>
+          <Reveal ground>
             <Eyebrow>Inside KrimOS</Eyebrow>
             <h2 className="mt-4 font-serif text-display-1 text-ink">
               The operating system for lending.
@@ -201,7 +201,7 @@ export default function HomeBody() {
 
       {/* ---- 8 · The gate in action — one live example of the validation path ---- */}
       <Section hairline id="intelligence">
-        <Reveal>
+        <Reveal ground>
           <div className="mx-auto max-w-[760px] text-center">
             <Eyebrow>Intelligence by policy</Eyebrow>
             <h2 className="mx-auto mt-4 max-w-[20ch] font-serif text-display-1 text-ink">
@@ -230,7 +230,7 @@ export default function HomeBody() {
               Works with the systems you already run.
             </h2>
             <p className="mx-auto mt-5 max-w-[48ch] font-sans text-body-lg text-ink-2">
-              <span className="block">40+ connectors into your core, LOS and LMS.</span>
+              <span className="block">Your data comes in by secure SFTP or file upload.</span>
               <span className="block">Nothing to tear out.</span>
             </p>
           </Reveal>
@@ -241,7 +241,7 @@ export default function HomeBody() {
           </div>
         </Reveal>
         <Reveal delay={0.15}>
-          <div className="mt-10">
+          <div className="mt-6">
             <Recognition />
           </div>
         </Reveal>
@@ -249,7 +249,7 @@ export default function HomeBody() {
 
       {/* ---- 11 · How you start — three steps, proof before commitment ---- */}
       <Section hairline id="start">
-        <Reveal>
+        <Reveal ground>
           <div className="mx-auto max-w-[760px] text-center">
             <Eyebrow>How you start</Eyebrow>
             <h2 className="mt-4 font-serif text-display-1 text-ink">

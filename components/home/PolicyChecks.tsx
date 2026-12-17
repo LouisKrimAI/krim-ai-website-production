@@ -66,7 +66,7 @@ export default function PolicyChecks() {
         <span className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: 'var(--cyan)' }}>
           Proposed action
         </span>
-        <span aria-hidden className="h-px flex-1 bg-white/10" />
+        <span aria-hidden className="h-px flex-1 bg-ink/10" />
       </div>
       <p className="mt-3 font-serif text-[1.4rem] leading-snug text-ink">
         Call this borrower, 14 days past due, about a payment plan.
@@ -76,14 +76,14 @@ export default function PolicyChecks() {
       <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
         Krim-Nyāya · 33 validators, three families
       </p>
-      <ul className="mt-4 border-y border-white/10">
+      <ul className="mt-4 border-y border-ink/10">
         {CHECKS.map((c) => {
           const color = c.state === 'pass' ? 'var(--mint)' : 'var(--gold)'
           return (
             <motion.li
               key={c.name}
               variants={item}
-              className="flex items-center gap-4 border-white/10 py-4 [&:not(:last-child)]:border-b"
+              className="flex items-center gap-4 border-ink/10 py-4 [&:not(:last-child)]:border-b"
             >
               <StatusIcon state={c.state} />
               <div className="min-w-0 flex-1">
@@ -121,7 +121,7 @@ function StatusIcon({ state }: { state: 'pass' | 'hold' }) {
       className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
       style={{
         border: `1px solid ${color}`,
-        background: state === 'pass' ? 'rgba(0,255,178,0.08)' : 'rgba(200,161,74,0.1)',
+        background: state === 'pass' ? 'rgb(var(--c-mint) / 0.08)' : 'rgb(var(--c-gold) / 0.1)',
       }}
     >
       {state === 'pass' ? (

@@ -18,6 +18,7 @@ All values pixel-sampled from the deck PDF.
 | Gold — secondary accent | `#C8A14A` | Eyebrow labels + tick-underlines (used sparingly) |
 | Warm white — headlines | `#F6F6F4` | Serif display headlines |
 | Muted — body | `#A9ADB6` | Body copy, supporting text |
+| Azure — peer identity | `#60A5FA` | Identity hue for a set of peers only (homepage TrustPillars, /loan-products family panels). Never a meaning colour: mint stays validated, cyan thinking, gold boundary. |
 | Panel tone | `#2A2C33` | Approx. border/edge tone of the deck's bordered panels |
 
 ### Orb hero colours (from the asset)
@@ -49,7 +50,7 @@ The orb renders at `hue=210` — a **blue-cyan** glow, not mint:
   /* Text */
   --text:          #F6F6F4;   /* headlines */
   --text-2:        #A9ADB6;   /* body */
-  --text-3:        #6B6F78;   /* captions, footer, eyebrow-dim */
+  --text-3:        #828791;   /* captions, footer, eyebrow-dim — lifted from #6B6F78 for AA at small sizes (~5.4:1 on canvas) */
 
   /* Mint (primary) */
   --mint:          #00FFB2;
@@ -83,7 +84,7 @@ colors: {
   surface:   { DEFAULT: '#101116', raised: '#15171D' },
   mint:      { DEFAULT: '#00FFB2', bright: '#5CFFCB', dim: '#00C98C', deep: '#0A6B4E' },
   gold:      { DEFAULT: '#C8A14A', dim: '#A8843A' },
-  ink:       { DEFAULT: '#F6F6F4', 2: '#A9ADB6', 3: '#6B6F78' },
+  ink:       { DEFAULT: '#F6F6F4', 2: '#A9ADB6', 3: '#828791' },
   orb:       { stroke: '#39D6FF', glow: '#BFEFFF' },
 },
 borderColor: { soft: 'rgba(255,255,255,0.08)', strong: 'rgba(255,255,255,0.14)' },
@@ -114,18 +115,57 @@ borderColor: { soft: 'rgba(255,255,255,0.08)', strong: 'rgba(255,255,255,0.14)' 
 ### Scale & treatment
 Modular scale ~1.25 (major third). Display is fluid via `clamp()`.
 
-| Token | Size | Weight | Tracking | Use |
-|---|---|---|---|---|
-| `display-hero` | `clamp(2.75rem, 6vw, 5rem)` | 400 | `-0.015em` | Hero headline |
-| `display-1` | `clamp(2rem, 4vw, 3.25rem)` | 400 | `-0.01em` | Section headlines (serif, white) |
-| `display-2` | `1.5rem` | 500 | `-0.005em` | Card / sub-section titles (serif) |
-| `eyebrow` | `0.75rem` | 500 | `+0.18em` UPPERCASE | Mono section labels (mint or gold) |
-| `body-lg` | `1.125rem` | 400 | `0` | Lead paragraphs |
-| `body` | `1rem` | 400 | `0` | Body copy (`--text-2`) |
-| `caption` | `0.8125rem` | 400 | `0` | Footnotes, metadata (`--text-3`) |
-| `mono-data` | `0.875rem` | 500 | `+0.02em` | Stat labels, integration tags |
+> **`tailwind.config.ts` is the implementation and it wins.** This table was
+> reconciled to it on 2026-12-02 after an audit found the doc and the build had
+> drifted apart: the doc declared seven sizes, the build ships thirteen, and six
+> of the seven had different values. Auditors had been grading the site against
+> numbers it never used, and the stray `rounded-[14px]` / `rounded-[20px]`
+> values in the codebase are fossils of this doc's old radii. **If you change a
+> value, change `tailwind.config.ts` first and copy it here.**
 
-Rules: headlines white serif; eyebrows wide-tracked uppercase mono in mint (or gold for "warning"-flavoured sections like the problem/why-AI-fails); body in `--text-2`; line-height 1.6 body / 1.1 display. Lead each section with one self-contained, quotable serif claim.
+| Token | Size | Line-height | Weight | Tracking | Use |
+|---|---|---|---|---|---|
+| `display-hero` | `clamp(3rem, 6.6vw, 5.75rem)` | 1.04 | 400 | `-0.02em` | Hero headline |
+| `display-1` | `clamp(2.3rem, 4.6vw, 3.9rem)` | 1.08 | 400 | `-0.015em` | Section headlines |
+| `display-2` | `clamp(1.6rem, 2.4vw, 2.05rem)` | 1.2 | 500 | `-0.01em` | Sub-section titles |
+| `display-3` | `clamp(1.7rem, 3.2vw, 2.5rem)` | 1.14 | 400 | `-0.012em` | Between 1 and 2 |
+| `display-4` | `clamp(1.25rem, 1.6vw, 1.45rem)` | 1.3 | 500 | `-0.005em` | **In-card titles — the only token for an `<h3>` in a card** |
+| `display-figure` | `clamp(3rem, 5vw, 4.75rem)` | 1 | 400 | `-0.022em` | Impact figures. Outranks `display-1` so a numeral never reads as a second headline voice; tabular so a grid of figures aligns |
+| `eyebrow` | `0.8125rem` | 1 | **600** | `0.2em` UPPERCASE | Mono section labels |
+| `label-micro` | `0.6875rem` | 1 | **600** | `0.18em` UPPERCASE | Smallest label allowed. Nothing below 11px |
+| `body-lg` | `1.25rem` | 1.62 | 400 | — | Lead paragraphs |
+| `body` | `1.0625rem` | 1.62 | 400 | — | Body copy |
+| `body-sm` | `0.875rem` | *inherits* | 400 | — | UI/secondary sans: nav CTA, footer links, region switcher, card sub-copy. **Sets font-size only** — the call site keeps its own `leading-*` |
+| `article` | `1.5rem` | *inherits* | 400 | — | Long-form article `<h2>` and pull-quotes. **Sets font-size only**; fixed, not a clamp, because the prose column is a fixed 640px |
+| `caption` | `0.8125rem` | 1.55 | 400 | — | Footnotes, metadata |
+| `mono-data` | `0.875rem` | 1.4 | 500 | `0.02em` | Stat labels, tags |
+
+**Letter-spacing utility — `tracking-label` (`0.08em`).** The one tracking value that is not bundled into a `fontSize` entry. 14px uppercase mono needs more than `mono-data`'s native `0.02em` to stay legible, and `eyebrow`'s `0.2em` overflows a narrow label track. Use it only for uppercase mono labels in a constrained column (the /lenders constraint ledger is the original). Never write `tracking-[…]` inline.
+
+**Weight 600 on `eyebrow` and `label-micro` is load-bearing, not styling.** At
+11–13px with 0.18–0.2em tracking the strokes are thin enough that antialiasing
+costs roughly 1.6× of the contrast the colour implies — these labels measured
+3.5–4.4:1 on paper at otherwise AA-passing colours. The weight buys the ink back
+without darkening the palette. **A hand-rolled `text-[11px]` with its own
+tracking silently drops that weight and fails AA.** Use the token.
+
+**`body-sm` and `article` carry no line-height, deliberately.** Both were added
+(2026-12-15) to retire sizes the codebase had already standardised on by hand:
+`text-[1.5rem]` appeared **106 times** across 24 files, and the sans scale had
+**no step between `caption` (13px) and `body` (17px)**, so page chrome improvised
+13.5 / 14 / 14.5 / 16.5px — four sizes, three of them half-pixel. Because the call
+sites already set their own `leading-tight` / `leading-snug` / `leading-relaxed`,
+these two tokens declare `font-size` alone, so adopting them changed nothing
+visually. That is the exception, not the pattern: **every other token in the table
+bundles its line-height and you must not override it.**
+
+A half-pixel font size is always a bug. The one sanctioned exception is type
+inside a *depiction* of a product UI (the console mock-up on `/solutions`), which
+is a graphic, not prose, and is not governed by this scale.
+
+Rules: headlines serif; eyebrows wide-tracked uppercase mono; body in `--text-2`.
+Lead each section with one self-contained, quotable serif claim. An `<h3>` inside
+a card is `display-4` — a `text-[Xrem]` there is a bug, not a choice.
 
 ---
 
@@ -138,12 +178,23 @@ Rules: headlines white serif; eyebrows wide-tracked uppercase mono in mint (or g
   --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
   --space-24:96px; --space-32:128px;
 
-  --r-sm:6px; --r:10px; --r-lg:14px; --r-xl:20px;
+  /* RECONCILED to app/globals.css 2026-12-02. The doc previously said
+     --r-lg:14px and --r-xl:20px, which the build has never used. */
+  --r-sm:6px; --r:10px; --r-lg:16px; --r-xl:22px;
 
-  --section-y: clamp(64px, 10vw, 128px);   /* vertical rhythm between sections */
+  /* three section rhythms, not one; `Section` takes pad="tight|default|air" */
+  --section-y:       clamp(48px, min(7.2vw, 9.5vh), 152px);
+  --section-y-tight: clamp(36px, min(5vw,   6.5vh), 104px);
+  --section-y-air:   clamp(64px, min(9.5vw, 12vh),  200px);
   --measure: 68ch;                          /* max text line length */
 }
 ```
+
+**Radius: four values, and `rounded-2xl` is not one of them.** Tailwind's default
+`rounded-2xl` is 16px, which equals `--r-lg` *by coincidence* — it does not
+reference the token and will silently diverge the moment `--r-lg` moves. Use
+`rounded-lg`. Likewise `rounded-[21px]` hand-computes a `calc()` that
+`.hue-inner` already does; use `calc(var(--r-xl) - 1px)`.
 
 **Panel treatment (the deck's signature card):**
 ```css

@@ -66,7 +66,7 @@ export default function LifecycleExplorer() {
           className="pointer-events-none absolute left-[7%] right-[7%] top-1/2 hidden h-px -translate-y-1/2 sm:block"
           style={{
             background:
-              'linear-gradient(90deg, rgba(57,214,255,0) 0%, rgba(57,214,255,0.55) 18%, rgba(0,255,178,0.55) 82%, rgba(0,255,178,0) 100%)',
+              'linear-gradient(90deg, rgb(var(--c-cyan) / 0) 0%, rgb(var(--c-cyan) / 0.55) 18%, rgb(var(--c-mint) / 0.55) 82%, rgb(var(--c-mint) / 0) 100%)',
           }}
         />
         <span
@@ -74,7 +74,7 @@ export default function LifecycleExplorer() {
           className="pointer-events-none absolute left-1/2 top-6 bottom-6 block w-px -translate-x-1/2 sm:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(57,214,255,0) 0%, rgba(57,214,255,0.5) 16%, rgba(0,255,178,0.5) 84%, rgba(0,255,178,0) 100%)',
+              'linear-gradient(180deg, rgb(var(--c-cyan) / 0) 0%, rgb(var(--c-cyan) / 0.5) 16%, rgb(var(--c-mint) / 0.5) 84%, rgb(var(--c-mint) / 0) 100%)',
           }}
         />
         <ol className="relative flex flex-col items-stretch gap-3 sm:flex-row sm:items-stretch sm:justify-between sm:gap-2">
@@ -89,14 +89,14 @@ export default function LifecycleExplorer() {
                   onClick={() => setActive(i)}
                   aria-pressed={on}
                   className={[
-                    'group relative flex w-full items-center gap-3 rounded-[10px] border px-3.5 py-3 backdrop-blur-md transition-colors duration-200 sm:flex-col sm:gap-2 sm:px-2 sm:py-4 sm:text-center',
+                    'group relative flex w-full items-center gap-3 rounded border px-3.5 py-3 backdrop-blur-md transition-colors duration-200 sm:flex-col sm:gap-2 sm:px-2 sm:py-4 sm:text-center',
                     on
                       ? 'border-mint/55 bg-mint/[0.06]'
-                      : 'border-white/10 bg-white/[0.02] hover:border-white/25',
+                      : 'border-ink/10 bg-ink/[0.02] hover:border-ink/25',
                   ].join(' ')}
                   style={
                     on
-                      ? { boxShadow: '0 0 0 1px rgba(0,255,178,0.10), 0 0 28px -10px rgba(0,255,178,0.45)' }
+                      ? { boxShadow: '0 0 0 1px rgb(var(--c-mint) / 0.10), 0 0 28px -10px rgb(var(--c-mint) / 0.45)' }
                       : undefined
                   }
                 >
@@ -104,14 +104,14 @@ export default function LifecycleExplorer() {
                     aria-hidden
                     className={[
                       'h-2 w-2 shrink-0 rounded-full transition-colors duration-200',
-                      on ? 'bg-mint shadow-[0_0_10px_2px_rgba(0,255,178,0.6)]' : 'bg-ink-3',
+                      on ? 'bg-mint shadow-[0_0_10px_2px_rgb(var(--c-mint)_/_0.6)]' : 'bg-ink-3',
                     ].join(' ')}
                   />
                   <div className="flex flex-col sm:items-center">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-ink-3">{s.num}</span>
+                    <span className="font-mono text-label-micro tracking-[0.2em] text-ink-3">{s.num}</span>
                     <span
                       className={[
-                        'mt-0.5 font-mono text-[11px] uppercase leading-tight tracking-[0.12em] transition-colors duration-200',
+                        'mt-0.5 font-mono text-label-micro uppercase leading-tight tracking-[0.12em] transition-colors duration-200',
                         on ? 'text-mint' : 'text-ink-2',
                       ].join(' ')}
                     >
@@ -135,7 +135,7 @@ export default function LifecycleExplorer() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reduce ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mint">
+            <p className="font-mono text-label-micro uppercase tracking-[0.2em] text-mint">
               {STAGES[active].label} · with the model
             </p>
             <p className="mt-3 max-w-[70ch] font-sans text-body-lg text-ink-2 sm:min-h-[3.75rem]">
@@ -145,7 +145,7 @@ export default function LifecycleExplorer() {
         </AnimatePresence>
       </div>
 
-      <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3">
+      <p className="mt-5 text-center font-mono text-label-micro uppercase tracking-[0.22em] text-ink-3">
         One model, the whole lifecycle
       </p>
     </div>

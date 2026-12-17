@@ -19,6 +19,7 @@ import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import KrimLogoAnimated from './KrimLogoAnimated'
 import RegionSwitcher from './RegionSwitcher'
+import ThemeToggle from './ThemeToggle'
 import { NAV_COLUMNS as COLUMNS, NAV_TOP as NAV } from './nav'
 
 const OUT_SOFT = [0.16, 1, 0.3, 1] as const
@@ -150,8 +151,8 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full"
                     style={{
-                      background: 'linear-gradient(90deg, transparent, rgba(0,255,178,0.9), transparent)',
-                      boxShadow: '0 0 14px rgba(0,255,178,0.45)',
+                      background: 'linear-gradient(90deg, transparent, rgb(var(--c-mint) / 0.9), transparent)',
+                      boxShadow: '0 0 14px rgb(var(--c-mint) / 0.45)',
                     }}
                     transition={reduce ? { duration: 0 } : { duration: 0.3, ease: OUT_SOFT }}
                   />
@@ -167,13 +168,15 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
             )
           })}
 
-          <span aria-hidden className="mx-1 h-4 w-px bg-white/10" />
+          <span aria-hidden className="mx-1 h-4 w-px bg-ink/10" />
+
+          <ThemeToggle />
 
           <RegionSwitcher />
 
           <a
             href={DEMO_HREF}
-            className="rounded bg-mint px-5 py-2 font-sans text-[13.5px] font-medium text-on-mint transition-colors duration-fast hover:bg-mint-bright"
+            className="rounded bg-cta px-5 py-2 font-sans text-body-sm font-medium text-on-cta ring-1 ring-[color:var(--cta-ring)] transition-colors duration-fast hover:bg-cta-hover"
           >
             Book a demo
           </a>
@@ -181,7 +184,7 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center text-ink-2 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center text-ink-2 lg:hidden"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMenuOpen((v) => !v)}
@@ -201,7 +204,7 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
           <div className="mx-auto max-w-site px-6 py-5">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <p className="pb-1 pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3 first:pt-0">{col.title}</p>
+                <p className="pb-1 pt-3 font-mono text-label-micro uppercase tracking-[0.2em] text-ink-3 first:pt-0">{col.title}</p>
                 <Link href={col.href} onClick={() => setMenuOpen(false)} className="block py-2 pl-3 font-sans text-[15px] text-ink-2 hover:text-ink">
                   Overview
                 </Link>
@@ -213,8 +216,11 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
               </div>
             ))}
             <div className="mt-5 flex items-center justify-between gap-4">
-              <RegionSwitcher />
-              <a href={DEMO_HREF} className="inline-block rounded bg-mint px-5 py-2.5 font-sans text-[14px] font-medium text-on-mint">
+              <div className="flex items-center gap-1">
+                <RegionSwitcher placement="up" align="left" />
+                <ThemeToggle />
+              </div>
+              <a href={DEMO_HREF} className="inline-flex rounded bg-cta px-5 min-h-11 items-center font-sans text-[14px] font-medium text-on-cta ring-1 ring-[color:var(--cta-ring)]">
                 Book a demo
               </a>
             </div>
@@ -244,7 +250,7 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
             <span
               aria-hidden
               className="absolute inset-x-0 bottom-0 h-px"
-              style={{ background: 'linear-gradient(90deg, transparent 4%, rgba(140,255,225,0.28) 50%, transparent 96%)' }}
+              style={{ background: 'linear-gradient(90deg, transparent 4%, rgb(var(--c-mint) / 0.28) 50%, transparent 96%)' }}
             />
 
             <div className="relative mx-auto grid max-w-site grid-cols-4 gap-10 px-6 py-9 md:px-10">
@@ -273,7 +279,7 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
                     aria-hidden
                     className={`pointer-events-none absolute -inset-x-3 -inset-y-4 rounded-[14px] border transition-all duration-300 ${
                       lit
-                        ? 'border-mint/20 bg-mint/[0.045] opacity-100 shadow-[0_0_28px_-10px_rgba(0,255,178,0.4)]'
+                        ? 'border-mint/20 bg-mint/[0.045] opacity-100 shadow-[0_0_28px_-10px_rgb(var(--c-mint)_/_0.4)]'
                         : 'border-transparent bg-transparent opacity-0'
                     }`}
                   />
@@ -281,7 +287,7 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
                     <Link
                       href={col.href}
                       onClick={closeNow}
-                      className={`font-mono text-[10px] uppercase tracking-[0.24em] transition-colors duration-fast ${lit ? 'text-mint' : 'text-ink-3 hover:text-mint'}`}
+                      className={`font-mono text-label-micro uppercase tracking-[0.24em] transition-colors duration-fast ${lit ? 'text-mint' : 'text-ink-3 hover:text-mint'}`}
                     >
                       {col.title}
                     </Link>
@@ -291,12 +297,12 @@ export default function SiteHeader({ scrollReveal = false }: { scrollReveal?: bo
                           key={r.href + r.label}
                           href={r.href}
                           onClick={closeNow}
-                          className="group -mx-3 rounded-[8px] px-3 py-[7px] transition-colors duration-fast hover:bg-white/[0.045]"
+                          className="group -mx-3 rounded-[8px] px-3 py-[7px] transition-colors duration-fast hover:bg-ink/[0.045]"
                         >
                           <span className="font-sans text-[14px] text-ink transition-colors duration-fast group-hover:text-mint">
                             {r.label}
                           </span>
-                          {r.role && <span className="ml-2 font-sans text-[12.5px] text-ink-3">{r.role}</span>}
+                          {r.role && <span className="ml-2 font-sans text-caption text-ink-3">{r.role}</span>}
                         </Link>
                       ))}
                     </div>
