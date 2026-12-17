@@ -70,7 +70,7 @@ const TEAM = [
   { name: 'Devansh Jindal', note: 'FDE · IIT Patna', linkedin: 'https://www.linkedin.com/in/devansh-jindal-409a75300/' },
   // Note is 'FDE' alone: every other entry carries '· <where they trained>',
   // and that is not on record here. Add it when the owner supplies it.
-  { name: 'Pawan', note: 'FDE', linkedin: 'https://www.linkedin.com/in/pawan123/' },
+  { name: 'Pawan Kumar', note: 'FDE', linkedin: 'https://www.linkedin.com/in/pawan123/' },
 ]
 
 // Advisory board — senior banking & tech leaders (name · reference).
